@@ -2,6 +2,7 @@ import "server-only";
 import { modalGuide } from "@/patterns/modal-dialog/guide";
 import { drawerGuide } from "@/patterns/drawer/guide";
 import { popoverGuide } from "@/patterns/popover/guide";
+import { selectionMenuGuide } from "@/patterns/selection-menu/guide";
 import { tooltipGuide } from "@/patterns/tooltip/guide";
 import { tabsGuide } from "@/patterns/tabs/guide";
 import { accordionGuide } from "@/patterns/accordion/guide";
@@ -34,6 +35,7 @@ export const guides = {
   "modal-dialog": modalGuide,
   drawer: drawerGuide,
   popover: popoverGuide,
+  "selection-menu": selectionMenuGuide,
   tooltip: tooltipGuide,
   tabs: tabsGuide,
   accordion: accordionGuide,

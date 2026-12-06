@@ -18,7 +18,7 @@ export function usePopupPlacement<T extends HTMLElement>(
     const gap = 8;
     const edge = 8;
     const place = () => {
-      const { top, bottom } = anchor.getBoundingClientRect();
+      const { top, bottom, right } = anchor.getBoundingClientRect();
       const start = viewport?.offsetTop ?? 0;
       const end = start + (viewport?.height ?? window.innerHeight);
       const above = top - start - gap - edge;
@@ -30,6 +30,10 @@ export function usePopupPlacement<T extends HTMLElement>(
       const up = below < target && above > below;
       const available = Math.max(0, Math.floor(up ? above : below));
       popup.dataset.side = up ? "top" : "bottom";
+      popup.style.setProperty(
+        "--anchor-right",
+        right - (viewport?.offsetLeft ?? 0) + "px",
+      );
       popup.style.maxHeight =
         Math.min(available, preferredHeight ?? Infinity) + "px";
       popup.style.visibility = top >= end || bottom <= start ? "hidden" : "";

@@ -3,6 +3,14 @@ import type { ReadySlug } from "@/lib/catalog";
 import { getSources } from "@/lib/code/sources";
 import { CopySource } from "./copy-source";
 
+function sourceLabel(path: string) {
+  if (path.endsWith(".css")) return "Styles";
+  if (path.endsWith("/calendar.ts")) return "Calendar";
+  if (path.endsWith("/use-popup-placement.ts")) return "Placement";
+  if (path.endsWith("/demo.tsx")) return "Usage";
+  return "Component";
+}
+
 export async function SourceView({
   slug,
   setup,
@@ -11,12 +19,8 @@ export async function SourceView({
   setup: string;
 }) {
   const files = await getSources(slug);
-  const items = files.map(({ path, raw, html }, index) => {
-    const label = [
-      "Component",
-      "Usage",
-      path.endsWith("/calendar.ts") ? "Calendar" : "Placement",
-    ][index];
+  const items = files.map(({ path, raw, html }) => {
+    const label = sourceLabel(path);
     return {
       id: label,
       label,
