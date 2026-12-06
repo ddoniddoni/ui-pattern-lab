@@ -6,6 +6,7 @@ import { tabs } from "@/patterns/tabs/meta";
 import { accordion } from "@/patterns/accordion/meta";
 import { select } from "@/patterns/select/meta";
 import { combobox } from "@/patterns/combobox/meta";
+import { dateRangePicker } from "@/patterns/date-range-picker/meta";
 import { textField } from "@/patterns/text-field/meta";
 import { formValidation } from "@/patterns/form-validation/meta";
 import { fileUpload } from "@/patterns/file-upload/meta";
@@ -34,6 +35,7 @@ const entries = [
   accordion,
   select,
   combobox,
+  dateRangePicker,
   textField,
   formValidation,
   fileUpload,
