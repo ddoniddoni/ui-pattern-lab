@@ -124,18 +124,17 @@ input:disabled {
 }
 .theme-picker {
   position: relative;
-  gap: 4px;
   background: var(--field);
   border-radius: var(--radius-button);
   height: 36px;
-  padding: 0 9px;
+  padding: 0 5px;
   min-width: 84px;
   justify-content: space-between;
 }
 .theme-picker select {
   appearance: none;
   background: transparent;
-  padding: 0 18px 0 26px;
+  padding: 0 23px 0 26px;
   position: absolute;
   inset: 50% 0 auto;
   width: 100%;

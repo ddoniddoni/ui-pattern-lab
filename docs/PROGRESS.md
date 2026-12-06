@@ -2,11 +2,11 @@
 
 ## 현재 상태
 
-2026-12-07 기준 `develop`에 패턴 31개가 있다. `feature/swipe-actions`에서는 [스와이프 액션](http://127.0.0.1:3000/patterns/swipe-actions)을 포함해 6개 분류에 패턴 32개와 비교 가이드 4개를 제공한다. 각 상세 화면에서 데모를 실행하고 실제 React 코드를 복사하거나 즐겨찾기에 저장할 수 있다. [산장 데모](http://127.0.0.1:3000/?q=산장)와 [인쇄소 컴포넌트](http://127.0.0.1:3000/?q=인쇄소), [선택 메뉴](http://127.0.0.1:3000/patterns/selection-menu), [금액 입력](http://127.0.0.1:3000/patterns/amount-input)
+2026-12-07 기준 6개 분류에 패턴 32개와 비교 가이드 4개를 제공한다. 각 상세 화면에서 데모를 실행하고 실제 React 코드를 복사하거나 즐겨찾기에 저장할 수 있다. [산장 데모](http://127.0.0.1:3000/?q=산장)와 [인쇄소 컴포넌트](http://127.0.0.1:3000/?q=인쇄소), [선택 메뉴](http://127.0.0.1:3000/patterns/selection-menu), [금액 입력](http://127.0.0.1:3000/patterns/amount-input), [스와이프 액션](http://127.0.0.1:3000/patterns/swipe-actions)
 
-스와이프 액션 브랜치에서는 32개 실행 데모마다 라이트와 다크를 선택할 수 있다. 비교 화면의 두 컴포넌트도 서로 다른 테마로 볼 수 있다. [툴팁 배치](http://localhost:3000/patterns/tooltip)와 [두 컴포넌트 비교](http://localhost:3000/compare/checkbox-radio)
+각 실행 데모에서 라이트와 다크를 선택할 수 있다. 비교 화면의 두 컴포넌트도 서로 다른 테마로 볼 수 있다. [툴팁 배치](http://localhost:3000/patterns/tooltip)와 [두 컴포넌트 비교](http://localhost:3000/compare/checkbox-radio)
 
-Vercel의 공개 버전은 P4까지 배포한 패턴 20개와 비교 가이드 3개를 제공한다. [공개 카탈로그](https://ui-pattern-lab.vercel.app/)
+Vercel에 처음 공개한 P4 버전은 패턴 20개와 비교 가이드 3개를 제공했다. [공개 카탈로그](https://ui-pattern-lab.vercel.app/)
 
 | 단계 | 상태 | 범위                                                   |
 | ---- | ---- | ------------------------------------------------------ |
@@ -362,6 +362,11 @@ npm run test:e2e
 - 기간 선택기, 시간 선택기, 이미지 비교 슬라이더, 선택 메뉴와 금액 입력을 합친 빌드에서 정적 페이지 73개를 생성했다. 타입, 린트, 형식 검사와 단위 테스트 25개, Chromium E2E 61개가 통과했다. 달력, 메뉴 배치, 스타일 탭을 포함해 공개 코드와 실제 파일을 대조했다.
 - Chromium, Firefox, WebKit에서 산장 데모 3개와 정렬 메뉴, 원화 입력의 검색 결과를 즐겨찾기에 함께 저장했다. 5개 상세 화면의 초기화와 독립 화면의 테마 전환을 확인했다.
 
+### 2026-12-07 / 상단 테마 선택기
+
+- 라이트, 다크, 시스템 아이콘과 글자 사이를 1px에서 5px로 조정했다. 기존 선택기 너비 84px 안에서 양쪽 아이콘을 배치했다.
+- Chromium, Firefox, WebKit에서 너비 320px, 375px, 768px, 1280px로 세 테마를 전환하며 5px 간격과 글자 표시를 확인했다. 타입, 린트, 형식 검사와 단위 테스트 25개, 프로덕션 빌드가 통과했다.
+
 ### 2026-12-07 / Git Flow와 스와이프 액션
 
 - [기간 선택기](https://github.com/ddoniddoni/ui-pattern-lab/pull/2), [시간 선택기](https://github.com/ddoniddoni/ui-pattern-lab/pull/3), [이미지 비교](https://github.com/ddoniddoni/ui-pattern-lab/pull/4), [선택 메뉴](https://github.com/ddoniddoni/ui-pattern-lab/pull/5), [금액 입력](https://github.com/ddoniddoni/ui-pattern-lab/pull/6)을 각각 `develop`에 병합했다. 로컬과 원격의 기준 커밋은 `c5e5610`이다.
@@ -373,5 +378,5 @@ npm run test:e2e
 ## 다음 작업
 
 1. iOS와 Android 실기기에서 날짜 선택, 시간 입력, 세로 스크롤과 가상 키보드 표시 전후 배치를 확인한다.
-2. 공개 배포 요청을 받으면 운영 주소에서 산장과 인쇄소 검색 결과, 데모별 테마, 비교 화면의 상태 유지, 사이트맵과 소스 탭을 검증한다.
+2. 운영 주소에서 산장과 인쇄소 검색 결과, 데모별 테마, 비교 화면의 상태 유지, 사이트맵과 소스 탭을 검증한다.
 3. 실제 휴대폰에서 알림 행을 세로로 스크롤하다 가로로 전환할 때 보관이 의도대로 동작하는지 점검한다.
