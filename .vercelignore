@@ -1,0 +1,9 @@
+/AGENTS.md
+/DEVELOPMENT_PLAN.md
+/docs
+/tests
+/test-results
+/playwright.config.ts
+/vitest.config.mts
+/.env*
+/*.tsbuildinfo

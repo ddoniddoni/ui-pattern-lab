@@ -1,0 +1,66 @@
+"use client";
+import dynamic from "next/dynamic";
+import { Suspense, useEffect, useRef, useState } from "react";
+import type { PatternSlug } from "@/lib/catalog";
+
+const scenes = {
+  "modal-dialog": dynamic(() => import("@/patterns/modal-dialog/thumbnail")),
+  drawer: dynamic(() => import("@/patterns/drawer/thumbnail")),
+  popover: dynamic(() => import("@/patterns/popover/thumbnail")),
+  tooltip: dynamic(() => import("@/patterns/tooltip/thumbnail")),
+  tabs: dynamic(() => import("@/patterns/tabs/thumbnail")),
+  accordion: dynamic(() => import("@/patterns/accordion/thumbnail")),
+  select: dynamic(() => import("@/patterns/select/thumbnail")),
+  combobox: dynamic(() => import("@/patterns/combobox/thumbnail")),
+  "text-field": dynamic(() => import("@/patterns/text-field/thumbnail")),
+  "form-validation": dynamic(
+    () => import("@/patterns/form-validation/thumbnail"),
+  ),
+  "file-upload": dynamic(() => import("@/patterns/file-upload/thumbnail")),
+  toast: dynamic(() => import("@/patterns/toast/thumbnail")),
+  "loading-button": dynamic(
+    () => import("@/patterns/loading-button/thumbnail"),
+  ),
+  skeleton: dynamic(() => import("@/patterns/skeleton/thumbnail")),
+  "empty-state": dynamic(() => import("@/patterns/empty-state/thumbnail")),
+  "copy-button": dynamic(() => import("@/patterns/copy-button/thumbnail")),
+  pagination: dynamic(() => import("@/patterns/pagination/thumbnail")),
+  breadcrumb: dynamic(() => import("@/patterns/breadcrumb/thumbnail")),
+  "data-table": dynamic(() => import("@/patterns/data-table/thumbnail")),
+  "filter-chips": dynamic(() => import("@/patterns/filter-chips/thumbnail")),
+  "checkbox-group": dynamic(
+    () => import("@/patterns/checkbox-group/thumbnail"),
+  ),
+  "radio-group": dynamic(() => import("@/patterns/radio-group/thumbnail")),
+  switch: dynamic(() => import("@/patterns/switch/thumbnail")),
+  slider: dynamic(() => import("@/patterns/slider/thumbnail")),
+  "number-stepper": dynamic(
+    () => import("@/patterns/number-stepper/thumbnail"),
+  ),
+  "progress-bar": dynamic(() => import("@/patterns/progress-bar/thumbnail")),
+};
+
+export function Thumbnail({ slug }: { slug: PatternSlug }) {
+  const frame = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const element = frame.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setNear(entry.isIntersecting),
+      { rootMargin: "200px" },
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+  const Scene = scenes[slug];
+  return (
+    <div ref={frame} className={`thumbnail scene-${slug}`} aria-hidden="true">
+      {near && (
+        <Suspense fallback={null}>
+          <Scene />
+        </Suspense>
+      )}
+    </div>
+  );
+}

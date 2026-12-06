@@ -1,0 +1,35 @@
+:root {
+  color-scheme: light;
+  --paper: #fff;
+  --ink: #1d1f23;
+  --graphite: #5f6670;
+  --rule: #e3e5e8;
+  --control-border: #777d85;
+  --field: #f1f2f4;
+  --marker: #ffe45c;
+  --marker-ink: #1d1f23;
+  --focus: #3263ba;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius-card: 12px;
+  --radius-input: 10px;
+  --radius-button: 6px;
+  --radius-tag: 3px;
+}
+:root.dark {
+  color-scheme: dark;
+  --paper: #141517;
+  --ink: #e8e9eb;
+  --graphite: #a2a8b1;
+  --rule: #2a2d31;
+  --control-border: #878e99;
+  --field: #1d1f22;
+  --focus: #a5c4ff;
+}
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-graphite: var(--graphite);
+  --color-rule: var(--rule);
+  --color-field: var(--field);
+  --color-marker: var(--marker);
+}
