@@ -19,6 +19,7 @@ import { copyButtonGuide } from "@/patterns/copy-button/guide";
 import { paginationGuide } from "@/patterns/pagination/guide";
 import { breadcrumbGuide } from "@/patterns/breadcrumb/guide";
 import { dataTableGuide } from "@/patterns/data-table/guide";
+import { imageComparisonGuide } from "@/patterns/image-comparison/guide";
 import { filterChipsGuide } from "@/patterns/filter-chips/guide";
 import { checkboxGroupGuide } from "@/patterns/checkbox-group/guide";
 import { radioGroupGuide } from "@/patterns/radio-group/guide";
@@ -50,6 +51,7 @@ export const guides = {
   pagination: paginationGuide,
   breadcrumb: breadcrumbGuide,
   "data-table": dataTableGuide,
+  "image-comparison": imageComparisonGuide,
   "filter-chips": filterChipsGuide,
   "checkbox-group": checkboxGroupGuide,
   "radio-group": radioGroupGuide,

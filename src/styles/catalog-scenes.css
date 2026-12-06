@@ -498,3 +498,78 @@
     animation: none;
   }
 }
+.scene-image-comparison {
+  --scene-bg: #dceae9;
+  --dot: #b2ccca;
+}
+.mini-seasons {
+  position: relative;
+  width: min(75%, 219px);
+  aspect-ratio: 1.58;
+  border-radius: 9px;
+  transform: rotate(-3deg);
+  overflow: hidden;
+  border: 1.5px solid #354452;
+  box-shadow: 3px 4px 0 #23324133;
+  background: #4f7bb0 url("/lodge-winter-small.webp") 47% center / cover;
+}
+.mini-seasons-summer {
+  position: absolute;
+  inset: 0;
+  background: url("/lodge-summer-small.webp") 47% center / cover;
+  clip-path: inset(0 50% 0 0);
+}
+.mini-seasons-line {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: white;
+  box-shadow: 0 0 3px #03183588;
+}
+.mini-seasons-line svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: #fdfbf5f0;
+  width: min(10cqw, 28px);
+  height: min(10cqw, 28px);
+  color: #112c37;
+  border-radius: 50%;
+  padding: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mini-seasons-summer {
+    animation: season-reveal 5.5s ease-in-out infinite;
+  }
+  .mini-seasons-line {
+    animation: season-slide 5.5s ease-in-out infinite;
+  }
+}
+@keyframes season-reveal {
+  0%,
+  100% {
+    clip-path: inset(0 50% 0 0);
+  }
+  25% {
+    clip-path: inset(0 20% 0 0);
+  }
+  75% {
+    clip-path: inset(0 80% 0 0);
+  }
+}
+@keyframes season-slide {
+  0%,
+  100% {
+    left: 50%;
+  }
+  25% {
+    left: 80%;
+  }
+  75% {
+    left: 20%;
+  }
+}

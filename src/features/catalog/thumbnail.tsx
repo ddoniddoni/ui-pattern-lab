@@ -30,6 +30,9 @@ const scenes = {
   pagination: dynamic(() => import("@/patterns/pagination/thumbnail")),
   breadcrumb: dynamic(() => import("@/patterns/breadcrumb/thumbnail")),
   "data-table": dynamic(() => import("@/patterns/data-table/thumbnail")),
+  "image-comparison": dynamic(
+    () => import("@/patterns/image-comparison/thumbnail"),
+  ),
   "filter-chips": dynamic(() => import("@/patterns/filter-chips/thumbnail")),
   "checkbox-group": dynamic(
     () => import("@/patterns/checkbox-group/thumbnail"),

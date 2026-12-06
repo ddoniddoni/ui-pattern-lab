@@ -25,6 +25,7 @@ import { copyButton } from "@/patterns/copy-button/meta";
 import { pagination } from "@/patterns/pagination/meta";
 import { breadcrumb } from "@/patterns/breadcrumb/meta";
 import { dataTable } from "@/patterns/data-table/meta";
+import { imageComparison } from "@/patterns/image-comparison/meta";
 import { filterChips } from "@/patterns/filter-chips/meta";
 import type { CategoryId, PatternMeta } from "./types";
 const entries = [
@@ -55,6 +56,7 @@ const entries = [
   pagination,
   breadcrumb,
   dataTable,
+  imageComparison,
   filterChips,
 ] as const satisfies readonly PatternMeta[];
 export type PatternSlug = (typeof entries)[number]["slug"];
