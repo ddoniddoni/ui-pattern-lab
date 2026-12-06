@@ -25,6 +25,7 @@ export const demoLoaders = {
   breadcrumb: () => import("@/patterns/breadcrumb/demo"),
   "data-table": () => import("@/patterns/data-table/demo"),
   "image-comparison": () => import("@/patterns/image-comparison/demo"),
+  "swipe-actions": () => import("@/patterns/swipe-actions/demo"),
   "filter-chips": () => import("@/patterns/filter-chips/demo"),
   "checkbox-group": () => import("@/patterns/checkbox-group/demo"),
   "radio-group": () => import("@/patterns/radio-group/demo"),

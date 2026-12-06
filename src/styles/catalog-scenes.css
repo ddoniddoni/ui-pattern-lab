@@ -625,6 +625,68 @@
     animation: none;
   }
 }
+.scene-swipe-actions {
+  --scene-bg: #dce8f4;
+  --dot: #b8c8da;
+}
+.mini-swipe {
+  position: relative;
+  width: 84%;
+  overflow: hidden;
+  border-radius: 5cqw;
+  box-shadow: 0 2cqw 5cqw #34537920;
+  background: #1767d7;
+  font-size: 5.4cqw;
+}
+.mini-swipe > div {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 4cqw;
+  padding: 6cqw;
+  background: white;
+  transform: translateX(-20cqw);
+}
+.mini-swipe > div svg {
+  width: 14cqw;
+  height: 14cqw;
+  padding: 3cqw;
+  color: #1767d7;
+  border-radius: 5cqw;
+  background: #e7f1ff;
+}
+.mini-swipe > span {
+  display: grid;
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 20cqw;
+  justify-items: center;
+  align-content: center;
+  color: white;
+  font-size: 4cqw;
+  font-weight: 600;
+}
+.mini-swipe > span svg {
+  width: 7cqw;
+  height: 7cqw;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mini-swipe > div {
+    animation: swipe-reveal 3.8s ease-in-out infinite;
+  }
+}
+@keyframes swipe-reveal {
+  0%,
+  24%,
+  100% {
+    transform: translateX(0);
+  }
+  41%,
+  82% {
+    transform: translateX(-20cqw);
+  }
+}
 .scene-image-comparison {
   --scene-bg: #dceae9;
   --dot: #b2ccca;
