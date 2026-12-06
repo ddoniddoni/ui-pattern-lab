@@ -1,3 +1,93 @@
+.scene-date-range-picker {
+  --scene-bg: #e3eee6;
+  --dot: #bad1c8;
+}
+.mini-stay {
+  width: min(66%, 202px);
+  transform: rotate(-4deg);
+  background: #fffefa;
+  border: 1.5px solid #373f43;
+  border-radius: 9px;
+  box-shadow: 3px 4px 0 #20383233;
+  overflow: hidden;
+  font-size: min(3.9cqw, 12px);
+}
+.mini-stay-cover {
+  aspect-ratio: 3.3;
+  background: #f5b378 url("/lodge-sunset.webp") center 48% / cover;
+}
+.mini-stay-month {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 3% 8%;
+  font-size: 1.15em;
+}
+.mini-stay-month svg {
+  width: 1em;
+  height: 1em;
+}
+.mini-stay-week {
+  margin: 0 6% 7%;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  position: relative;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.mini-stay-week::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(100% / 7) 0 calc(100% * 2 / 7);
+  border-radius: 100px;
+  background: #c0e5d8;
+  transform-origin: 12.5% center;
+}
+.mini-stay-week span {
+  display: grid;
+  place-items: center;
+  position: relative;
+  aspect-ratio: 1;
+  line-height: 1;
+  border-radius: 50%;
+}
+.mini-stay-week span:is(:nth-child(3), :nth-child(6)) {
+  color: white;
+  background: #115949;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mini-stay-week::before {
+    animation: extend-stay 4s ease-in-out infinite;
+  }
+  .mini-stay-week span:nth-child(6) {
+    animation: mark-checkout 4s ease-in-out infinite;
+  }
+}
+@keyframes extend-stay {
+  0%,
+  16%,
+  100% {
+    transform: scaleX(0.15);
+  }
+  50%,
+  82% {
+    transform: scaleX(1);
+  }
+}
+@keyframes mark-checkout {
+  0%,
+  38%,
+  96%,
+  100% {
+    background: transparent;
+    color: #292c34;
+  }
+  50%,
+  82% {
+    background: #115949;
+    color: white;
+  }
+}
 .scene-time-picker {
   --scene-bg: #f4e4d5;
   --dot: #d6bda8;

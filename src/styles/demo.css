@@ -1,5 +1,6 @@
 @import "./tabs.css";
 @import "./lab-demos.css";
+@import "./date-range-picker.css";
 
 .demo-root {
   color-scheme: light;

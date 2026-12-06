@@ -7,6 +7,7 @@ import { tabsGuide } from "@/patterns/tabs/guide";
 import { accordionGuide } from "@/patterns/accordion/guide";
 import { selectGuide } from "@/patterns/select/guide";
 import { comboboxGuide } from "@/patterns/combobox/guide";
+import { dateRangePickerGuide } from "@/patterns/date-range-picker/guide";
 import { textFieldGuide } from "@/patterns/text-field/guide";
 import { formValidationGuide } from "@/patterns/form-validation/guide";
 import { fileUploadGuide } from "@/patterns/file-upload/guide";
@@ -37,6 +38,7 @@ export const guides = {
   accordion: accordionGuide,
   select: selectGuide,
   combobox: comboboxGuide,
+  "date-range-picker": dateRangePickerGuide,
   "text-field": textFieldGuide,
   "form-validation": formValidationGuide,
   "file-upload": fileUploadGuide,

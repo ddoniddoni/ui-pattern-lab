@@ -24,6 +24,11 @@ const sources = {
   tabs: ["tabs/component.tsx", "tabs/demo.tsx"],
   accordion: ["accordion/component.tsx", "accordion/demo.tsx"],
   select: ["select/component.tsx", "select/demo.tsx"],
+  "date-range-picker": [
+    "date-range-picker/component.tsx",
+    "date-range-picker/demo.tsx",
+    "date-range-picker/calendar.ts",
+  ],
   combobox: [
     "combobox/component.tsx",
     "combobox/demo.tsx",
