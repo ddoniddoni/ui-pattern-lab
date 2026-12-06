@@ -6,6 +6,9 @@ import type { PatternSlug } from "@/lib/catalog";
 const scenes = {
   "modal-dialog": dynamic(() => import("@/patterns/modal-dialog/thumbnail")),
   drawer: dynamic(() => import("@/patterns/drawer/thumbnail")),
+  "snap-bottom-sheet": dynamic(
+    () => import("@/patterns/snap-bottom-sheet/thumbnail"),
+  ),
   popover: dynamic(() => import("@/patterns/popover/thumbnail")),
   "selection-menu": dynamic(
     () => import("@/patterns/selection-menu/thumbnail"),
@@ -28,6 +31,12 @@ const scenes = {
   "loading-button": dynamic(
     () => import("@/patterns/loading-button/thumbnail"),
   ),
+  "pull-to-refresh": dynamic(
+    () => import("@/patterns/pull-to-refresh/thumbnail"),
+  ),
+  "hold-to-confirm": dynamic(
+    () => import("@/patterns/hold-to-confirm/thumbnail"),
+  ),
   skeleton: dynamic(() => import("@/patterns/skeleton/thumbnail")),
   "empty-state": dynamic(() => import("@/patterns/empty-state/thumbnail")),
   "copy-button": dynamic(() => import("@/patterns/copy-button/thumbnail")),
@@ -40,6 +49,7 @@ const scenes = {
   "image-comparison": dynamic(
     () => import("@/patterns/image-comparison/thumbnail"),
   ),
+  "swipe-actions": dynamic(() => import("@/patterns/swipe-actions/thumbnail")),
   "filter-chips": dynamic(() => import("@/patterns/filter-chips/thumbnail")),
   "checkbox-group": dynamic(
     () => import("@/patterns/checkbox-group/thumbnail"),

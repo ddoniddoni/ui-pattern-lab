@@ -1,5 +1,6 @@
 import { modalDialog } from "@/patterns/modal-dialog/meta";
 import { drawer } from "@/patterns/drawer/meta";
+import { snapBottomSheet } from "@/patterns/snap-bottom-sheet/meta";
 import { popover } from "@/patterns/popover/meta";
 import { selectionMenu } from "@/patterns/selection-menu/meta";
 import { tooltip } from "@/patterns/tooltip/meta";
@@ -21,6 +22,8 @@ import { numberStepper } from "@/patterns/number-stepper/meta";
 import { progressBar } from "@/patterns/progress-bar/meta";
 import { toast } from "@/patterns/toast/meta";
 import { loadingButton } from "@/patterns/loading-button/meta";
+import { pullToRefresh } from "@/patterns/pull-to-refresh/meta";
+import { holdToConfirm } from "@/patterns/hold-to-confirm/meta";
 import { skeleton } from "@/patterns/skeleton/meta";
 import { emptyState } from "@/patterns/empty-state/meta";
 import { copyButton } from "@/patterns/copy-button/meta";
@@ -29,11 +32,13 @@ import { breadcrumb } from "@/patterns/breadcrumb/meta";
 import { dataTable } from "@/patterns/data-table/meta";
 import { reorderableList } from "@/patterns/reorderable-list/meta";
 import { imageComparison } from "@/patterns/image-comparison/meta";
+import { swipeActions } from "@/patterns/swipe-actions/meta";
 import { filterChips } from "@/patterns/filter-chips/meta";
 import type { CategoryId, PatternMeta } from "./types";
 const entries = [
   modalDialog,
   drawer,
+  snapBottomSheet,
   popover,
   selectionMenu,
   tooltip,
@@ -55,6 +60,8 @@ const entries = [
   progressBar,
   toast,
   loadingButton,
+  pullToRefresh,
+  holdToConfirm,
   skeleton,
   emptyState,
   copyButton,
@@ -63,6 +70,7 @@ const entries = [
   dataTable,
   reorderableList,
   imageComparison,
+  swipeActions,
   filterChips,
 ] as const satisfies readonly PatternMeta[];
 export type PatternSlug = (typeof entries)[number]["slug"];

@@ -1,6 +1,7 @@
 import "server-only";
 import { modalGuide } from "@/patterns/modal-dialog/guide";
 import { drawerGuide } from "@/patterns/drawer/guide";
+import { snapBottomSheetGuide } from "@/patterns/snap-bottom-sheet/guide";
 import { popoverGuide } from "@/patterns/popover/guide";
 import { selectionMenuGuide } from "@/patterns/selection-menu/guide";
 import { tooltipGuide } from "@/patterns/tooltip/guide";
@@ -15,6 +16,8 @@ import { formValidationGuide } from "@/patterns/form-validation/guide";
 import { fileUploadGuide } from "@/patterns/file-upload/guide";
 import { toastGuide } from "@/patterns/toast/guide";
 import { loadingButtonGuide } from "@/patterns/loading-button/guide";
+import { pullToRefreshGuide } from "@/patterns/pull-to-refresh/guide";
+import { holdToConfirmGuide } from "@/patterns/hold-to-confirm/guide";
 import { skeletonGuide } from "@/patterns/skeleton/guide";
 import { emptyStateGuide } from "@/patterns/empty-state/guide";
 import { copyButtonGuide } from "@/patterns/copy-button/guide";
@@ -23,6 +26,7 @@ import { breadcrumbGuide } from "@/patterns/breadcrumb/guide";
 import { dataTableGuide } from "@/patterns/data-table/guide";
 import { reorderableListGuide } from "@/patterns/reorderable-list/guide";
 import { imageComparisonGuide } from "@/patterns/image-comparison/guide";
+import { swipeActionsGuide } from "@/patterns/swipe-actions/guide";
 import { filterChipsGuide } from "@/patterns/filter-chips/guide";
 import { checkboxGroupGuide } from "@/patterns/checkbox-group/guide";
 import { radioGroupGuide } from "@/patterns/radio-group/guide";
@@ -36,6 +40,7 @@ import type { PatternGuide } from "./guide-types";
 export const guides = {
   "modal-dialog": modalGuide,
   drawer: drawerGuide,
+  "snap-bottom-sheet": snapBottomSheetGuide,
   popover: popoverGuide,
   "selection-menu": selectionMenuGuide,
   tooltip: tooltipGuide,
@@ -50,6 +55,8 @@ export const guides = {
   "file-upload": fileUploadGuide,
   toast: toastGuide,
   "loading-button": loadingButtonGuide,
+  "pull-to-refresh": pullToRefreshGuide,
+  "hold-to-confirm": holdToConfirmGuide,
   skeleton: skeletonGuide,
   "empty-state": emptyStateGuide,
   "copy-button": copyButtonGuide,
@@ -58,6 +65,7 @@ export const guides = {
   "data-table": dataTableGuide,
   "reorderable-list": reorderableListGuide,
   "image-comparison": imageComparisonGuide,
+  "swipe-actions": swipeActionsGuide,
   "filter-chips": filterChipsGuide,
   "checkbox-group": checkboxGroupGuide,
   "radio-group": radioGroupGuide,

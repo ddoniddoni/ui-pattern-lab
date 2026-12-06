@@ -12,6 +12,11 @@ import type { ReadySlug } from "@/lib/catalog";
 const sources = {
   "modal-dialog": ["modal-dialog/component.tsx", "modal-dialog/demo.tsx"],
   drawer: ["drawer/component.tsx", "drawer/demo.tsx"],
+  "snap-bottom-sheet": [
+    "snap-bottom-sheet/component.tsx",
+    "snap-bottom-sheet/demo.tsx",
+    "snap-bottom-sheet/snap-bottom-sheet.css",
+  ],
   "selection-menu": [
     "selection-menu/component.tsx",
     "selection-menu/demo.tsx",
@@ -54,6 +59,16 @@ const sources = {
   "file-upload": ["file-upload/component.tsx", "file-upload/demo.tsx"],
   toast: ["toast/component.tsx", "toast/demo.tsx"],
   "loading-button": ["loading-button/component.tsx", "loading-button/demo.tsx"],
+  "pull-to-refresh": [
+    "pull-to-refresh/component.tsx",
+    "pull-to-refresh/demo.tsx",
+    "pull-to-refresh/pull-to-refresh.css",
+  ],
+  "hold-to-confirm": [
+    "hold-to-confirm/component.tsx",
+    "hold-to-confirm/demo.tsx",
+    "hold-to-confirm/hold-to-confirm.css",
+  ],
   skeleton: ["skeleton/component.tsx", "skeleton/demo.tsx"],
   "empty-state": ["empty-state/component.tsx", "empty-state/demo.tsx"],
   "copy-button": ["copy-button/component.tsx", "copy-button/demo.tsx"],
@@ -68,6 +83,11 @@ const sources = {
   "image-comparison": [
     "image-comparison/component.tsx",
     "image-comparison/demo.tsx",
+  ],
+  "swipe-actions": [
+    "swipe-actions/component.tsx",
+    "swipe-actions/demo.tsx",
+    "swipe-actions/swipe-actions.css",
   ],
   "filter-chips": ["filter-chips/component.tsx", "filter-chips/demo.tsx"],
   "checkbox-group": ["checkbox-group/component.tsx", "checkbox-group/demo.tsx"],
