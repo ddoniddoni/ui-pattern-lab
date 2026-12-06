@@ -13,6 +13,7 @@ const scenes = {
   select: dynamic(() => import("@/patterns/select/thumbnail")),
   combobox: dynamic(() => import("@/patterns/combobox/thumbnail")),
   "text-field": dynamic(() => import("@/patterns/text-field/thumbnail")),
+  "amount-input": dynamic(() => import("@/patterns/amount-input/thumbnail")),
   "form-validation": dynamic(
     () => import("@/patterns/form-validation/thumbnail"),
   ),

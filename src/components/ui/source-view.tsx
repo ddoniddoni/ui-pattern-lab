@@ -12,7 +12,9 @@ export async function SourceView({
 }) {
   const files = await getSources(slug);
   const items = files.map(({ path, raw, html }, index) => {
-    const label = ["Component", "Usage", "Placement"][index];
+    const label = path.endsWith(".css")
+      ? "Styles"
+      : ["Component", "Usage", "Placement"][index];
     return {
       id: label,
       label,

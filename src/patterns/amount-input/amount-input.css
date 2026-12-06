@@ -1,0 +1,233 @@
+.won-field {
+  --won-accent: light-dark(#1769db, #80b7ff);
+  --won-muted: light-dark(#99a5b3, #7e8b9b);
+  --won-rule: light-dark(#e2e6eb, #404650);
+  color: light-dark(#191f28, #f2f4f6);
+  container-type: inline-size;
+}
+.won-field > label {
+  display: block;
+  font-size: clamp(20px, 6.8cqi, 24px);
+  font-weight: 750;
+  line-height: 1.4;
+  letter-spacing: -0.045em;
+  cursor: text;
+}
+.won-entry {
+  display: flex;
+  position: relative;
+  align-items: center;
+  margin-top: 17px;
+  padding-block: 4px;
+  box-shadow: inset 0 -2px var(--won-rule);
+}
+.won-entry::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--won-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.won-entry:focus-within::after,
+.won-field[data-error="true"] .won-entry::after {
+  transform: scaleX(1);
+}
+.won-number {
+  flex: 1;
+  min-width: 0;
+  container-type: inline-size;
+  display: grid;
+  --digit-size: 19cqi;
+}
+.won-number:is([data-length="9"], [data-length="10"]) {
+  --digit-size: 15.5cqi;
+}
+.won-number[data-length="11"] {
+  --digit-size: 13.5cqi;
+}
+.won-number input,
+.won-unit {
+  grid-area: 1/1;
+  min-width: 0;
+  width: 100%;
+  height: 60px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: min(42px, var(--digit-size));
+  font-weight: 720;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+  line-height: 60px;
+}
+.won-number input {
+  caret-color: var(--won-accent);
+  outline: none;
+}
+.won-number input::placeholder,
+.won-number input:placeholder-shown + .won-unit {
+  color: var(--won-muted);
+  opacity: 1;
+}
+.won-number input::selection {
+  background: light-dark(#dbeaff, #284c79);
+  color: inherit;
+}
+.won-unit {
+  white-space: nowrap;
+  overflow: hidden;
+  pointer-events: none;
+}
+.won-unit span {
+  visibility: hidden;
+  margin-right: 0.09em;
+}
+.won-entry button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  margin-right: -8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: light-dark(#8994a3, #98a3b3);
+  cursor: pointer;
+}
+.won-entry button:disabled {
+  visibility: hidden;
+}
+.won-entry button:hover {
+  color: light-dark(#495669, #fff);
+}
+.won-field p {
+  min-height: 22px;
+  margin: 9px 0 0;
+  color: var(--won-accent);
+  font-size: clamp(13px, 4.5cqi, 15px);
+  font-weight: 600;
+  line-height: 22px;
+  letter-spacing: -0.025em;
+  word-break: keep-all;
+}
+.won-field[data-error="true"] {
+  --won-accent: light-dark(#cc3045, #ff8999);
+}
+.demo-surface.transfer-scene {
+  background: light-dark(#f2f4f6, #111316);
+  padding: clamp(10px, 3cqw, 26px);
+}
+.transfer {
+  --transfer-blue: light-dark(#1464dc, #80b7ff);
+  width: min(100%, 432px);
+  padding: clamp(20px, 6.5cqw, 30px) clamp(16px, 5.8cqw, 28px);
+  border-radius: 24px;
+  color: light-dark(#191f28, #f2f4f6);
+  background: light-dark(#fff, #202328);
+  letter-spacing: -0.025em;
+  box-shadow: 0 3px 12px #121f3406;
+  container-type: inline-size;
+}
+.transfer-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(5px, 2.5cqi, 9px);
+  margin-top: 18px;
+}
+.transfer-shortcuts button {
+  min-height: 44px;
+  background: light-dark(#f1f4f7, #32363e);
+  color: light-dark(#3d4858, #e4e8ed);
+  border-radius: 12px;
+  font-size: clamp(13px, 5.25cqi, 16px);
+  font-weight: 650;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+.transfer-shortcuts button:last-child {
+  background: light-dark(#eaf3ff, #223c5b);
+  color: var(--transfer-blue);
+}
+.transfer-shortcuts button:disabled {
+  opacity: 0.45;
+}
+.transfer-shortcuts button:enabled:hover {
+  background: light-dark(#e0ebfa, #35465d);
+}
+.transfer-shortcuts button:enabled:active {
+  background: light-dark(#d7e5fb, #405875);
+}
+.transfer-balance {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 28px;
+  font-size: clamp(13px, 4.8cqi, 15px);
+  font-weight: 550;
+  line-height: 1.5;
+  color: light-dark(#596678, #b7c1ce);
+}
+.transfer-balance strong {
+  margin-left: auto;
+  font-size: 1.06em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: light-dark(#303b4b, #f2f4f6);
+}
+.transfer-digits {
+  display: flex;
+  overflow: hidden;
+}
+.transfer-track {
+  height: 6px;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 12px;
+  background: light-dark(#ecf1f7, #394350);
+}
+.transfer-track div {
+  height: 100%;
+  border-radius: inherit;
+  background: light-dark(#3182f6, #70a9ff);
+  transform-origin: left;
+}
+.transfer-track[data-over="true"] {
+  background: light-dark(#fde2e6, #64333d);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .transfer-digits span {
+    animation: transfer-digit-in 0.2s cubic-bezier(0.22, 0.78, 0.2, 1);
+  }
+  .won-entry::after,
+  .transfer-track div {
+    transition: transform 0.24s cubic-bezier(0.22, 0.78, 0.2, 1);
+  }
+  .transfer-shortcuts button,
+  .won-entry button {
+    transition:
+      transform 0.14s,
+      background-color 0.14s;
+  }
+  .transfer-shortcuts button:enabled:active,
+  .won-entry button:active {
+    transform: scale(0.95);
+  }
+}
+@keyframes transfer-digit-in {
+  from {
+    transform: translateY(0.55em);
+    opacity: 0.3;
+  }
+}
+@media (forced-colors: active) {
+  .won-number input:focus-visible {
+    outline: 2px solid Highlight;
+  }
+}

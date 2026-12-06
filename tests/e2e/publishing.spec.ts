@@ -75,6 +75,7 @@ test("공개 목록의 실제 소스와 공유 주소, 독립 데모의 색인 �
     if (["combobox", "popover", "tooltip"].includes(slug)) {
       sources.push(["Placement", "../use-popup-placement.ts"]);
     }
+    if (slug === "amount-input") sources.push(["Styles", "amount-input.css"]);
     for (const [tab, file] of sources) {
       await page.getByRole("tab", { name: tab, exact: true }).click();
       const source = await readFile(

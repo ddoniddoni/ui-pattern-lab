@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { createHighlighterCore } from "shiki/core";
 import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
 import tsx from "shiki/langs/tsx.mjs";
+import css from "shiki/langs/css.mjs";
 import light from "shiki/themes/github-light.mjs";
 import dark from "shiki/themes/github-dark.mjs";
 import type { ReadySlug } from "@/lib/catalog";
@@ -30,6 +31,11 @@ const sources = {
     "use-popup-placement.ts",
   ],
   "text-field": ["text-field/component.tsx", "text-field/demo.tsx"],
+  "amount-input": [
+    "amount-input/component.tsx",
+    "amount-input/demo.tsx",
+    "amount-input/amount-input.css",
+  ],
   "form-validation": [
     "form-validation/component.tsx",
     "form-validation/demo.tsx",
@@ -53,7 +59,7 @@ const sources = {
 } satisfies Record<ReadySlug, [string, string, string?]>;
 
 const highlighter = createHighlighterCore({
-  langs: [tsx],
+  langs: [tsx, css],
   themes: [light, dark],
   engine: createJavaScriptRegexEngine(),
 });
@@ -66,7 +72,7 @@ export function getSources(slug: ReadySlug) {
         highlighter,
       ]);
       const html = engine.codeToHtml(raw, {
-        lang: "tsx",
+        lang: path.endsWith(".css") ? "css" : "tsx",
         themes: { light: "github-light", dark: "github-dark" },
       });
       return { path: `src/patterns/${path}`, raw, html };

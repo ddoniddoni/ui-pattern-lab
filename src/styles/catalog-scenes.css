@@ -1,4 +1,5 @@
 .scene-tooltip,
+.scene-amount-input,
 .scene-slider,
 .scene-progress-bar,
 .scene-copy-button,
@@ -33,6 +34,76 @@
   --scene-bg: #f3e2d1;
   --dot: #d8c0aa;
   --accent: #efd1b5;
+}
+.mini-amount {
+  width: 76%;
+  padding: 5cqw 6cqw;
+  border-radius: 6cqw;
+  box-shadow: 0 1.5cqw 5cqw #25497716;
+  background: #fff;
+  color: #191f28;
+  font-size: 5cqw;
+  letter-spacing: -0.03em;
+  line-height: 1.4;
+}
+.mini-amount > div {
+  display: grid;
+  font-variant-numeric: tabular-nums;
+  font-weight: 740;
+  font-size: 8cqw;
+  border-bottom: 0.65cqw solid #3182f6;
+  padding-block: 2.7cqw 1.5cqw;
+}
+.mini-amount > div span {
+  grid-area: 1/1;
+  opacity: 0;
+}
+.mini-amount > div span:last-child {
+  opacity: 1;
+}
+.mini-amount > div span::after {
+  content: "원";
+  margin-left: 0.6cqw;
+  padding-left: 0.6cqw;
+  border-left: 0.6cqw solid #3182f6;
+}
+.mini-amount footer {
+  display: flex;
+  gap: 2cqw;
+  margin-top: 4cqw;
+  font-size: 4cqw;
+  font-weight: 640;
+}
+.mini-amount footer span {
+  flex: 1;
+  padding-block: 1.5cqw;
+  border-radius: 2.5cqw;
+  background: #f1f4f7;
+  text-align: center;
+}
+.mini-amount footer span:last-child {
+  color: #1464dc;
+  background: #eaf3ff;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mini-amount > div span {
+    animation: mini-amount-type 3.6s step-end infinite;
+  }
+  .mini-amount > div span:nth-child(2) {
+    animation-delay: -2.4s;
+  }
+  .mini-amount > div span:last-child {
+    animation-delay: -1.2s;
+  }
+}
+@keyframes mini-amount-type {
+  0% {
+    opacity: 1;
+  }
+  33.333%,
+  100% {
+    opacity: 0;
+  }
 }
 .mini-example {
   height: 100%;
