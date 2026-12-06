@@ -12,6 +12,11 @@ import type { ReadySlug } from "@/lib/catalog";
 const sources = {
   "modal-dialog": ["modal-dialog/component.tsx", "modal-dialog/demo.tsx"],
   drawer: ["drawer/component.tsx", "drawer/demo.tsx"],
+  "snap-bottom-sheet": [
+    "snap-bottom-sheet/component.tsx",
+    "snap-bottom-sheet/demo.tsx",
+    "snap-bottom-sheet/snap-bottom-sheet.css",
+  ],
   "selection-menu": [
     "selection-menu/component.tsx",
     "selection-menu/demo.tsx",
@@ -68,6 +73,11 @@ const sources = {
   "image-comparison": [
     "image-comparison/component.tsx",
     "image-comparison/demo.tsx",
+  ],
+  "swipe-actions": [
+    "swipe-actions/component.tsx",
+    "swipe-actions/demo.tsx",
+    "swipe-actions/swipe-actions.css",
   ],
   "filter-chips": ["filter-chips/component.tsx", "filter-chips/demo.tsx"],
   "checkbox-group": ["checkbox-group/component.tsx", "checkbox-group/demo.tsx"],

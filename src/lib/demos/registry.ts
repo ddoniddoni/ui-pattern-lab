@@ -4,6 +4,7 @@ import type { ComponentType } from "react";
 export const demoLoaders = {
   "modal-dialog": () => import("@/patterns/modal-dialog/demo"),
   drawer: () => import("@/patterns/drawer/demo"),
+  "snap-bottom-sheet": () => import("@/patterns/snap-bottom-sheet/demo"),
   popover: () => import("@/patterns/popover/demo"),
   "selection-menu": () => import("@/patterns/selection-menu/demo"),
   tooltip: () => import("@/patterns/tooltip/demo"),
@@ -26,6 +27,7 @@ export const demoLoaders = {
   breadcrumb: () => import("@/patterns/breadcrumb/demo"),
   "data-table": () => import("@/patterns/data-table/demo"),
   "image-comparison": () => import("@/patterns/image-comparison/demo"),
+  "swipe-actions": () => import("@/patterns/swipe-actions/demo"),
   "filter-chips": () => import("@/patterns/filter-chips/demo"),
   "checkbox-group": () => import("@/patterns/checkbox-group/demo"),
   "radio-group": () => import("@/patterns/radio-group/demo"),
