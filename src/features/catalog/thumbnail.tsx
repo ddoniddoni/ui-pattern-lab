@@ -15,6 +15,9 @@ const scenes = {
   accordion: dynamic(() => import("@/patterns/accordion/thumbnail")),
   select: dynamic(() => import("@/patterns/select/thumbnail")),
   combobox: dynamic(() => import("@/patterns/combobox/thumbnail")),
+  "date-range-picker": dynamic(
+    () => import("@/patterns/date-range-picker/thumbnail"),
+  ),
   "text-field": dynamic(() => import("@/patterns/text-field/thumbnail")),
   "form-validation": dynamic(
     () => import("@/patterns/form-validation/thumbnail"),
@@ -30,6 +33,9 @@ const scenes = {
   pagination: dynamic(() => import("@/patterns/pagination/thumbnail")),
   breadcrumb: dynamic(() => import("@/patterns/breadcrumb/thumbnail")),
   "data-table": dynamic(() => import("@/patterns/data-table/thumbnail")),
+  "image-comparison": dynamic(
+    () => import("@/patterns/image-comparison/thumbnail"),
+  ),
   "filter-chips": dynamic(() => import("@/patterns/filter-chips/thumbnail")),
   "checkbox-group": dynamic(
     () => import("@/patterns/checkbox-group/thumbnail"),
@@ -37,6 +43,7 @@ const scenes = {
   "radio-group": dynamic(() => import("@/patterns/radio-group/thumbnail")),
   switch: dynamic(() => import("@/patterns/switch/thumbnail")),
   slider: dynamic(() => import("@/patterns/slider/thumbnail")),
+  "time-picker": dynamic(() => import("@/patterns/time-picker/thumbnail")),
   "number-stepper": dynamic(
     () => import("@/patterns/number-stepper/thumbnail"),
   ),

@@ -31,6 +31,11 @@ const sources = {
   tabs: ["tabs/component.tsx", "tabs/demo.tsx"],
   accordion: ["accordion/component.tsx", "accordion/demo.tsx"],
   select: ["select/component.tsx", "select/demo.tsx"],
+  "date-range-picker": [
+    "date-range-picker/component.tsx",
+    "date-range-picker/demo.tsx",
+    "date-range-picker/calendar.ts",
+  ],
   combobox: [
     "combobox/component.tsx",
     "combobox/demo.tsx",
@@ -50,11 +55,16 @@ const sources = {
   pagination: ["pagination/component.tsx", "pagination/demo.tsx"],
   breadcrumb: ["breadcrumb/component.tsx", "breadcrumb/demo.tsx"],
   "data-table": ["data-table/component.tsx", "data-table/demo.tsx"],
+  "image-comparison": [
+    "image-comparison/component.tsx",
+    "image-comparison/demo.tsx",
+  ],
   "filter-chips": ["filter-chips/component.tsx", "filter-chips/demo.tsx"],
   "checkbox-group": ["checkbox-group/component.tsx", "checkbox-group/demo.tsx"],
   "radio-group": ["radio-group/component.tsx", "radio-group/demo.tsx"],
   switch: ["switch/component.tsx", "switch/demo.tsx"],
   slider: ["slider/component.tsx", "slider/demo.tsx"],
+  "time-picker": ["time-picker/component.tsx", "time-picker/demo.tsx"],
   "number-stepper": ["number-stepper/component.tsx", "number-stepper/demo.tsx"],
   "progress-bar": ["progress-bar/component.tsx", "progress-bar/demo.tsx"],
 } satisfies Record<ReadySlug, [string, string, string?, string?]>;

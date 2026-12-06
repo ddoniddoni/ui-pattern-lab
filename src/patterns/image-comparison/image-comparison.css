@@ -1,0 +1,306 @@
+@property --comparison-cut {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+.demo-surface.seasons-scene {
+  --wash: light-dark(#e4eee9, #15232b);
+  --dots: light-dark(#b8cfc6, #324550);
+  padding: clamp(10px, 3cqw, 26px);
+}
+.seasons-card {
+  width: min(100%, 740px);
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: 19px;
+  background: var(--paper);
+  box-shadow:
+    0 12px 32px #152f3721,
+    0 2px 5px #12242b14,
+    0 0 0 1px light-dark(#1f443823, #a1bdc443);
+}
+.comparison-view {
+  --handle: clamp(46px, 7.6cqw, 56px);
+  --edge: calc(var(--handle) / 2 + 4px);
+  --grip-position: clamp(
+    var(--edge),
+    var(--comparison-cut),
+    100% - var(--edge)
+  );
+  --threshold: 16;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: min(96cqw, 336px);
+  overflow: hidden;
+  background: #33545e;
+  color: white;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y pinch-zoom;
+  cursor: ew-resize;
+}
+.comparison-image,
+.comparison-view input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background-position: 47% center;
+  background-size: cover;
+}
+.comparison-view input {
+  opacity: 0;
+  margin: 0;
+}
+.comparison-first {
+  clip-path: inset(0 calc(100% - var(--comparison-cut)) 0 0);
+}
+.comparison-caption {
+  position: absolute;
+  top: clamp(12px, 2.7cqw, 20px);
+  left: clamp(12px, 2.7cqw, 20px);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 20px;
+  border: 1px solid #fff6;
+  background: #0c242cc4;
+  box-shadow: 0 2px 6px #00192924;
+  backdrop-filter: blur(10px);
+  font-size: 14px;
+  line-height: 1.25;
+  font-weight: 650;
+  pointer-events: none;
+  opacity: clamp(0, (var(--share) - var(--threshold)) / 5, 1);
+}
+.comparison-caption span {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 520;
+}
+.comparison-caption svg {
+  color: #ffdc80;
+  width: 17px;
+  height: 17px;
+}
+.comparison-caption + .comparison-caption {
+  left: auto;
+  right: clamp(12px, 2.7cqw, 20px);
+  background: #122548c7;
+}
+.comparison-caption + .comparison-caption svg {
+  color: #a9e3ff;
+}
+.comparison-seam,
+.comparison-grip {
+  position: absolute;
+}
+.comparison-view[data-axis="vertical"] .comparison-seam,
+.comparison-grip {
+  touch-action: none;
+}
+.comparison-seam {
+  height: 100%;
+  top: 0;
+  left: var(--comparison-cut);
+  width: 44px;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+}
+.comparison-seam::before {
+  content: "";
+  display: block;
+  width: 3px;
+  height: 100%;
+  background: #fff;
+  box-shadow: 0 0 5px #04172cb3;
+}
+.comparison-grip {
+  top: 50%;
+  left: var(--grip-position);
+  transform: translate(-50%, -50%);
+  width: var(--handle);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ffffff56, #ffffff0a), #0a203c75;
+  backdrop-filter: blur(13px) saturate(135%);
+  box-shadow:
+    0 2px 13px #04122254,
+    inset 0 1px 4px #fff8;
+}
+.comparison-grip svg {
+  width: 58%;
+  height: 58%;
+  stroke-width: 2.3;
+  filter: drop-shadow(0 1px 2px #0007);
+}
+.comparison-view:has(input:focus-visible) .comparison-grip {
+  outline: 3px solid #10283e;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 6px #fff;
+}
+.comparison-view[data-dragging="true"] .comparison-grip {
+  background-color: #11294dc2;
+}
+.comparison-view[data-axis="vertical"] {
+  --threshold: 15;
+  cursor: ns-resize;
+}
+.comparison-view[data-axis="vertical"] .comparison-first {
+  clip-path: inset(0 0 calc(100% - var(--comparison-cut)) 0);
+}
+.comparison-view[data-axis="vertical"]
+  .comparison-caption
+  + .comparison-caption {
+  top: auto;
+  bottom: clamp(12px, 2.7cqw, 20px);
+}
+.comparison-view[data-axis="vertical"] .comparison-seam {
+  width: 100%;
+  height: 44px;
+  top: var(--comparison-cut);
+  left: 0;
+  transform: translateY(-50%);
+}
+.comparison-view[data-axis="vertical"] .comparison-seam::before {
+  width: 100%;
+  height: 3px;
+}
+.comparison-view[data-axis="vertical"] .comparison-grip {
+  left: 50%;
+  top: var(--grip-position);
+}
+
+.seasons-controls,
+.seasons-controls h2,
+.seasons-controls [role="group"],
+.seasons-controls button {
+  display: flex;
+  align-items: center;
+  line-height: 1.25;
+  gap: 7px;
+  white-space: nowrap;
+}
+.seasons-controls {
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 22px;
+}
+.seasons-controls h2 {
+  font-size: 18px;
+  font-weight: 720;
+  letter-spacing: -0.03em;
+  margin-right: auto;
+}
+.seasons-controls h2 svg {
+  color: light-dark(#276552, #9cdbc0);
+}
+.seasons-controls [role="group"] {
+  padding: 4px;
+  gap: 2px;
+  border-radius: 12px;
+  background: var(--field);
+}
+.seasons-controls button {
+  justify-content: center;
+  min-height: 40px;
+  font-size: 14px;
+  font-weight: 650;
+  padding: 0 14px;
+  color: var(--graphite);
+  border-radius: 9px;
+}
+.seasons-controls button svg {
+  width: 17px;
+  height: 17px;
+}
+.seasons-controls button[aria-pressed="true"] {
+  color: light-dark(#164c40, #aeefdb);
+  background: var(--paper);
+  box-shadow: 0 1px 4px #0002;
+}
+.seasons-controls .seasons-center {
+  padding-inline: 10px;
+}
+@media (hover: hover) {
+  .seasons-center:hover {
+    background: var(--field);
+  }
+  .comparison-grip:hover {
+    background-color: #0a203cb5;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .comparison-view[data-dragging="false"] {
+    transition: --comparison-cut 220ms cubic-bezier(0.2, 0.78, 0.2, 1);
+  }
+  .comparison-caption {
+    transition: opacity 100ms ease;
+  }
+}
+@container (max-width: 610px) {
+  .comparison-view {
+    --threshold: 23;
+  }
+  .seasons-controls {
+    gap: 8px;
+    padding: 12px;
+  }
+  .seasons-controls h2 {
+    font-size: 16px;
+  }
+  .seasons-controls button {
+    padding-inline: 10px;
+  }
+}
+@container (max-width: 465px) {
+  .comparison-view {
+    --threshold: 31;
+  }
+  .comparison-caption {
+    gap: 4px;
+    font-size: 13px;
+    padding: 7px 9px;
+  }
+  .comparison-caption span {
+    font-size: 12px;
+  }
+  .seasons-controls h2 {
+    display: none;
+  }
+  .seasons-controls button {
+    min-height: 44px;
+  }
+}
+@container (max-width: 324px) {
+  .seasons-controls {
+    padding: 9px 7px;
+    gap: 4px;
+  }
+  .seasons-controls button {
+    gap: 4px;
+    padding-inline: 7px;
+    font-size: 13px;
+  }
+  .seasons-controls .seasons-center {
+    padding-inline: 6px;
+  }
+}
+@media (forced-colors: active) {
+  .comparison-grip,
+  .comparison-caption {
+    background: Canvas;
+    color: CanvasText;
+  }
+  .seasons-controls button[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+}

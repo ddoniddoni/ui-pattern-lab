@@ -1,3 +1,215 @@
+.scene-date-range-picker {
+  --scene-bg: #e3eee6;
+  --dot: #bad1c8;
+}
+.mini-stay {
+  width: min(66%, 202px);
+  transform: rotate(-4deg);
+  background: #fffefa;
+  border: 1.5px solid #373f43;
+  border-radius: 9px;
+  box-shadow: 3px 4px 0 #20383233;
+  overflow: hidden;
+  font-size: min(3.9cqw, 12px);
+}
+.mini-stay-cover {
+  aspect-ratio: 3.3;
+  background: #f5b378 url("/lodge-sunset.webp") center 48% / cover;
+}
+.mini-stay-month {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 3% 8%;
+  font-size: 1.15em;
+}
+.mini-stay-month svg {
+  width: 1em;
+  height: 1em;
+}
+.mini-stay-week {
+  margin: 0 6% 7%;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  position: relative;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.mini-stay-week::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(100% / 7) 0 calc(100% * 2 / 7);
+  border-radius: 100px;
+  background: #c0e5d8;
+  transform-origin: 12.5% center;
+}
+.mini-stay-week span {
+  display: grid;
+  place-items: center;
+  position: relative;
+  aspect-ratio: 1;
+  line-height: 1;
+  border-radius: 50%;
+}
+.mini-stay-week span:is(:nth-child(3), :nth-child(6)) {
+  color: white;
+  background: #115949;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mini-stay-week::before {
+    animation: extend-stay 4s ease-in-out infinite;
+  }
+  .mini-stay-week span:nth-child(6) {
+    animation: mark-checkout 4s ease-in-out infinite;
+  }
+}
+@keyframes extend-stay {
+  0%,
+  16%,
+  100% {
+    transform: scaleX(0.15);
+  }
+  50%,
+  82% {
+    transform: scaleX(1);
+  }
+}
+@keyframes mark-checkout {
+  0%,
+  38%,
+  96%,
+  100% {
+    background: transparent;
+    color: #292c34;
+  }
+  50%,
+  82% {
+    background: #115949;
+    color: white;
+  }
+}
+.scene-time-picker {
+  --scene-bg: #f4e4d5;
+  --dot: #d6bda8;
+}
+.mini-time {
+  width: min(71%, 212px);
+  background: #fffdf7;
+  border: 1.5px solid #42474b;
+  border-radius: 10px;
+  box-shadow: 3px 4px 0 #27334833;
+  transform: rotate(-3deg);
+  overflow: hidden;
+}
+.mini-time-lake {
+  position: relative;
+  aspect-ratio: 2.65;
+  background: #df9d74 url("/lodge-panorama.webp") center / cover;
+}
+.mini-time-lake span {
+  position: absolute;
+  top: 19%;
+  left: 67%;
+  width: 7%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff7bb;
+  box-shadow: 0 0 12px 5px #ffbf66d9;
+}
+.mini-time-clock {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 4% 8%;
+  font-size: min(7.2cqw, 21px);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.mini-time-clock b::before {
+  content: "18:30";
+}
+.mini-time-clock svg {
+  width: 1.05em;
+  height: 1.05em;
+  color: #b04f21;
+}
+.mini-time-track {
+  margin: 0 8% 8%;
+  height: 5px;
+  position: relative;
+  background: linear-gradient(
+    90deg,
+    #474d99,
+    #fcae80 26%,
+    #63bbdb 50%,
+    #ffb96e 75%,
+    #434684
+  );
+  border-radius: 6px;
+}
+.mini-time-track::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  left: 77%;
+  width: 8px;
+  height: 14px;
+  border: 1.5px solid #303744;
+  border-radius: 4px;
+  background: #fffdf7;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mini-time-lake span {
+    animation: sun-path 6s ease-in-out infinite;
+  }
+  .mini-time-track::after {
+    animation: time-scrub 6s ease-in-out infinite;
+  }
+  .mini-time-clock b::before {
+    animation: time-readout 6s infinite;
+  }
+}
+@keyframes time-readout {
+  0%,
+  100% {
+    content: "18:30";
+  }
+  25%,
+  75% {
+    content: "12:00";
+  }
+  50% {
+    content: "07:00";
+  }
+}
+@keyframes sun-path {
+  0%,
+  100% {
+    left: 67%;
+    top: 19%;
+  }
+  25%,
+  75% {
+    left: 46%;
+    top: 7%;
+  }
+  46%,
+  54% {
+    left: 25%;
+    top: 19%;
+  }
+}
+@keyframes time-scrub {
+  0%,
+  100% {
+    left: 77%;
+  }
+  46%,
+  54% {
+    left: 28%;
+  }
+}
 .scene-tooltip,
 .scene-selection-menu,
 .scene-slider,
@@ -340,5 +552,80 @@
 @media (prefers-reduced-motion: reduce) {
   .mini-example em {
     animation: none;
+  }
+}
+.scene-image-comparison {
+  --scene-bg: #dceae9;
+  --dot: #b2ccca;
+}
+.mini-seasons {
+  position: relative;
+  width: min(75%, 219px);
+  aspect-ratio: 1.58;
+  border-radius: 9px;
+  transform: rotate(-3deg);
+  overflow: hidden;
+  border: 1.5px solid #354452;
+  box-shadow: 3px 4px 0 #23324133;
+  background: #4f7bb0 url("/lodge-winter-small.webp") 47% center / cover;
+}
+.mini-seasons-summer {
+  position: absolute;
+  inset: 0;
+  background: url("/lodge-summer-small.webp") 47% center / cover;
+  clip-path: inset(0 50% 0 0);
+}
+.mini-seasons-line {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: white;
+  box-shadow: 0 0 3px #03183588;
+}
+.mini-seasons-line svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: #fdfbf5f0;
+  width: min(10cqw, 28px);
+  height: min(10cqw, 28px);
+  color: #112c37;
+  border-radius: 50%;
+  padding: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mini-seasons-summer {
+    animation: season-reveal 5.5s ease-in-out infinite;
+  }
+  .mini-seasons-line {
+    animation: season-slide 5.5s ease-in-out infinite;
+  }
+}
+@keyframes season-reveal {
+  0%,
+  100% {
+    clip-path: inset(0 50% 0 0);
+  }
+  25% {
+    clip-path: inset(0 20% 0 0);
+  }
+  75% {
+    clip-path: inset(0 80% 0 0);
+  }
+}
+@keyframes season-slide {
+  0%,
+  100% {
+    left: 50%;
+  }
+  25% {
+    left: 80%;
+  }
+  75% {
+    left: 20%;
   }
 }
