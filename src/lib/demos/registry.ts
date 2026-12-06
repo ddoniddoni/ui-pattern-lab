@@ -10,6 +10,7 @@ export const demoLoaders = {
   accordion: () => import("@/patterns/accordion/demo"),
   select: () => import("@/patterns/select/demo"),
   combobox: () => import("@/patterns/combobox/demo"),
+  "date-range-picker": () => import("@/patterns/date-range-picker/demo"),
   "text-field": () => import("@/patterns/text-field/demo"),
   "form-validation": () => import("@/patterns/form-validation/demo"),
   "file-upload": () => import("@/patterns/file-upload/demo"),

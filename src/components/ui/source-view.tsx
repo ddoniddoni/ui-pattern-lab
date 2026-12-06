@@ -12,7 +12,11 @@ export async function SourceView({
 }) {
   const files = await getSources(slug);
   const items = files.map(({ path, raw, html }, index) => {
-    const label = ["Component", "Usage", "Placement"][index];
+    const label = [
+      "Component",
+      "Usage",
+      path.endsWith("/calendar.ts") ? "Calendar" : "Placement",
+    ][index];
     return {
       id: label,
       label,
@@ -44,8 +48,8 @@ export async function SourceView({
           <code> src/styles/globals.css</code>와 <code>demo.css</code>를
           불러오세요. 두 스타일시트가 참조하는 <code>tokens.css</code>,{" "}
           <code>scenes.css</code>,<code> tabs.css</code>,{" "}
-          <code>catalog-scenes.css</code>, <code>lab-demos.css</code>와 Tailwind
-          CSS v4도 필요합니다.
+          <code>catalog-scenes.css</code>, <code>lab-demos.css</code>,{" "}
+          <code>date-range-picker.css</code>와 Tailwind CSS v4도 필요합니다.
         </p>
       </div>
     </section>
