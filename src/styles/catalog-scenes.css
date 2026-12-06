@@ -1,3 +1,87 @@
+.scene-reorderable-list {
+  --scene-bg: #dcefe7;
+  --dot: #b5d1c5;
+}
+.mini-routine {
+  width: 62%;
+  padding: 3cqw;
+  background: white;
+  border: 1.5px solid #2b3749;
+  border-radius: 4cqw;
+  box-shadow: 1cqw 1.4cqw #1c384929;
+  color: #253046;
+  font-size: 3.8cqw;
+  line-height: 1.4;
+  font-weight: 660;
+}
+.mini-routine span {
+  display: flex;
+  align-items: center;
+  gap: 2.5cqw;
+  height: 13cqw;
+  padding-inline: 3cqw;
+  position: relative;
+}
+.mini-routine svg {
+  width: 5cqw;
+  height: 5cqw;
+  color: #286dd4;
+}
+.mini-routine svg:last-child {
+  margin-left: auto;
+  color: #627087;
+}
+.mini-routine span:nth-child(2) {
+  z-index: 1;
+  background: #ecf4ff;
+  border-radius: 2.4cqw;
+  box-shadow:
+    inset 0 0 0 1px #397ada,
+    0 1.2cqw 3cqw #192d5220;
+  transform: translate(4cqw, -1.5cqw);
+}
+.mini-routine span:nth-child(2) svg:first-child {
+  color: #097d64;
+}
+.mini-routine span:last-child svg:first-child {
+  color: #a8621f;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mini-routine span:first-child {
+    animation: mini-make-room 4s ease-in-out infinite;
+  }
+  .mini-routine span:nth-child(2) {
+    animation: mini-move-row 4s ease-in-out infinite;
+  }
+}
+@keyframes mini-make-room {
+  0%,
+  22%,
+  83%,
+  100% {
+    transform: translateY(0);
+  }
+  38%,
+  67% {
+    transform: translateY(100%);
+  }
+}
+@keyframes mini-move-row {
+  0%,
+  12%,
+  93%,
+  100% {
+    transform: translate(0);
+  }
+  23%,
+  82% {
+    transform: translate(5cqw, -15%);
+  }
+  43%,
+  60% {
+    transform: translate(0, -100%);
+  }
+}
 .scene-hold-to-confirm {
   --scene-bg: #dfeafa;
   --dot: #bbcee7;
