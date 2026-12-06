@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { createHighlighterCore } from "shiki/core";
 import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
 import tsx from "shiki/langs/tsx.mjs";
+import css from "shiki/langs/css.mjs";
 import light from "shiki/themes/github-light.mjs";
 import dark from "shiki/themes/github-dark.mjs";
 import type { ReadySlug } from "@/lib/catalog";
@@ -11,6 +12,12 @@ import type { ReadySlug } from "@/lib/catalog";
 const sources = {
   "modal-dialog": ["modal-dialog/component.tsx", "modal-dialog/demo.tsx"],
   drawer: ["drawer/component.tsx", "drawer/demo.tsx"],
+  "selection-menu": [
+    "selection-menu/component.tsx",
+    "selection-menu/demo.tsx",
+    "use-popup-placement.ts",
+    "selection-menu/selection-menu.css",
+  ],
   popover: [
     "popover/component.tsx",
     "popover/demo.tsx",
@@ -50,10 +57,10 @@ const sources = {
   slider: ["slider/component.tsx", "slider/demo.tsx"],
   "number-stepper": ["number-stepper/component.tsx", "number-stepper/demo.tsx"],
   "progress-bar": ["progress-bar/component.tsx", "progress-bar/demo.tsx"],
-} satisfies Record<ReadySlug, [string, string, string?]>;
+} satisfies Record<ReadySlug, [string, string, string?, string?]>;
 
 const highlighter = createHighlighterCore({
-  langs: [tsx],
+  langs: [tsx, css],
   themes: [light, dark],
   engine: createJavaScriptRegexEngine(),
 });
@@ -66,7 +73,7 @@ export function getSources(slug: ReadySlug) {
         highlighter,
       ]);
       const html = engine.codeToHtml(raw, {
-        lang: "tsx",
+        lang: path.endsWith(".css") ? "css" : "tsx",
         themes: { light: "github-light", dark: "github-dark" },
       });
       return { path: `src/patterns/${path}`, raw, html };

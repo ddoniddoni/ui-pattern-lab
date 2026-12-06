@@ -1,6 +1,7 @@
 import { modalDialog } from "@/patterns/modal-dialog/meta";
 import { drawer } from "@/patterns/drawer/meta";
 import { popover } from "@/patterns/popover/meta";
+import { selectionMenu } from "@/patterns/selection-menu/meta";
 import { tooltip } from "@/patterns/tooltip/meta";
 import { tabs } from "@/patterns/tabs/meta";
 import { accordion } from "@/patterns/accordion/meta";
@@ -29,6 +30,7 @@ const entries = [
   modalDialog,
   drawer,
   popover,
+  selectionMenu,
   tooltip,
   tabs,
   accordion,

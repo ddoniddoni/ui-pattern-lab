@@ -5,6 +5,7 @@ export const demoLoaders = {
   "modal-dialog": () => import("@/patterns/modal-dialog/demo"),
   drawer: () => import("@/patterns/drawer/demo"),
   popover: () => import("@/patterns/popover/demo"),
+  "selection-menu": () => import("@/patterns/selection-menu/demo"),
   tooltip: () => import("@/patterns/tooltip/demo"),
   tabs: () => import("@/patterns/tabs/demo"),
   accordion: () => import("@/patterns/accordion/demo"),

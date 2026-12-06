@@ -7,6 +7,9 @@ const scenes = {
   "modal-dialog": dynamic(() => import("@/patterns/modal-dialog/thumbnail")),
   drawer: dynamic(() => import("@/patterns/drawer/thumbnail")),
   popover: dynamic(() => import("@/patterns/popover/thumbnail")),
+  "selection-menu": dynamic(
+    () => import("@/patterns/selection-menu/thumbnail"),
+  ),
   tooltip: dynamic(() => import("@/patterns/tooltip/thumbnail")),
   tabs: dynamic(() => import("@/patterns/tabs/thumbnail")),
   accordion: dynamic(() => import("@/patterns/accordion/thumbnail")),

@@ -72,9 +72,11 @@ test("공개 목록의 실제 소스와 공유 주소, 독립 데모의 색인 �
       ["Component", "component.tsx"],
       ["Usage", "demo.tsx"],
     ];
-    if (["combobox", "popover", "tooltip"].includes(slug)) {
+    if (["combobox", "popover", "tooltip", "selection-menu"].includes(slug)) {
       sources.push(["Placement", "../use-popup-placement.ts"]);
     }
+    if (slug === "selection-menu")
+      sources.push(["Styles", "selection-menu.css"]);
     for (const [tab, file] of sources) {
       await page.getByRole("tab", { name: tab, exact: true }).click();
       const source = await readFile(
