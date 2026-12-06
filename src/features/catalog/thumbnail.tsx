@@ -37,6 +37,7 @@ const scenes = {
   "radio-group": dynamic(() => import("@/patterns/radio-group/thumbnail")),
   switch: dynamic(() => import("@/patterns/switch/thumbnail")),
   slider: dynamic(() => import("@/patterns/slider/thumbnail")),
+  "time-picker": dynamic(() => import("@/patterns/time-picker/thumbnail")),
   "number-stepper": dynamic(
     () => import("@/patterns/number-stepper/thumbnail"),
   ),

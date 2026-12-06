@@ -53,6 +53,7 @@ const sources = {
   "radio-group": ["radio-group/component.tsx", "radio-group/demo.tsx"],
   switch: ["switch/component.tsx", "switch/demo.tsx"],
   slider: ["slider/component.tsx", "slider/demo.tsx"],
+  "time-picker": ["time-picker/component.tsx", "time-picker/demo.tsx"],
   "number-stepper": ["number-stepper/component.tsx", "number-stepper/demo.tsx"],
   "progress-bar": ["progress-bar/component.tsx", "progress-bar/demo.tsx"],
 } satisfies Record<ReadySlug, [string, string, string?]>;

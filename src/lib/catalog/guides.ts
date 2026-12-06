@@ -24,6 +24,7 @@ import { checkboxGroupGuide } from "@/patterns/checkbox-group/guide";
 import { radioGroupGuide } from "@/patterns/radio-group/guide";
 import { switchPatternGuide } from "@/patterns/switch/guide";
 import { sliderGuide } from "@/patterns/slider/guide";
+import { timePickerGuide } from "@/patterns/time-picker/guide";
 import { numberStepperGuide } from "@/patterns/number-stepper/guide";
 import { progressBarGuide } from "@/patterns/progress-bar/guide";
 import type { ReadySlug } from "./index";
@@ -54,6 +55,7 @@ export const guides = {
   "radio-group": radioGroupGuide,
   switch: switchPatternGuide,
   slider: sliderGuide,
+  "time-picker": timePickerGuide,
   "number-stepper": numberStepperGuide,
   "progress-bar": progressBarGuide,
 } satisfies Record<ReadySlug, PatternGuide>;

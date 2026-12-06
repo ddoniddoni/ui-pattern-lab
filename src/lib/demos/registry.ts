@@ -27,6 +27,7 @@ export const demoLoaders = {
   "radio-group": () => import("@/patterns/radio-group/demo"),
   switch: () => import("@/patterns/switch/demo"),
   slider: () => import("@/patterns/slider/demo"),
+  "time-picker": () => import("@/patterns/time-picker/demo"),
   "number-stepper": () => import("@/patterns/number-stepper/demo"),
   "progress-bar": () => import("@/patterns/progress-bar/demo"),
 } satisfies Record<ReadySlug, () => Promise<{ default: ComponentType }>>;

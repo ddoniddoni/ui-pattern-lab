@@ -14,6 +14,7 @@ import { checkboxGroup } from "@/patterns/checkbox-group/meta";
 import { radioGroup } from "@/patterns/radio-group/meta";
 import { switchPattern } from "@/patterns/switch/meta";
 import { slider } from "@/patterns/slider/meta";
+import { timePicker } from "@/patterns/time-picker/meta";
 import { numberStepper } from "@/patterns/number-stepper/meta";
 import { progressBar } from "@/patterns/progress-bar/meta";
 import { toast } from "@/patterns/toast/meta";
@@ -43,6 +44,7 @@ const entries = [
   radioGroup,
   switchPattern,
   slider,
+  timePicker,
   numberStepper,
   progressBar,
   toast,

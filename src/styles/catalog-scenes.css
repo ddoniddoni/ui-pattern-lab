@@ -88,6 +88,128 @@
     color: white;
   }
 }
+.scene-time-picker {
+  --scene-bg: #f4e4d5;
+  --dot: #d6bda8;
+}
+.mini-time {
+  width: min(71%, 212px);
+  background: #fffdf7;
+  border: 1.5px solid #42474b;
+  border-radius: 10px;
+  box-shadow: 3px 4px 0 #27334833;
+  transform: rotate(-3deg);
+  overflow: hidden;
+}
+.mini-time-lake {
+  position: relative;
+  aspect-ratio: 2.65;
+  background: #df9d74 url("/lodge-panorama.webp") center / cover;
+}
+.mini-time-lake span {
+  position: absolute;
+  top: 19%;
+  left: 67%;
+  width: 7%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff7bb;
+  box-shadow: 0 0 12px 5px #ffbf66d9;
+}
+.mini-time-clock {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 4% 8%;
+  font-size: min(7.2cqw, 21px);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.mini-time-clock b::before {
+  content: "18:30";
+}
+.mini-time-clock svg {
+  width: 1.05em;
+  height: 1.05em;
+  color: #b04f21;
+}
+.mini-time-track {
+  margin: 0 8% 8%;
+  height: 5px;
+  position: relative;
+  background: linear-gradient(
+    90deg,
+    #474d99,
+    #fcae80 26%,
+    #63bbdb 50%,
+    #ffb96e 75%,
+    #434684
+  );
+  border-radius: 6px;
+}
+.mini-time-track::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  left: 77%;
+  width: 8px;
+  height: 14px;
+  border: 1.5px solid #303744;
+  border-radius: 4px;
+  background: #fffdf7;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mini-time-lake span {
+    animation: sun-path 6s ease-in-out infinite;
+  }
+  .mini-time-track::after {
+    animation: time-scrub 6s ease-in-out infinite;
+  }
+  .mini-time-clock b::before {
+    animation: time-readout 6s infinite;
+  }
+}
+@keyframes time-readout {
+  0%,
+  100% {
+    content: "18:30";
+  }
+  25%,
+  75% {
+    content: "12:00";
+  }
+  50% {
+    content: "07:00";
+  }
+}
+@keyframes sun-path {
+  0%,
+  100% {
+    left: 67%;
+    top: 19%;
+  }
+  25%,
+  75% {
+    left: 46%;
+    top: 7%;
+  }
+  46%,
+  54% {
+    left: 25%;
+    top: 19%;
+  }
+}
+@keyframes time-scrub {
+  0%,
+  100% {
+    left: 77%;
+  }
+  46%,
+  54% {
+    left: 28%;
+  }
+}
 .scene-tooltip,
 .scene-slider,
 .scene-progress-bar,
