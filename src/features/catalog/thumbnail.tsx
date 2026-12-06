@@ -34,6 +34,9 @@ const scenes = {
   "pull-to-refresh": dynamic(
     () => import("@/patterns/pull-to-refresh/thumbnail"),
   ),
+  "hold-to-confirm": dynamic(
+    () => import("@/patterns/hold-to-confirm/thumbnail"),
+  ),
   skeleton: dynamic(() => import("@/patterns/skeleton/thumbnail")),
   "empty-state": dynamic(() => import("@/patterns/empty-state/thumbnail")),
   "copy-button": dynamic(() => import("@/patterns/copy-button/thumbnail")),

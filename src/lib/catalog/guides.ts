@@ -17,6 +17,7 @@ import { fileUploadGuide } from "@/patterns/file-upload/guide";
 import { toastGuide } from "@/patterns/toast/guide";
 import { loadingButtonGuide } from "@/patterns/loading-button/guide";
 import { pullToRefreshGuide } from "@/patterns/pull-to-refresh/guide";
+import { holdToConfirmGuide } from "@/patterns/hold-to-confirm/guide";
 import { skeletonGuide } from "@/patterns/skeleton/guide";
 import { emptyStateGuide } from "@/patterns/empty-state/guide";
 import { copyButtonGuide } from "@/patterns/copy-button/guide";
@@ -54,6 +55,7 @@ export const guides = {
   toast: toastGuide,
   "loading-button": loadingButtonGuide,
   "pull-to-refresh": pullToRefreshGuide,
+  "hold-to-confirm": holdToConfirmGuide,
   skeleton: skeletonGuide,
   "empty-state": emptyStateGuide,
   "copy-button": copyButtonGuide,

@@ -1,0 +1,197 @@
+.hold-control {
+  --hold-ink: light-dark(#1555c2, #a8ceff);
+  --hold-track: light-dark(#e7f0ff, #213959);
+  --hold-fill: light-dark(#145cd5, #96c3ff);
+  --hold-contrast: light-dark(#fff, #0f2543);
+  --hold-muted: light-dark(#596578, #b4bfce);
+  --hold-success: light-dark(#087557, #74e4bb);
+  container-type: inline-size;
+  text-align: center;
+}
+.hold-hint {
+  margin: 0 0 12px;
+  min-height: 21px;
+  line-height: 1.5;
+  font-size: clamp(13px, 5.2cqw, 14px);
+  word-break: keep-all;
+  color: var(--hold-muted);
+}
+.hold-target,
+.hold-fill,
+.hold-alternate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font: inherit;
+  letter-spacing: inherit;
+  border: 0;
+}
+.hold-target,
+.hold-fill {
+  min-height: 60px;
+  padding: 12px;
+  font-size: clamp(16px, 6.6cqw, 18px);
+  font-weight: 700;
+  line-height: 1.35;
+}
+.hold-target {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  border-radius: 17px;
+  overflow: hidden;
+  background: var(--hold-track);
+  color: var(--hold-ink);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.hold-control button:focus-visible {
+  outline: 2px solid var(--hold-ink);
+  outline-offset: 2px;
+}
+.hold-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--hold-fill);
+  color: var(--hold-contrast);
+  clip-path: inset(0 100% 0 0);
+  pointer-events: none;
+}
+.hold-control[data-phase="holding"] .hold-target:not(:focus-visible) {
+  box-shadow: inset 0 0 0 2px var(--hold-fill);
+}
+.hold-control[data-phase="review"] .hold-target {
+  background: var(--hold-fill);
+  color: var(--hold-contrast);
+}
+.hold-control[data-phase="done"] .hold-target {
+  background: light-dark(#dbf8ec, #143e36);
+  color: var(--hold-success);
+  outline-color: var(--hold-success);
+  cursor: default;
+}
+.hold-control[data-phase="done"] .hold-hint {
+  color: var(--hold-success);
+}
+.hold-alternate {
+  font-size: 14px;
+  font-weight: 580;
+  border-radius: 8px;
+  color: var(--hold-muted);
+  background: transparent;
+  min-height: 44px;
+  padding: 0 14px;
+  margin: 8px auto 0;
+}
+.hold-alternate:hover {
+  color: var(--hold-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hold-control[data-phase="holding"] .hold-fill {
+    animation-name: hold-fill;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+  }
+  .hold-control[data-phase="done"] .hold-target svg {
+    animation: hold-check 360ms cubic-bezier(0.2, 1.55, 0.42, 1);
+  }
+}
+@keyframes hold-fill {
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes hold-check {
+  from {
+    opacity: 0;
+    transform: scale(0.5) rotate(-18deg);
+  }
+}
+
+.demo-surface.savings-scene {
+  background: light-dark(#eff4fa, #13171d);
+  padding: 20px 14px;
+  container-type: inline-size;
+}
+.savings-card {
+  width: min(100%, 368px);
+  border-radius: 26px;
+  padding: 26px 25px 14px;
+  color: light-dark(#181f2b, #f4f7fb);
+  background: light-dark(#fff, #22262d);
+  box-shadow:
+    0 12px 38px #0d25480c,
+    0 2px 5px #122e4e05;
+  letter-spacing: -0.028em;
+  font-variant-numeric: tabular-nums;
+}
+.savings-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 680;
+}
+.savings-card h2 span {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  background: light-dark(#e0f6f1, #164139);
+  color: light-dark(#007863, #6ee3c6);
+  border-radius: 14px;
+}
+.savings-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 20px 0 13px;
+  line-height: 1.25;
+}
+.savings-total strong {
+  font-size: clamp(28px, 10.3cqw, 34px);
+  font-weight: 760;
+  letter-spacing: -0.045em;
+}
+.savings-total span {
+  font-size: 16px;
+  font-weight: 680;
+  color: light-dark(#047962, #6ee3c6);
+}
+.savings-track {
+  border-radius: 8px;
+  height: 9px;
+  background: light-dark(#edf1f5, #3a414b);
+}
+.savings-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: light-dark(#11ad89, #50d9b1);
+}
+.savings-goal {
+  font-size: 14px;
+  color: light-dark(#596578, #b4bfce);
+  margin: 9px 0 31px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .savings-track span {
+    transition: width 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+@container (width < 310px) {
+  .savings-card {
+    border-radius: 20px;
+    padding: 20px 16px 10px;
+  }
+  .savings-goal {
+    margin-bottom: 24px;
+  }
+}

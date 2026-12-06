@@ -23,6 +23,7 @@ import { progressBar } from "@/patterns/progress-bar/meta";
 import { toast } from "@/patterns/toast/meta";
 import { loadingButton } from "@/patterns/loading-button/meta";
 import { pullToRefresh } from "@/patterns/pull-to-refresh/meta";
+import { holdToConfirm } from "@/patterns/hold-to-confirm/meta";
 import { skeleton } from "@/patterns/skeleton/meta";
 import { emptyState } from "@/patterns/empty-state/meta";
 import { copyButton } from "@/patterns/copy-button/meta";
@@ -59,6 +60,7 @@ const entries = [
   toast,
   loadingButton,
   pullToRefresh,
+  holdToConfirm,
   skeleton,
   emptyState,
   copyButton,

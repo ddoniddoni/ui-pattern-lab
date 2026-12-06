@@ -64,6 +64,11 @@ const sources = {
     "pull-to-refresh/demo.tsx",
     "pull-to-refresh/pull-to-refresh.css",
   ],
+  "hold-to-confirm": [
+    "hold-to-confirm/component.tsx",
+    "hold-to-confirm/demo.tsx",
+    "hold-to-confirm/hold-to-confirm.css",
+  ],
   skeleton: ["skeleton/component.tsx", "skeleton/demo.tsx"],
   "empty-state": ["empty-state/component.tsx", "empty-state/demo.tsx"],
   "copy-button": ["copy-button/component.tsx", "copy-button/demo.tsx"],

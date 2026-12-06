@@ -20,6 +20,7 @@ export const demoLoaders = {
   toast: () => import("@/patterns/toast/demo"),
   "loading-button": () => import("@/patterns/loading-button/demo"),
   "pull-to-refresh": () => import("@/patterns/pull-to-refresh/demo"),
+  "hold-to-confirm": () => import("@/patterns/hold-to-confirm/demo"),
   skeleton: () => import("@/patterns/skeleton/demo"),
   "empty-state": () => import("@/patterns/empty-state/demo"),
   "copy-button": () => import("@/patterns/copy-button/demo"),

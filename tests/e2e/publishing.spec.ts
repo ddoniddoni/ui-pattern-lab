@@ -83,6 +83,7 @@ test("공개 목록의 실제 소스와 공유 주소, 독립 데모의 색인 �
         "swipe-actions",
         "snap-bottom-sheet",
         "pull-to-refresh",
+        "hold-to-confirm",
       ].includes(slug)
     )
       sources.push(["Styles", slug + ".css"]);
