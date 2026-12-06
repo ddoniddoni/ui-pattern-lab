@@ -3,6 +3,14 @@ import type { ReadySlug } from "@/lib/catalog";
 import { getSources } from "@/lib/code/sources";
 import { CopySource } from "./copy-source";
 
+function sourceLabel(path: string) {
+  if (path.endsWith(".css")) return "Styles";
+  if (path.endsWith("/calendar.ts")) return "Calendar";
+  if (path.endsWith("/use-popup-placement.ts")) return "Placement";
+  if (path.endsWith("/demo.tsx")) return "Usage";
+  return "Component";
+}
+
 export async function SourceView({
   slug,
   setup,
@@ -11,10 +19,8 @@ export async function SourceView({
   setup: string;
 }) {
   const files = await getSources(slug);
-  const items = files.map(({ path, raw, html }, index) => {
-    const label = path.endsWith(".css")
-      ? "Styles"
-      : ["Component", "Usage", "Placement"][index];
+  const items = files.map(({ path, raw, html }) => {
+    const label = sourceLabel(path);
     return {
       id: label,
       label,
@@ -46,8 +52,8 @@ export async function SourceView({
           <code> src/styles/globals.css</code>와 <code>demo.css</code>를
           불러오세요. 두 스타일시트가 참조하는 <code>tokens.css</code>,{" "}
           <code>scenes.css</code>,<code> tabs.css</code>,{" "}
-          <code>catalog-scenes.css</code>, <code>lab-demos.css</code>와 Tailwind
-          CSS v4도 필요합니다.
+          <code>catalog-scenes.css</code>, <code>lab-demos.css</code>,{" "}
+          <code>date-range-picker.css</code>와 Tailwind CSS v4도 필요합니다.
         </p>
       </div>
     </section>

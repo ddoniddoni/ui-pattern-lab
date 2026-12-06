@@ -2,11 +2,13 @@ import "server-only";
 import { modalGuide } from "@/patterns/modal-dialog/guide";
 import { drawerGuide } from "@/patterns/drawer/guide";
 import { popoverGuide } from "@/patterns/popover/guide";
+import { selectionMenuGuide } from "@/patterns/selection-menu/guide";
 import { tooltipGuide } from "@/patterns/tooltip/guide";
 import { tabsGuide } from "@/patterns/tabs/guide";
 import { accordionGuide } from "@/patterns/accordion/guide";
 import { selectGuide } from "@/patterns/select/guide";
 import { comboboxGuide } from "@/patterns/combobox/guide";
+import { dateRangePickerGuide } from "@/patterns/date-range-picker/guide";
 import { textFieldGuide } from "@/patterns/text-field/guide";
 import { amountInputGuide } from "@/patterns/amount-input/guide";
 import { formValidationGuide } from "@/patterns/form-validation/guide";
@@ -19,11 +21,13 @@ import { copyButtonGuide } from "@/patterns/copy-button/guide";
 import { paginationGuide } from "@/patterns/pagination/guide";
 import { breadcrumbGuide } from "@/patterns/breadcrumb/guide";
 import { dataTableGuide } from "@/patterns/data-table/guide";
+import { imageComparisonGuide } from "@/patterns/image-comparison/guide";
 import { filterChipsGuide } from "@/patterns/filter-chips/guide";
 import { checkboxGroupGuide } from "@/patterns/checkbox-group/guide";
 import { radioGroupGuide } from "@/patterns/radio-group/guide";
 import { switchPatternGuide } from "@/patterns/switch/guide";
 import { sliderGuide } from "@/patterns/slider/guide";
+import { timePickerGuide } from "@/patterns/time-picker/guide";
 import { numberStepperGuide } from "@/patterns/number-stepper/guide";
 import { progressBarGuide } from "@/patterns/progress-bar/guide";
 import type { ReadySlug } from "./index";
@@ -32,11 +36,13 @@ export const guides = {
   "modal-dialog": modalGuide,
   drawer: drawerGuide,
   popover: popoverGuide,
+  "selection-menu": selectionMenuGuide,
   tooltip: tooltipGuide,
   tabs: tabsGuide,
   accordion: accordionGuide,
   select: selectGuide,
   combobox: comboboxGuide,
+  "date-range-picker": dateRangePickerGuide,
   "text-field": textFieldGuide,
   "amount-input": amountInputGuide,
   "form-validation": formValidationGuide,
@@ -49,11 +55,13 @@ export const guides = {
   pagination: paginationGuide,
   breadcrumb: breadcrumbGuide,
   "data-table": dataTableGuide,
+  "image-comparison": imageComparisonGuide,
   "filter-chips": filterChipsGuide,
   "checkbox-group": checkboxGroupGuide,
   "radio-group": radioGroupGuide,
   switch: switchPatternGuide,
   slider: sliderGuide,
+  "time-picker": timePickerGuide,
   "number-stepper": numberStepperGuide,
   "progress-bar": progressBarGuide,
 } satisfies Record<ReadySlug, PatternGuide>;

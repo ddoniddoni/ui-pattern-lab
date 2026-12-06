@@ -1,11 +1,13 @@
 import { modalDialog } from "@/patterns/modal-dialog/meta";
 import { drawer } from "@/patterns/drawer/meta";
 import { popover } from "@/patterns/popover/meta";
+import { selectionMenu } from "@/patterns/selection-menu/meta";
 import { tooltip } from "@/patterns/tooltip/meta";
 import { tabs } from "@/patterns/tabs/meta";
 import { accordion } from "@/patterns/accordion/meta";
 import { select } from "@/patterns/select/meta";
 import { combobox } from "@/patterns/combobox/meta";
+import { dateRangePicker } from "@/patterns/date-range-picker/meta";
 import { textField } from "@/patterns/text-field/meta";
 import { amountInput } from "@/patterns/amount-input/meta";
 import { formValidation } from "@/patterns/form-validation/meta";
@@ -14,6 +16,7 @@ import { checkboxGroup } from "@/patterns/checkbox-group/meta";
 import { radioGroup } from "@/patterns/radio-group/meta";
 import { switchPattern } from "@/patterns/switch/meta";
 import { slider } from "@/patterns/slider/meta";
+import { timePicker } from "@/patterns/time-picker/meta";
 import { numberStepper } from "@/patterns/number-stepper/meta";
 import { progressBar } from "@/patterns/progress-bar/meta";
 import { toast } from "@/patterns/toast/meta";
@@ -24,17 +27,20 @@ import { copyButton } from "@/patterns/copy-button/meta";
 import { pagination } from "@/patterns/pagination/meta";
 import { breadcrumb } from "@/patterns/breadcrumb/meta";
 import { dataTable } from "@/patterns/data-table/meta";
+import { imageComparison } from "@/patterns/image-comparison/meta";
 import { filterChips } from "@/patterns/filter-chips/meta";
 import type { CategoryId, PatternMeta } from "./types";
 const entries = [
   modalDialog,
   drawer,
   popover,
+  selectionMenu,
   tooltip,
   tabs,
   accordion,
   select,
   combobox,
+  dateRangePicker,
   textField,
   amountInput,
   formValidation,
@@ -43,6 +49,7 @@ const entries = [
   radioGroup,
   switchPattern,
   slider,
+  timePicker,
   numberStepper,
   progressBar,
   toast,
@@ -53,6 +60,7 @@ const entries = [
   pagination,
   breadcrumb,
   dataTable,
+  imageComparison,
   filterChips,
 ] as const satisfies readonly PatternMeta[];
 export type PatternSlug = (typeof entries)[number]["slug"];
