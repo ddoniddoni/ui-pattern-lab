@@ -1,0 +1,31 @@
+import type { ReadySlug } from "@/lib/catalog";
+import type { ComponentType } from "react";
+
+export const demoLoaders = {
+  "modal-dialog": () => import("@/patterns/modal-dialog/demo"),
+  drawer: () => import("@/patterns/drawer/demo"),
+  popover: () => import("@/patterns/popover/demo"),
+  tooltip: () => import("@/patterns/tooltip/demo"),
+  tabs: () => import("@/patterns/tabs/demo"),
+  accordion: () => import("@/patterns/accordion/demo"),
+  select: () => import("@/patterns/select/demo"),
+  combobox: () => import("@/patterns/combobox/demo"),
+  "text-field": () => import("@/patterns/text-field/demo"),
+  "form-validation": () => import("@/patterns/form-validation/demo"),
+  "file-upload": () => import("@/patterns/file-upload/demo"),
+  toast: () => import("@/patterns/toast/demo"),
+  "loading-button": () => import("@/patterns/loading-button/demo"),
+  skeleton: () => import("@/patterns/skeleton/demo"),
+  "empty-state": () => import("@/patterns/empty-state/demo"),
+  "copy-button": () => import("@/patterns/copy-button/demo"),
+  pagination: () => import("@/patterns/pagination/demo"),
+  breadcrumb: () => import("@/patterns/breadcrumb/demo"),
+  "data-table": () => import("@/patterns/data-table/demo"),
+  "filter-chips": () => import("@/patterns/filter-chips/demo"),
+  "checkbox-group": () => import("@/patterns/checkbox-group/demo"),
+  "radio-group": () => import("@/patterns/radio-group/demo"),
+  switch: () => import("@/patterns/switch/demo"),
+  slider: () => import("@/patterns/slider/demo"),
+  "number-stepper": () => import("@/patterns/number-stepper/demo"),
+  "progress-bar": () => import("@/patterns/progress-bar/demo"),
+} satisfies Record<ReadySlug, () => Promise<{ default: ComponentType }>>;

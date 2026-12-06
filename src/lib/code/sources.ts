@@ -1,0 +1,75 @@
+import "server-only";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { createHighlighterCore } from "shiki/core";
+import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
+import tsx from "shiki/langs/tsx.mjs";
+import light from "shiki/themes/github-light.mjs";
+import dark from "shiki/themes/github-dark.mjs";
+import type { ReadySlug } from "@/lib/catalog";
+
+const sources = {
+  "modal-dialog": ["modal-dialog/component.tsx", "modal-dialog/demo.tsx"],
+  drawer: ["drawer/component.tsx", "drawer/demo.tsx"],
+  popover: [
+    "popover/component.tsx",
+    "popover/demo.tsx",
+    "use-popup-placement.ts",
+  ],
+  tooltip: [
+    "tooltip/component.tsx",
+    "tooltip/demo.tsx",
+    "use-popup-placement.ts",
+  ],
+  tabs: ["tabs/component.tsx", "tabs/demo.tsx"],
+  accordion: ["accordion/component.tsx", "accordion/demo.tsx"],
+  select: ["select/component.tsx", "select/demo.tsx"],
+  combobox: [
+    "combobox/component.tsx",
+    "combobox/demo.tsx",
+    "use-popup-placement.ts",
+  ],
+  "text-field": ["text-field/component.tsx", "text-field/demo.tsx"],
+  "form-validation": [
+    "form-validation/component.tsx",
+    "form-validation/demo.tsx",
+  ],
+  "file-upload": ["file-upload/component.tsx", "file-upload/demo.tsx"],
+  toast: ["toast/component.tsx", "toast/demo.tsx"],
+  "loading-button": ["loading-button/component.tsx", "loading-button/demo.tsx"],
+  skeleton: ["skeleton/component.tsx", "skeleton/demo.tsx"],
+  "empty-state": ["empty-state/component.tsx", "empty-state/demo.tsx"],
+  "copy-button": ["copy-button/component.tsx", "copy-button/demo.tsx"],
+  pagination: ["pagination/component.tsx", "pagination/demo.tsx"],
+  breadcrumb: ["breadcrumb/component.tsx", "breadcrumb/demo.tsx"],
+  "data-table": ["data-table/component.tsx", "data-table/demo.tsx"],
+  "filter-chips": ["filter-chips/component.tsx", "filter-chips/demo.tsx"],
+  "checkbox-group": ["checkbox-group/component.tsx", "checkbox-group/demo.tsx"],
+  "radio-group": ["radio-group/component.tsx", "radio-group/demo.tsx"],
+  switch: ["switch/component.tsx", "switch/demo.tsx"],
+  slider: ["slider/component.tsx", "slider/demo.tsx"],
+  "number-stepper": ["number-stepper/component.tsx", "number-stepper/demo.tsx"],
+  "progress-bar": ["progress-bar/component.tsx", "progress-bar/demo.tsx"],
+} satisfies Record<ReadySlug, [string, string, string?]>;
+
+const highlighter = createHighlighterCore({
+  langs: [tsx],
+  themes: [light, dark],
+  engine: createJavaScriptRegexEngine(),
+});
+
+export function getSources(slug: ReadySlug) {
+  return Promise.all(
+    sources[slug].map(async (path) => {
+      const [raw, engine] = await Promise.all([
+        readFile(join(process.cwd(), "src/patterns", path), "utf8"),
+        highlighter,
+      ]);
+      const html = engine.codeToHtml(raw, {
+        lang: "tsx",
+        themes: { light: "github-light", dark: "github-dark" },
+      });
+      return { path: `src/patterns/${path}`, raw, html };
+    }),
+  );
+}

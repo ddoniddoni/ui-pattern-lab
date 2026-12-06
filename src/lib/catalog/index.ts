@@ -1,0 +1,79 @@
+import { modalDialog } from "@/patterns/modal-dialog/meta";
+import { drawer } from "@/patterns/drawer/meta";
+import { popover } from "@/patterns/popover/meta";
+import { tooltip } from "@/patterns/tooltip/meta";
+import { tabs } from "@/patterns/tabs/meta";
+import { accordion } from "@/patterns/accordion/meta";
+import { select } from "@/patterns/select/meta";
+import { combobox } from "@/patterns/combobox/meta";
+import { textField } from "@/patterns/text-field/meta";
+import { formValidation } from "@/patterns/form-validation/meta";
+import { fileUpload } from "@/patterns/file-upload/meta";
+import { checkboxGroup } from "@/patterns/checkbox-group/meta";
+import { radioGroup } from "@/patterns/radio-group/meta";
+import { switchPattern } from "@/patterns/switch/meta";
+import { slider } from "@/patterns/slider/meta";
+import { numberStepper } from "@/patterns/number-stepper/meta";
+import { progressBar } from "@/patterns/progress-bar/meta";
+import { toast } from "@/patterns/toast/meta";
+import { loadingButton } from "@/patterns/loading-button/meta";
+import { skeleton } from "@/patterns/skeleton/meta";
+import { emptyState } from "@/patterns/empty-state/meta";
+import { copyButton } from "@/patterns/copy-button/meta";
+import { pagination } from "@/patterns/pagination/meta";
+import { breadcrumb } from "@/patterns/breadcrumb/meta";
+import { dataTable } from "@/patterns/data-table/meta";
+import { filterChips } from "@/patterns/filter-chips/meta";
+import type { CategoryId, PatternMeta } from "./types";
+const entries = [
+  modalDialog,
+  drawer,
+  popover,
+  tooltip,
+  tabs,
+  accordion,
+  select,
+  combobox,
+  textField,
+  formValidation,
+  fileUpload,
+  checkboxGroup,
+  radioGroup,
+  switchPattern,
+  slider,
+  numberStepper,
+  progressBar,
+  toast,
+  loadingButton,
+  skeleton,
+  emptyState,
+  copyButton,
+  pagination,
+  breadcrumb,
+  dataTable,
+  filterChips,
+] as const satisfies readonly PatternMeta[];
+export type PatternSlug = (typeof entries)[number]["slug"];
+type PlannedEntry = Omit<PatternMeta, "status" | "slug"> & {
+  status: "planned";
+  slug: PatternSlug;
+};
+export const patterns: readonly ((typeof entries)[number] | PlannedEntry)[] =
+  entries;
+export const categories = [
+  { id: "overlay", label: "오버레이" },
+  { id: "disclosure", label: "콘텐츠 전환" },
+  { id: "input", label: "입력" },
+  { id: "feedback", label: "피드백과 상태" },
+  { id: "navigation", label: "이동" },
+  { id: "data", label: "데이터 탐색" },
+] as const satisfies readonly { id: CategoryId; label: string }[];
+export const groups = categories.map((category) => ({
+  ...category,
+  items: patterns.filter((item) => item.categoryId === category.id),
+}));
+export const readyPatterns = patterns.filter((item) => item.status === "ready");
+export type ReadyPattern = (typeof readyPatterns)[number];
+export type ReadySlug = ReadyPattern["slug"];
+export const findPattern = (slug: string) =>
+  patterns.find((item) => item.slug === slug);

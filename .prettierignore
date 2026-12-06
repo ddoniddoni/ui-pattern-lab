@@ -1,0 +1,8 @@
+.next
+node_modules
+test-results
+next-env.d.ts
+*.tsbuildinfo
+# Preserve the supplied project documents verbatim.
+/AGENTS.md
+/DEVELOPMENT_PLAN.md

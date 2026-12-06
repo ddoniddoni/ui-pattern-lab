@@ -1,0 +1,31 @@
+.pattern-tabs {
+  min-width: 0;
+}
+.pattern-tabs > [role="tablist"] {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  padding: 4px;
+  width: fit-content;
+  max-width: 100%;
+  border-radius: 8px;
+  background: var(--field);
+}
+.pattern-tabs > [role="tablist"] > button {
+  min-height: 44px;
+  padding: 6px 16px;
+  border-radius: 5px;
+  color: var(--graphite);
+  font-weight: 650;
+  font-size: 15px;
+}
+.pattern-tabs > [role="tablist"] > [aria-selected="true"] {
+  background: var(--marker);
+  color: var(--marker-ink);
+}
+.pattern-tabs > [role="tabpanel"] {
+  min-width: 0;
+}
+.pattern-tabs > [role="tabpanel"][hidden] {
+  display: none;
+}
