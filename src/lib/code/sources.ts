@@ -69,6 +69,11 @@ const sources = {
     "image-comparison/component.tsx",
     "image-comparison/demo.tsx",
   ],
+  "swipe-actions": [
+    "swipe-actions/component.tsx",
+    "swipe-actions/demo.tsx",
+    "swipe-actions/swipe-actions.css",
+  ],
   "filter-chips": ["filter-chips/component.tsx", "filter-chips/demo.tsx"],
   "checkbox-group": ["checkbox-group/component.tsx", "checkbox-group/demo.tsx"],
   "radio-group": ["radio-group/component.tsx", "radio-group/demo.tsx"],
