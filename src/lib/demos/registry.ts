@@ -4,6 +4,7 @@ import type { ComponentType } from "react";
 export const demoLoaders = {
   "modal-dialog": () => import("@/patterns/modal-dialog/demo"),
   drawer: () => import("@/patterns/drawer/demo"),
+  "snap-bottom-sheet": () => import("@/patterns/snap-bottom-sheet/demo"),
   popover: () => import("@/patterns/popover/demo"),
   "selection-menu": () => import("@/patterns/selection-menu/demo"),
   tooltip: () => import("@/patterns/tooltip/demo"),

@@ -1,6 +1,7 @@
 import "server-only";
 import { modalGuide } from "@/patterns/modal-dialog/guide";
 import { drawerGuide } from "@/patterns/drawer/guide";
+import { snapBottomSheetGuide } from "@/patterns/snap-bottom-sheet/guide";
 import { popoverGuide } from "@/patterns/popover/guide";
 import { selectionMenuGuide } from "@/patterns/selection-menu/guide";
 import { tooltipGuide } from "@/patterns/tooltip/guide";
@@ -35,6 +36,7 @@ import type { PatternGuide } from "./guide-types";
 export const guides = {
   "modal-dialog": modalGuide,
   drawer: drawerGuide,
+  "snap-bottom-sheet": snapBottomSheetGuide,
   popover: popoverGuide,
   "selection-menu": selectionMenuGuide,
   tooltip: tooltipGuide,

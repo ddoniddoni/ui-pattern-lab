@@ -6,6 +6,9 @@ import type { PatternSlug } from "@/lib/catalog";
 const scenes = {
   "modal-dialog": dynamic(() => import("@/patterns/modal-dialog/thumbnail")),
   drawer: dynamic(() => import("@/patterns/drawer/thumbnail")),
+  "snap-bottom-sheet": dynamic(
+    () => import("@/patterns/snap-bottom-sheet/thumbnail"),
+  ),
   popover: dynamic(() => import("@/patterns/popover/thumbnail")),
   "selection-menu": dynamic(
     () => import("@/patterns/selection-menu/thumbnail"),

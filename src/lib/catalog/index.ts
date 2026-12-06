@@ -1,5 +1,6 @@
 import { modalDialog } from "@/patterns/modal-dialog/meta";
 import { drawer } from "@/patterns/drawer/meta";
+import { snapBottomSheet } from "@/patterns/snap-bottom-sheet/meta";
 import { popover } from "@/patterns/popover/meta";
 import { selectionMenu } from "@/patterns/selection-menu/meta";
 import { tooltip } from "@/patterns/tooltip/meta";
@@ -33,6 +34,7 @@ import type { CategoryId, PatternMeta } from "./types";
 const entries = [
   modalDialog,
   drawer,
+  snapBottomSheet,
   popover,
   selectionMenu,
   tooltip,
