@@ -43,6 +43,10 @@ const sources = {
   pagination: ["pagination/component.tsx", "pagination/demo.tsx"],
   breadcrumb: ["breadcrumb/component.tsx", "breadcrumb/demo.tsx"],
   "data-table": ["data-table/component.tsx", "data-table/demo.tsx"],
+  "image-comparison": [
+    "image-comparison/component.tsx",
+    "image-comparison/demo.tsx",
+  ],
   "filter-chips": ["filter-chips/component.tsx", "filter-chips/demo.tsx"],
   "checkbox-group": ["checkbox-group/component.tsx", "checkbox-group/demo.tsx"],
   "radio-group": ["radio-group/component.tsx", "radio-group/demo.tsx"],
