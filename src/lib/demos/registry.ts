@@ -24,6 +24,7 @@ export const demoLoaders = {
   pagination: () => import("@/patterns/pagination/demo"),
   breadcrumb: () => import("@/patterns/breadcrumb/demo"),
   "data-table": () => import("@/patterns/data-table/demo"),
+  "reorderable-list": () => import("@/patterns/reorderable-list/demo"),
   "image-comparison": () => import("@/patterns/image-comparison/demo"),
   "filter-chips": () => import("@/patterns/filter-chips/demo"),
   "checkbox-group": () => import("@/patterns/checkbox-group/demo"),

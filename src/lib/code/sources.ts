@@ -60,6 +60,11 @@ const sources = {
   pagination: ["pagination/component.tsx", "pagination/demo.tsx"],
   breadcrumb: ["breadcrumb/component.tsx", "breadcrumb/demo.tsx"],
   "data-table": ["data-table/component.tsx", "data-table/demo.tsx"],
+  "reorderable-list": [
+    "reorderable-list/component.tsx",
+    "reorderable-list/demo.tsx",
+    "reorderable-list/reorderable-list.css",
+  ],
   "image-comparison": [
     "image-comparison/component.tsx",
     "image-comparison/demo.tsx",

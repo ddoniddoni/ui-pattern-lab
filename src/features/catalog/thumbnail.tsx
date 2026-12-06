@@ -34,6 +34,9 @@ const scenes = {
   pagination: dynamic(() => import("@/patterns/pagination/thumbnail")),
   breadcrumb: dynamic(() => import("@/patterns/breadcrumb/thumbnail")),
   "data-table": dynamic(() => import("@/patterns/data-table/thumbnail")),
+  "reorderable-list": dynamic(
+    () => import("@/patterns/reorderable-list/thumbnail"),
+  ),
   "image-comparison": dynamic(
     () => import("@/patterns/image-comparison/thumbnail"),
   ),

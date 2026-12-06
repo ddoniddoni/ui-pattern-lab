@@ -79,6 +79,8 @@ test("공개 목록의 실제 소스와 공유 주소, 독립 데모의 색인 �
     if (slug === "selection-menu")
       sources.push(["Styles", "selection-menu.css"]);
     if (slug === "amount-input") sources.push(["Styles", "amount-input.css"]);
+    if (slug === "reorderable-list")
+      sources.push(["Styles", "reorderable-list.css"]);
     for (const [tab, file] of sources) {
       await page.getByRole("tab", { name: tab, exact: true }).click();
       const source = await readFile(
