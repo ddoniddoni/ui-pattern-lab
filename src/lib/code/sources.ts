@@ -59,6 +59,11 @@ const sources = {
   "file-upload": ["file-upload/component.tsx", "file-upload/demo.tsx"],
   toast: ["toast/component.tsx", "toast/demo.tsx"],
   "loading-button": ["loading-button/component.tsx", "loading-button/demo.tsx"],
+  "pull-to-refresh": [
+    "pull-to-refresh/component.tsx",
+    "pull-to-refresh/demo.tsx",
+    "pull-to-refresh/pull-to-refresh.css",
+  ],
   skeleton: ["skeleton/component.tsx", "skeleton/demo.tsx"],
   "empty-state": ["empty-state/component.tsx", "empty-state/demo.tsx"],
   "copy-button": ["copy-button/component.tsx", "copy-button/demo.tsx"],

@@ -19,6 +19,7 @@ export const demoLoaders = {
   "file-upload": () => import("@/patterns/file-upload/demo"),
   toast: () => import("@/patterns/toast/demo"),
   "loading-button": () => import("@/patterns/loading-button/demo"),
+  "pull-to-refresh": () => import("@/patterns/pull-to-refresh/demo"),
   skeleton: () => import("@/patterns/skeleton/demo"),
   "empty-state": () => import("@/patterns/empty-state/demo"),
   "copy-button": () => import("@/patterns/copy-button/demo"),

@@ -31,6 +31,9 @@ const scenes = {
   "loading-button": dynamic(
     () => import("@/patterns/loading-button/thumbnail"),
   ),
+  "pull-to-refresh": dynamic(
+    () => import("@/patterns/pull-to-refresh/thumbnail"),
+  ),
   skeleton: dynamic(() => import("@/patterns/skeleton/thumbnail")),
   "empty-state": dynamic(() => import("@/patterns/empty-state/thumbnail")),
   "copy-button": dynamic(() => import("@/patterns/copy-button/thumbnail")),
