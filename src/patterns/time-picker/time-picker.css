@@ -1,0 +1,452 @@
+.demo-surface.time-scene {
+  --wash: light-dark(#f4ebe1, #171e30);
+  --dots: light-dark(#ddc8b7, #333c54);
+  padding: clamp(10px, 3cqw, 26px);
+}
+.time-card {
+  width: min(100%, 720px);
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: 20px;
+  background: light-dark(#fffefa, #202938);
+  box-shadow:
+    0 12px 36px #2d1a091c,
+    0 2px 6px #2d1a0914,
+    0 0 0 1px light-dark(#4e361724, #8a9ab444);
+}
+.time-view {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  height: clamp(196px, 38.5cqw, 280px);
+  padding: 0 clamp(15px, 4.5cqw, 32px) clamp(14px, 3cqw, 22px);
+  background: #133445;
+  color: #fffef6;
+}
+.time-view h2,
+.time-play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.time-view h2 {
+  height: 42px;
+  font-size: clamp(16px, 3cqw, 20px);
+  font-weight: 710;
+  letter-spacing: -0.03em;
+  text-shadow: 0 1px 5px #001525;
+}
+.time-play {
+  width: 107px;
+  height: 42px;
+  font-size: 14px;
+  font-weight: 650;
+  border: 1px solid #fff7e59c;
+  border-radius: 24px;
+  background: #08233099;
+  backdrop-filter: blur(8px);
+}
+.time-play svg {
+  fill: currentColor;
+}
+.time-play:focus-visible {
+  outline-color: white;
+}
+.time-landscape,
+.time-landscape::before,
+.time-landscape::after,
+.time-sky,
+.time-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.time-landscape {
+  z-index: -1;
+  overflow: hidden;
+  isolation: isolate;
+  background: url("/lodge-panorama.webp") 65% 50% / cover;
+  --light: #fff6b2;
+  --glow: #ffbc52;
+}
+.time-landscape[data-moon="true"] {
+  --light: #fffbe6;
+  --glow: #c8deff;
+}
+.time-landscape::before,
+.time-landscape::after {
+  content: "";
+}
+.time-landscape::before {
+  background: linear-gradient(
+    #8c5e97 0%,
+    #ff986e 26%,
+    #ffa159 44%,
+    #ffbd89 64%,
+    #f6a78c
+  );
+  mix-blend-mode: overlay;
+  opacity: var(--twilight);
+}
+.time-landscape[data-morning="true"]::before {
+  background: linear-gradient(
+    #5474cd,
+    #f0a1c0 29%,
+    #ffcdac 46%,
+    #8db7dc 72%,
+    #5eabc0
+  );
+}
+.time-sky {
+  background: linear-gradient(
+    #0d1646 0%,
+    #243a7e 27%,
+    #7585bc 48%,
+    #434b88 74%,
+    #35437f
+  );
+  mix-blend-mode: multiply;
+  opacity: var(--night);
+  mask-image: radial-gradient(ellipse 13% 31% at 79% 67%, #0002, #000);
+}
+.time-stars {
+  bottom: 57%;
+  opacity: var(--night);
+  mask-image: linear-gradient(#000 30%, transparent);
+  background-image:
+    radial-gradient(circle at 16% 15%, #fff 0.6px, transparent 1.1px),
+    radial-gradient(circle at 86% 32%, #fffde5 0.8px, transparent 1.5px),
+    radial-gradient(circle at 57% 77%, #fffc 0.6px, transparent 1.2px),
+    radial-gradient(circle at 12% 57%, #fff9 0.5px, transparent 1px),
+    radial-gradient(circle at 32% 23%, #cfd9ff 0.5px, transparent 1.3px),
+    radial-gradient(circle at 56% 12%, #fffe 0.4px, transparent 1.1px),
+    radial-gradient(circle at 71% 49%, #fff9 0.6px, transparent 1.2px);
+  background-size:
+    149px 77px,
+    249px 103px,
+    105px 86px,
+    87px 53px,
+    187px 146px,
+    137px 83px,
+    103px 65px;
+  transform: skewY(-3deg);
+  top: -18px;
+}
+.time-orb,
+.time-reflection {
+  position: absolute;
+  left: var(--orbit-x);
+  opacity: var(--visibility);
+}
+.time-orb {
+  top: var(--orbit-y);
+  width: clamp(31px, 6.1cqw, 44px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 44% 35%,
+    #fffde6 12%,
+    var(--light) 66%,
+    var(--glow)
+  );
+  box-shadow:
+    0 0 18px 5px color-mix(in srgb, var(--glow) 63%, transparent),
+    0 0 58px 32px color-mix(in srgb, var(--glow) 33%, transparent);
+}
+.time-landscape[data-moon="true"] .time-orb {
+  width: clamp(24px, 4.7cqw, 34px);
+  background:
+    radial-gradient(ellipse 18% 15% at 28% 50%, #b7b4ab50, transparent),
+    radial-gradient(ellipse 32% 25% at 65% 33%, #b1b6b85e, transparent),
+    radial-gradient(circle at 46% 38%, var(--light) 42%, #e5e6de 78%);
+}
+.time-reflection {
+  top: 70.5%;
+  bottom: 1%;
+  width: clamp(48px, 13cqw, 96px);
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse 49% 100% at 50% 0%,
+    var(--light),
+    var(--glow) 35%,
+    transparent 82%
+  );
+  mask-image:
+    repeating-linear-gradient(
+      179deg,
+      #0003 0px,
+      #000 1px,
+      transparent 2px 4px,
+      #0007 5px,
+      transparent 6px 9px
+    ),
+    repeating-linear-gradient(8deg, #000 0px, #0003 3px, #000 7px, #0006 12px);
+  mask-composite: intersect;
+  mix-blend-mode: screen;
+}
+.time-landscape::after {
+  background: linear-gradient(transparent 58%, #00193126 70%, #041925b3);
+}
+.time-picker {
+  padding: 22px clamp(16px, 4.5cqw, 32px) 24px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+  --control-fill: light-dark(#f2f1eb, #303c50);
+  --warm: light-dark(#934215, #ffd69d);
+}
+.time-controls,
+.time-fields,
+.time-presets {
+  display: flex;
+  align-items: center;
+}
+.time-controls {
+  justify-content: space-between;
+  gap: 18px;
+}
+.time-numbers {
+  width: 165px;
+}
+.time-numbers [role="status"] {
+  display: block;
+  font-size: 14px;
+  color: var(--graphite);
+  font-weight: 650;
+  height: 24px;
+  white-space: nowrap;
+}
+.time-numbers [data-invalid="true"] {
+  font-size: 13px;
+  color: var(--error);
+}
+.time-fields {
+  gap: 6px;
+  width: 100%;
+  font-size: 36px;
+  font-weight: 680;
+  letter-spacing: -0.05em;
+}
+.time-fields span {
+  font-size: 30px;
+  line-height: 1;
+  margin-top: -5px;
+}
+.time-fields input {
+  min-width: 0;
+  width: 100%;
+  text-align: center;
+  line-height: 1;
+  height: 56px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  background: var(--control-fill);
+  caret-color: var(--warm);
+  padding: 0;
+}
+.time-fields input[aria-invalid="true"] {
+  border-color: var(--error);
+}
+.time-presets {
+  gap: clamp(5px, 1.4cqw, 10px);
+}
+.time-presets button {
+  flex: 1;
+  min-width: clamp(59px, 10.5cqw, 76px);
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 7px;
+  padding-block: 9px;
+  border: 1px solid var(--rule);
+  border-radius: 13px;
+  font-size: 14px;
+  font-weight: 620;
+  color: var(--graphite);
+}
+.time-presets svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.75;
+}
+.time-presets [aria-pressed="true"] {
+  border-color: light-dark(#df9559, #c58b5a);
+  background: light-dark(#ffeedb, #523925);
+  color: var(--warm);
+}
+.time-ruler {
+  position: relative;
+  margin-top: 9px;
+  --track: linear-gradient(
+    90deg,
+    #334172,
+    #6776bd 16%,
+    #f69f86 25%,
+    #ffd17d 30%,
+    #79c7ea 41%,
+    #54addf 55%,
+    #ffca7d 70%,
+    #f38d63 77%,
+    #836aac 86%,
+    #334172
+  );
+}
+.time-ruler::before {
+  content: "";
+  position: absolute;
+  inset: 16px 0 auto;
+  height: 12px;
+  border-radius: 20px;
+  background: var(--track);
+  box-shadow: inset 0 0 0 1px #1c223515;
+}
+.time-ruler input {
+  display: block;
+  position: relative;
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  background: transparent;
+  border-radius: 8px;
+  cursor: ew-resize;
+  --grip: linear-gradient(currentColor, currentColor) center / 2px 15px
+    no-repeat #fffefa;
+  --shadow: 0 2px 5px #0421323b;
+  color: #27374e;
+}
+.time-ruler input::-webkit-slider-thumb {
+  appearance: none;
+  width: 21px;
+  height: 32px;
+  border: 2px solid currentColor;
+  border-radius: 8px;
+  background: var(--grip);
+  box-shadow: var(--shadow);
+}
+.time-ruler input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 21px;
+  height: 32px;
+  border: 2px solid currentColor;
+  border-radius: 8px;
+  background: var(--grip);
+  box-shadow: var(--shadow);
+}
+.time-labels {
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  position: relative;
+  font-weight: 550;
+  font-size: 13px;
+  color: var(--graphite);
+  padding-top: 7px;
+}
+.time-labels::before {
+  content: "";
+  position: absolute;
+  inset: -6px 10px auto;
+  height: 6px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--edge) 0 1px,
+    transparent 1px calc(100% / 24)
+  );
+  border-right: 1px solid var(--edge);
+}
+@media (hover: hover) {
+  .time-play:hover {
+    background: #061626e6;
+  }
+  .time-presets button[aria-pressed="false"]:hover {
+    background: var(--control-fill);
+  }
+  .time-fields input:hover {
+    border-color: var(--control-border);
+  }
+}
+@container (max-width: 514px) {
+  .time-picker {
+    padding-block: 16px 19px;
+  }
+  .time-controls {
+    flex-direction: column;
+    gap: 15px;
+  }
+  .time-numbers {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .time-numbers [role="status"] {
+    height: auto;
+    white-space: normal;
+    word-break: keep-all;
+  }
+  .time-fields {
+    width: 148px;
+    flex: none;
+    font-size: 30px;
+  }
+  .time-fields input {
+    height: 48px;
+  }
+  .time-presets {
+    width: 100%;
+    gap: 6px;
+  }
+  .time-presets button {
+    min-width: 0;
+    font-size: 13px;
+    border-radius: 10px;
+    gap: 4px;
+  }
+  .time-ruler {
+    margin-top: 6px;
+  }
+  .time-labels {
+    font-size: 12px;
+  }
+  .time-sky {
+    mask-image: radial-gradient(ellipse 17% 26% at 85% 66%, #0003, #000);
+  }
+}
+@container (max-width: 324px) {
+  .time-view {
+    padding-inline: 12px;
+  }
+  .time-play {
+    width: 94px;
+    font-size: 13px;
+  }
+  .time-fields {
+    width: 132px;
+    font-size: 28px;
+  }
+  .time-labels {
+    font-size: 11px;
+  }
+}
+@media (forced-colors: active) {
+  .time-ruler input {
+    appearance: auto;
+  }
+  .time-fields input,
+  .time-play,
+  .time-presets [aria-pressed="true"] {
+    border: 2px solid ButtonText;
+  }
+  .time-presets [aria-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+}

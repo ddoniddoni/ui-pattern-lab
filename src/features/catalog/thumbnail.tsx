@@ -12,6 +12,9 @@ const scenes = {
   accordion: dynamic(() => import("@/patterns/accordion/thumbnail")),
   select: dynamic(() => import("@/patterns/select/thumbnail")),
   combobox: dynamic(() => import("@/patterns/combobox/thumbnail")),
+  "date-range-picker": dynamic(
+    () => import("@/patterns/date-range-picker/thumbnail"),
+  ),
   "text-field": dynamic(() => import("@/patterns/text-field/thumbnail")),
   "form-validation": dynamic(
     () => import("@/patterns/form-validation/thumbnail"),
@@ -37,6 +40,7 @@ const scenes = {
   "radio-group": dynamic(() => import("@/patterns/radio-group/thumbnail")),
   switch: dynamic(() => import("@/patterns/switch/thumbnail")),
   slider: dynamic(() => import("@/patterns/slider/thumbnail")),
+  "time-picker": dynamic(() => import("@/patterns/time-picker/thumbnail")),
   "number-stepper": dynamic(
     () => import("@/patterns/number-stepper/thumbnail"),
   ),

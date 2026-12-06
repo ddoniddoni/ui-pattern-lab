@@ -6,6 +6,7 @@ import { tabs } from "@/patterns/tabs/meta";
 import { accordion } from "@/patterns/accordion/meta";
 import { select } from "@/patterns/select/meta";
 import { combobox } from "@/patterns/combobox/meta";
+import { dateRangePicker } from "@/patterns/date-range-picker/meta";
 import { textField } from "@/patterns/text-field/meta";
 import { formValidation } from "@/patterns/form-validation/meta";
 import { fileUpload } from "@/patterns/file-upload/meta";
@@ -13,6 +14,7 @@ import { checkboxGroup } from "@/patterns/checkbox-group/meta";
 import { radioGroup } from "@/patterns/radio-group/meta";
 import { switchPattern } from "@/patterns/switch/meta";
 import { slider } from "@/patterns/slider/meta";
+import { timePicker } from "@/patterns/time-picker/meta";
 import { numberStepper } from "@/patterns/number-stepper/meta";
 import { progressBar } from "@/patterns/progress-bar/meta";
 import { toast } from "@/patterns/toast/meta";
@@ -35,6 +37,7 @@ const entries = [
   accordion,
   select,
   combobox,
+  dateRangePicker,
   textField,
   formValidation,
   fileUpload,
@@ -42,6 +45,7 @@ const entries = [
   radioGroup,
   switchPattern,
   slider,
+  timePicker,
   numberStepper,
   progressBar,
   toast,
