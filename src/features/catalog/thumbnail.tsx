@@ -28,6 +28,9 @@ const scenes = {
   "loading-button": dynamic(
     () => import("@/patterns/loading-button/thumbnail"),
   ),
+  "hold-to-confirm": dynamic(
+    () => import("@/patterns/hold-to-confirm/thumbnail"),
+  ),
   skeleton: dynamic(() => import("@/patterns/skeleton/thumbnail")),
   "empty-state": dynamic(() => import("@/patterns/empty-state/thumbnail")),
   "copy-button": dynamic(() => import("@/patterns/copy-button/thumbnail")),

@@ -21,6 +21,7 @@ import { numberStepper } from "@/patterns/number-stepper/meta";
 import { progressBar } from "@/patterns/progress-bar/meta";
 import { toast } from "@/patterns/toast/meta";
 import { loadingButton } from "@/patterns/loading-button/meta";
+import { holdToConfirm } from "@/patterns/hold-to-confirm/meta";
 import { skeleton } from "@/patterns/skeleton/meta";
 import { emptyState } from "@/patterns/empty-state/meta";
 import { copyButton } from "@/patterns/copy-button/meta";
@@ -54,6 +55,7 @@ const entries = [
   progressBar,
   toast,
   loadingButton,
+  holdToConfirm,
   skeleton,
   emptyState,
   copyButton,

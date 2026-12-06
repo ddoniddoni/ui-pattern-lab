@@ -1,3 +1,73 @@
+.scene-hold-to-confirm {
+  --scene-bg: #dfeafa;
+  --dot: #bbcee7;
+}
+.mini-hold {
+  width: 62%;
+  padding: 4cqw;
+  border-radius: 4cqw;
+  border: 1.5px solid #253148;
+  background: #fff;
+  color: #212d40;
+  box-shadow: 1cqw 1.4cqw #2238592b;
+  font-size: 3.7cqw;
+  line-height: 1.45;
+}
+.mini-hold strong,
+.mini-hold span {
+  display: flex;
+  gap: 1.6cqw;
+  align-items: center;
+}
+.mini-hold svg {
+  width: 5cqw;
+  height: 5cqw;
+}
+.mini-hold strong svg {
+  color: #078064;
+}
+.mini-hold b {
+  display: block;
+  font-size: 6.2cqw;
+  margin-block: 2cqw 4cqw;
+}
+.mini-hold span {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 2.7cqw;
+  background: #e8effe;
+  color: #123d8b;
+  justify-content: center;
+  padding: 3.5cqw 0;
+  font-weight: 680;
+}
+.mini-hold span::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #aacbff;
+  transform: scaleX(0.55);
+  transform-origin: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mini-hold span::before {
+    animation: mini-hold-fill 3.5s linear infinite;
+  }
+}
+@keyframes mini-hold-fill {
+  0%,
+  15%,
+  93%,
+  100% {
+    transform: scaleX(0);
+  }
+  60%,
+  84% {
+    transform: scaleX(1);
+  }
+}
 .scene-date-range-picker {
   --scene-bg: #e3eee6;
   --dot: #bad1c8;
