@@ -42,6 +42,11 @@ const sources = {
     "use-popup-placement.ts",
   ],
   "text-field": ["text-field/component.tsx", "text-field/demo.tsx"],
+  "amount-input": [
+    "amount-input/component.tsx",
+    "amount-input/demo.tsx",
+    "amount-input/amount-input.css",
+  ],
   "form-validation": [
     "form-validation/component.tsx",
     "form-validation/demo.tsx",

@@ -78,6 +78,7 @@ test("공개 목록의 실제 소스와 공유 주소, 독립 데모의 색인 �
     if (slug === "date-range-picker") sources.push(["Calendar", "calendar.ts"]);
     if (slug === "selection-menu")
       sources.push(["Styles", "selection-menu.css"]);
+    if (slug === "amount-input") sources.push(["Styles", "amount-input.css"]);
     for (const [tab, file] of sources) {
       await page.getByRole("tab", { name: tab, exact: true }).click();
       const source = await readFile(

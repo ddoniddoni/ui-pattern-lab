@@ -9,6 +9,7 @@ import { select } from "@/patterns/select/meta";
 import { combobox } from "@/patterns/combobox/meta";
 import { dateRangePicker } from "@/patterns/date-range-picker/meta";
 import { textField } from "@/patterns/text-field/meta";
+import { amountInput } from "@/patterns/amount-input/meta";
 import { formValidation } from "@/patterns/form-validation/meta";
 import { fileUpload } from "@/patterns/file-upload/meta";
 import { checkboxGroup } from "@/patterns/checkbox-group/meta";
@@ -41,6 +42,7 @@ const entries = [
   combobox,
   dateRangePicker,
   textField,
+  amountInput,
   formValidation,
   fileUpload,
   checkboxGroup,

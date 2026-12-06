@@ -10,6 +10,7 @@ import { selectGuide } from "@/patterns/select/guide";
 import { comboboxGuide } from "@/patterns/combobox/guide";
 import { dateRangePickerGuide } from "@/patterns/date-range-picker/guide";
 import { textFieldGuide } from "@/patterns/text-field/guide";
+import { amountInputGuide } from "@/patterns/amount-input/guide";
 import { formValidationGuide } from "@/patterns/form-validation/guide";
 import { fileUploadGuide } from "@/patterns/file-upload/guide";
 import { toastGuide } from "@/patterns/toast/guide";
@@ -43,6 +44,7 @@ export const guides = {
   combobox: comboboxGuide,
   "date-range-picker": dateRangePickerGuide,
   "text-field": textFieldGuide,
+  "amount-input": amountInputGuide,
   "form-validation": formValidationGuide,
   "file-upload": fileUploadGuide,
   toast: toastGuide,

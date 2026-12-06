@@ -13,6 +13,7 @@ export const demoLoaders = {
   combobox: () => import("@/patterns/combobox/demo"),
   "date-range-picker": () => import("@/patterns/date-range-picker/demo"),
   "text-field": () => import("@/patterns/text-field/demo"),
+  "amount-input": () => import("@/patterns/amount-input/demo"),
   "form-validation": () => import("@/patterns/form-validation/demo"),
   "file-upload": () => import("@/patterns/file-upload/demo"),
   toast: () => import("@/patterns/toast/demo"),
