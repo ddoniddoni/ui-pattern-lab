@@ -1,0 +1,57 @@
+.uptime-history figcaption,
+.uptime-period {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.3em 0.6em;
+  flex-wrap: wrap;
+}
+.uptime-history figcaption span {
+  font-size: 1.02em;
+  font-weight: 650;
+}
+.uptime-history figcaption strong {
+  font-size: 1.55em;
+  letter-spacing: -0.035em;
+}
+.uptime-days {
+  display: flex;
+  gap: 0.16em;
+  height: 2.35em;
+  margin: 0.9em 0 0.6em;
+}
+.uptime-days span {
+  flex: 1;
+  background: light-dark(#19947f, #51c6b1);
+  border-radius: 0.12em;
+}
+.uptime-days span[data-interruption="true"] {
+  background: light-dark(#c3771d, #ffbd6a);
+  height: 75%;
+  align-self: end;
+}
+.uptime-period {
+  font-size: 0.86em;
+  color: light-dark(#53647c, #bfcee1);
+}
+.uptime-history ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25em 1.1em;
+  list-style: none;
+  padding: 0;
+  margin: 0.95em 0 0;
+  font-size: 0.86em;
+}
+.uptime-history li {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+}
+.uptime-history li::before {
+  content: "";
+  width: 0.56em;
+  height: 0.56em;
+  border-radius: 0.12em;
+  background: light-dark(#c3771d, #ffbd6a);
+}

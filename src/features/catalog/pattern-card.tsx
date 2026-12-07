@@ -19,21 +19,27 @@ export function PatternCard({
   query?: string;
 }) {
   const ready = pattern.status === "ready";
+  const isStatic = ready && pattern.demo.mode === "static";
   const keywords = query
     ? [...new Set([...pattern.aliases, ...pattern.tags])].filter((term) =>
         highlightParts(term, query).some((part) => part.matched),
       )
     : [];
   return (
-    <article className={`pattern-card ${ready ? "ready-card" : ""}`}>
+    <article
+      className={`pattern-card ${ready ? "ready-card" : ""}`}
+      data-static={isStatic || undefined}
+    >
       <Thumbnail slug={pattern.slug} />
       <div className="card-info">
         <div className="card-meta">
           <span lang="en">
             <Highlight text={pattern.titleEn} query={query} />
           </span>
-          <small className={ready ? "ready-status" : "planned-status"}>
-            {ready ? "데모 가능" : "준비 중"}
+          <small
+            className={ready && !isStatic ? "ready-status" : "muted-status"}
+          >
+            {isStatic ? "정적" : ready ? "데모 가능" : "준비 중"}
           </small>
         </div>
         {ready ? (

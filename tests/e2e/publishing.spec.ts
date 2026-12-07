@@ -85,6 +85,21 @@ test("공개 목록의 실제 소스와 공유 주소, 독립 데모의 색인 �
         "pull-to-refresh",
         "hold-to-confirm",
         "reorderable-list",
+        "metric-card",
+        "proportion-bar",
+        "ranked-list",
+        "status-badge",
+        "inline-notice",
+        "step-indicator",
+        "description-list",
+        "activity-timeline",
+        "invoice-summary",
+        "meeting-card",
+        "daily-agenda",
+        "time-zone-list",
+        "usage-gauge",
+        "uptime-history",
+        "deployment-summary",
       ].includes(slug)
     )
       sources.push(["Styles", slug + ".css"]);

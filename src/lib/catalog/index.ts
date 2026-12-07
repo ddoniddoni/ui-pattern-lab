@@ -1,3 +1,18 @@
+import { metricCard } from "@/patterns/metric-card/meta";
+import { proportionBar } from "@/patterns/proportion-bar/meta";
+import { rankedList } from "@/patterns/ranked-list/meta";
+import { statusBadge } from "@/patterns/status-badge/meta";
+import { inlineNotice } from "@/patterns/inline-notice/meta";
+import { stepIndicator } from "@/patterns/step-indicator/meta";
+import { descriptionList } from "@/patterns/description-list/meta";
+import { activityTimeline } from "@/patterns/activity-timeline/meta";
+import { invoiceSummary } from "@/patterns/invoice-summary/meta";
+import { meetingCard } from "@/patterns/meeting-card/meta";
+import { dailyAgenda } from "@/patterns/daily-agenda/meta";
+import { timeZoneList } from "@/patterns/time-zone-list/meta";
+import { usageGauge } from "@/patterns/usage-gauge/meta";
+import { uptimeHistory } from "@/patterns/uptime-history/meta";
+import { deploymentSummary } from "@/patterns/deployment-summary/meta";
 import { modalDialog } from "@/patterns/modal-dialog/meta";
 import { drawer } from "@/patterns/drawer/meta";
 import { snapBottomSheet } from "@/patterns/snap-bottom-sheet/meta";
@@ -36,6 +51,21 @@ import { swipeActions } from "@/patterns/swipe-actions/meta";
 import { filterChips } from "@/patterns/filter-chips/meta";
 import type { CategoryId, PatternMeta } from "./types";
 const entries = [
+  metricCard,
+  proportionBar,
+  rankedList,
+  statusBadge,
+  inlineNotice,
+  stepIndicator,
+  descriptionList,
+  activityTimeline,
+  invoiceSummary,
+  meetingCard,
+  dailyAgenda,
+  timeZoneList,
+  usageGauge,
+  uptimeHistory,
+  deploymentSummary,
   modalDialog,
   drawer,
   snapBottomSheet,
@@ -81,6 +111,11 @@ type PlannedEntry = Omit<PatternMeta, "status" | "slug"> & {
 export const patterns: readonly ((typeof entries)[number] | PlannedEntry)[] =
   entries;
 export const categories = [
+  { id: "metrics", label: "데이터 요약" },
+  { id: "notices", label: "상태와 안내" },
+  { id: "records", label: "문서와 이력" },
+  { id: "schedule", label: "일정과 시간" },
+  { id: "operations", label: "운영 현황" },
   { id: "overlay", label: "오버레이" },
   { id: "disclosure", label: "콘텐츠 전환" },
   { id: "input", label: "입력" },
@@ -88,10 +123,27 @@ export const categories = [
   { id: "navigation", label: "이동" },
   { id: "data", label: "데이터 탐색" },
 ] as const satisfies readonly { id: CategoryId; label: string }[];
-export const groups = categories.map((category) => ({
-  ...category,
-  items: patterns.filter((item) => item.categoryId === category.id),
-}));
+export type PatternKind = "all" | "static" | "interactive";
+export function matchesKind(pattern: PatternMeta, kind: PatternKind) {
+  if (kind === "all") return true;
+  return kind === "static"
+    ? pattern.demo?.mode === "static"
+    : pattern.demo?.mode !== "static";
+}
+function groupPatterns(kind: PatternKind) {
+  const items = patterns.filter((pattern) => matchesKind(pattern, kind));
+  return categories
+    .map((category) => ({
+      ...category,
+      items: items.filter((item) => item.categoryId === category.id),
+    }))
+    .filter((group) => group.items.length > 0);
+}
+export const groupsByKind = {
+  all: groupPatterns("all"),
+  static: groupPatterns("static"),
+  interactive: groupPatterns("interactive"),
+};
 export const readyPatterns = patterns.filter((item) => item.status === "ready");
 export type ReadyPattern = (typeof readyPatterns)[number];
 export type ReadySlug = ReadyPattern["slug"];

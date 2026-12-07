@@ -9,10 +9,20 @@ import {
   Bell,
   Signpost,
   Table2,
+  ChartColumn,
+  Info,
+  Files,
+  CalendarDays,
+  Activity,
 } from "lucide-react";
 import type { CategoryId } from "@/lib/catalog/types";
 
 const icons = {
+  metrics: ChartColumn,
+  notices: Info,
+  records: Files,
+  schedule: CalendarDays,
+  operations: Activity,
   overlay: Layers2,
   disclosure: PanelsTopLeft,
   input: TextCursorInput,

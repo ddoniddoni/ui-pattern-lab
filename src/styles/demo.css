@@ -118,6 +118,14 @@
   background-image: radial-gradient(var(--dots) 0.75px, transparent 0.85px);
   background-size: 12px 12px;
 }
+.demo-surface.static-preview {
+  background: light-dark(#edf1f6, #141a22);
+  padding: clamp(12px, 4cqw, 36px);
+}
+.static-preview > * {
+  width: min(100%, 440px);
+  font-size: clamp(14px, 3.6cqw, 18px);
+}
 .sample-note,
 .confirm-dialog {
   width: min(100%, 310px);

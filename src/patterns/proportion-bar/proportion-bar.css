@@ -1,0 +1,47 @@
+.proportion-bar figcaption {
+  font-size: 1.08em;
+  font-weight: 700;
+}
+.proportion-track {
+  display: flex;
+  height: 1.12em;
+  margin-block: 1.1em;
+  overflow: hidden;
+  border-radius: 0.3em;
+}
+.proportion-track span,
+.proportion-bar li::before {
+  background: light-dark(#365fd4, #86aaff);
+}
+.proportion-track span:nth-child(2),
+.proportion-bar li:nth-child(2)::before {
+  background: light-dark(#38a698, #55c9b5);
+}
+.proportion-track span:nth-child(3),
+.proportion-bar li:nth-child(3)::before {
+  background: light-dark(#93a5c2, #9daeca);
+}
+.proportion-track span:nth-child(4),
+.proportion-bar li:nth-child(4)::before {
+  background: light-dark(#be7931, #eab365);
+}
+.proportion-bar ul {
+  display: grid;
+  gap: 0.55em;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.proportion-bar li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.6em;
+  font-size: 0.93em;
+}
+.proportion-bar li::before {
+  content: "";
+  width: 0.66em;
+  height: 0.66em;
+  border-radius: 0.17em;
+}

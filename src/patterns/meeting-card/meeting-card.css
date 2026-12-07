@@ -1,0 +1,42 @@
+.meeting-card {
+  display: grid;
+  grid-template-columns: 4.6em minmax(0, 1fr);
+  align-items: center;
+  gap: 1.1em;
+}
+.meeting-date {
+  display: grid;
+  justify-items: center;
+  gap: 0.2em;
+  padding: 0.75em 0.25em;
+  border-radius: 0.58em;
+  background: light-dark(#eaf0ff, #293f67);
+  color: light-dark(#254fae, #b9d2ff);
+}
+.meeting-date span {
+  font-size: 0.84em;
+  font-weight: 600;
+}
+.meeting-date strong {
+  font-size: 1.56em;
+  letter-spacing: -0.04em;
+  line-height: 1.25;
+}
+.meeting-info strong {
+  display: block;
+  font-size: 1.08em;
+  margin-bottom: 0.6em;
+}
+.meeting-info p {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45em;
+  margin: 0.34em 0 0;
+  font-size: 0.89em;
+  color: light-dark(#52647e, #c7d5e9);
+}
+.meeting-info svg {
+  align-self: flex-start;
+  flex: none;
+  margin-top: 0.17em;
+}

@@ -1,0 +1,67 @@
+.step-indicator p {
+  margin: 0 0 1.45em;
+  font-size: 1.05em;
+  font-weight: 700;
+}
+.step-indicator ol {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: light-dark(#56677e, #c2cfe3);
+  --step-accent: light-dark(#325dcd, #96b5ff);
+  --step-track: light-dark(#d2dbe8, #586882);
+}
+.step-indicator li {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 0.65em;
+  position: relative;
+  text-align: center;
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+.step-indicator li:not(:first-child)::before,
+.step-indicator li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(1.05em - 1px);
+  width: calc(50% - 1.05em);
+  height: 2px;
+  background: var(--step-track);
+}
+.step-indicator li::before {
+  left: 0;
+}
+.step-indicator li::after {
+  right: 0;
+}
+.step-indicator li:is([data-complete="true"], [aria-current])::before,
+.step-indicator li[data-complete="true"]::after {
+  background: var(--step-accent);
+}
+.step-indicator li span {
+  display: grid;
+  place-items: center;
+  width: 2.1em;
+  height: 2.1em;
+  border: 1px solid var(--step-track);
+  border-radius: 50%;
+  font-weight: 650;
+}
+.step-indicator li[data-complete="true"] span {
+  border-color: var(--step-accent);
+  color: var(--step-accent);
+}
+.step-indicator li[aria-current] {
+  font-weight: 750;
+  color: var(--step-accent);
+}
+.step-indicator li[aria-current] span {
+  background: var(--step-accent);
+  border-color: transparent;
+  color: light-dark(white, #142140);
+}

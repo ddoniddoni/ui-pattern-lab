@@ -7,12 +7,14 @@
   place-items: center;
   color: #292c34;
   border-bottom: 1px solid var(--rule);
-  color-scheme: light;
   background-color: var(--scene-bg);
   background-image: radial-gradient(var(--dot) 0.75px, transparent 0.85px);
   background-size: 10px 10px;
   container-type: inline-size;
   user-select: none;
+}
+.pattern-card:not([data-static]) .thumbnail {
+  color-scheme: light;
 }
 .scene-modal-dialog {
   --scene-bg: #f4e8b6;

@@ -1,0 +1,40 @@
+.time-zone-list p {
+  font-weight: 700;
+  margin: 0 0 0.42em;
+  font-size: 1.06em;
+}
+.time-zone-list dl,
+.time-zone-list dd {
+  margin: 0;
+}
+.time-zone-list dl div,
+.time-zone-list time {
+  display: flex;
+  gap: 0.8em;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.time-zone-list dl div {
+  padding: 0.55em 0;
+}
+.time-zone-list dl div + div {
+  border-top: 1px solid light-dark(#e4eaf2, #38465d);
+}
+.time-zone-list dl div:last-child {
+  padding-bottom: 0;
+}
+.time-zone-list dt {
+  font-weight: 600;
+}
+.time-zone-list dd {
+  flex: none;
+}
+.time-zone-list time span {
+  font-size: 0.87em;
+  color: light-dark(#54657d, #bdcce3);
+}
+.time-zone-list time strong {
+  font-size: 1.12em;
+  font-variant-numeric: tabular-nums;
+  color: light-dark(#2852b5, #a9c5ff);
+}
