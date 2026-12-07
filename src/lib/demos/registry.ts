@@ -2,6 +2,21 @@ import type { ReadySlug } from "@/lib/catalog";
 import type { ComponentType } from "react";
 
 export const demoLoaders = {
+  "metric-card": () => import("@/patterns/metric-card/demo"),
+  "proportion-bar": () => import("@/patterns/proportion-bar/demo"),
+  "ranked-list": () => import("@/patterns/ranked-list/demo"),
+  "status-badge": () => import("@/patterns/status-badge/demo"),
+  "inline-notice": () => import("@/patterns/inline-notice/demo"),
+  "step-indicator": () => import("@/patterns/step-indicator/demo"),
+  "description-list": () => import("@/patterns/description-list/demo"),
+  "activity-timeline": () => import("@/patterns/activity-timeline/demo"),
+  "invoice-summary": () => import("@/patterns/invoice-summary/demo"),
+  "meeting-card": () => import("@/patterns/meeting-card/demo"),
+  "daily-agenda": () => import("@/patterns/daily-agenda/demo"),
+  "time-zone-list": () => import("@/patterns/time-zone-list/demo"),
+  "usage-gauge": () => import("@/patterns/usage-gauge/demo"),
+  "uptime-history": () => import("@/patterns/uptime-history/demo"),
+  "deployment-summary": () => import("@/patterns/deployment-summary/demo"),
   "modal-dialog": () => import("@/patterns/modal-dialog/demo"),
   drawer: () => import("@/patterns/drawer/demo"),
   "snap-bottom-sheet": () => import("@/patterns/snap-bottom-sheet/demo"),

@@ -1,0 +1,43 @@
+.usage-gauge {
+  --usage-ink: light-dark(#305fca, #98beff);
+  --usage-track: light-dark(#e1eaf8, #394b67);
+  display: grid;
+  grid-template-columns: 36% minmax(0, 1fr);
+  gap: 1.3em;
+  align-items: center;
+}
+.usage-gauge[data-over="true"] {
+  --usage-ink: light-dark(#ae3a29, #ffad9c);
+}
+.usage-ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+}
+.usage-ring span {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  color: var(--usage-ink);
+  mask: radial-gradient(closest-side, transparent 78%, black 80%);
+}
+.usage-ring strong {
+  color: var(--usage-ink);
+  font-size: 1.22em;
+  letter-spacing: -0.04em;
+}
+.usage-gauge p {
+  margin: 0 0 0.27em;
+  color: light-dark(#4d607e, #c8d6ec);
+  font-size: 0.92em;
+}
+.usage-gauge p:last-child {
+  color: var(--usage-ink);
+  margin: 0.45em 0 0;
+  font-size: 0.86em;
+  font-weight: 600;
+}
+.usage-gauge div:last-child strong {
+  font-size: 1.09em;
+}

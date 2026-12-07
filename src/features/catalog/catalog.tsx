@@ -2,7 +2,12 @@
 import { Search, X } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, type ReactNode } from "react";
-import { categories, groups, patterns } from "@/lib/catalog";
+import {
+  groupsByKind,
+  matchesKind,
+  patterns,
+  type PatternKind,
+} from "@/lib/catalog";
 import { searchPatterns } from "@/lib/catalog/search";
 import { CategoryNav } from "./category-nav";
 import { PatternCard } from "./pattern-card";
@@ -12,41 +17,51 @@ import {
   type CategoryFilter,
 } from "./use-catalog-query";
 
+const kinds = [
+  { id: "all", label: "전체 유형" },
+  { id: "static", label: "정적" },
+  { id: "interactive", label: "인터랙티브" },
+] as const;
+
 export function CatalogFromUrl({ children }: { children: ReactNode }) {
   const params = useSearchParams();
   const filters = readFilters(params);
   useEffect(() => {
     const url = new URL(location.href);
     if (url.searchParams.toString() !== params.toString()) return;
-    if (!params.has("q") && !params.has("category")) return;
     if (!filters.query) url.searchParams.delete("q");
     if (filters.category === "catalog") url.searchParams.delete("category");
+    if (filters.kind === "all") url.searchParams.delete("kind");
     if (url.href !== location.href) history.replaceState(null, "", url);
-  }, [params, filters.query, filters.category]);
+  }, [params, filters.query, filters.category, filters.kind]);
   return <Catalog {...filters}>{children}</Catalog>;
 }
 export function Catalog({
   query = "",
   category = "catalog",
+  kind = "all",
   restoring = false,
   children,
 }: {
   query?: string;
   category?: CategoryFilter;
+  kind?: PatternKind;
   restoring?: boolean;
   children?: ReactNode;
 }) {
   const input = useRef<HTMLInputElement>(null);
   const search = useCatalogQuery(query, input);
   const q = search.value.trim();
-  const matches = searchPatterns(patterns, q);
+  const groups = groupsByKind[kind];
+  const allMatches = searchPatterns(patterns, q);
+  const matches = allMatches.filter((item) => matchesKind(item, kind));
   const results =
     category === "catalog"
       ? matches
       : matches.filter((item) => item.categoryId === category);
   const sections = [
     { id: "catalog" as const, label: "전체 패턴", count: matches.length },
-    ...categories.map(({ id, label }) => ({
+    ...groups.map(({ id, label }) => ({
       id,
       label,
       count: matches.filter((item) => item.categoryId === id).length,
@@ -67,7 +82,24 @@ export function Catalog({
             패턴 카탈로그
             <span className="title-stop" aria-hidden />
           </h1>
-          <p>화면을 만드는 UI 패턴을 살펴보고 직접 조작해 보세요.</p>
+          <div className="kind-switch" role="group" aria-label="컴포넌트 유형">
+            {kinds.map(({ id, label }) => (
+              <button
+                type="button"
+                key={id}
+                disabled={restoring}
+                aria-pressed={kind === id}
+                onClick={() => {
+                  if (kind !== id) search.chooseKind(id);
+                }}
+              >
+                {label}
+                <span>
+                  {allMatches.filter((item) => matchesKind(item, id)).length}
+                </span>
+              </button>
+            ))}
+          </div>
         </div>
         <search className="search-field" aria-busy={restoring}>
           <Search size={20} aria-hidden />
@@ -99,7 +131,13 @@ export function Catalog({
           )}
         </search>
       </div>
-      <div className="filter-strip" role="group" aria-label="분류 필터">
+      <div
+        key={kind}
+        className="filter-strip"
+        data-kind={kind}
+        role="group"
+        aria-label="분류 필터"
+      >
         {sections.map((section) => (
           <button
             type="button"
@@ -124,34 +162,26 @@ export function Catalog({
             <span>
               {browsing ? "등록 패턴" : "검색 결과"} <b>{results.length}</b>개
             </span>
-            <span className="count-divider" aria-hidden />
-            <span>
-              체험 가능한 데모{" "}
-              <b>{results.filter((item) => item.status === "ready").length}</b>
-              개
-            </span>
           </div>
           {browsing ? (
-            groups
-              .filter((group) => group.items.length)
-              .map((group) => (
-                <section
-                  className="pattern-group"
-                  key={group.id}
-                  id={group.id}
-                  aria-labelledby={"title-" + group.id}
-                >
-                  <h2 id={"title-" + group.id}>
-                    {group.label}
-                    <span>{String(group.items.length).padStart(2, "0")}</span>
-                  </h2>
-                  <div className="card-grid">
-                    {group.items.map((pattern) => (
-                      <PatternCard key={pattern.slug} pattern={pattern} />
-                    ))}
-                  </div>
-                </section>
-              ))
+            groups.map((group) => (
+              <section
+                className="pattern-group"
+                key={group.id}
+                id={group.id}
+                aria-labelledby={"title-" + group.id}
+              >
+                <h2 id={"title-" + group.id}>
+                  {group.label}
+                  <span>{String(group.items.length).padStart(2, "0")}</span>
+                </h2>
+                <div className="card-grid">
+                  {group.items.map((pattern) => (
+                    <PatternCard key={pattern.slug} pattern={pattern} />
+                  ))}
+                </div>
+              </section>
+            ))
           ) : results.length ? (
             <div className="card-grid">
               {results.map((pattern) => (
@@ -183,7 +213,7 @@ export function Catalog({
               </div>
             </section>
           )}
-          <div id="comparisons">{children}</div>
+          {kind !== "static" && <div id="comparisons">{children}</div>}
         </div>
       </div>
     </main>

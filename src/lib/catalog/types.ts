@@ -1,5 +1,15 @@
 export type CategoryId =
-  "overlay" | "disclosure" | "input" | "feedback" | "navigation" | "data";
+  | "metrics"
+  | "notices"
+  | "records"
+  | "schedule"
+  | "operations"
+  | "overlay"
+  | "disclosure"
+  | "input"
+  | "feedback"
+  | "navigation"
+  | "data";
 
 export type PatternMeta = {
   slug: string;
@@ -10,5 +20,5 @@ export type PatternMeta = {
   categoryId: CategoryId;
   aliases: readonly string[];
   tags: readonly string[];
-  demo?: { mode: "inline" | "frame"; minHeight: number };
+  demo?: { mode: "inline" | "frame" | "static"; minHeight: number };
 };

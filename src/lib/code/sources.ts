@@ -10,6 +10,81 @@ import dark from "shiki/themes/github-dark.mjs";
 import type { ReadySlug } from "@/lib/catalog";
 
 const sources = {
+  "metric-card": [
+    "metric-card/component.tsx",
+    "metric-card/demo.tsx",
+    "metric-card/metric-card.css",
+  ],
+  "proportion-bar": [
+    "proportion-bar/component.tsx",
+    "proportion-bar/demo.tsx",
+    "proportion-bar/proportion-bar.css",
+  ],
+  "ranked-list": [
+    "ranked-list/component.tsx",
+    "ranked-list/demo.tsx",
+    "ranked-list/ranked-list.css",
+  ],
+  "status-badge": [
+    "status-badge/component.tsx",
+    "status-badge/demo.tsx",
+    "status-badge/status-badge.css",
+  ],
+  "inline-notice": [
+    "inline-notice/component.tsx",
+    "inline-notice/demo.tsx",
+    "inline-notice/inline-notice.css",
+  ],
+  "step-indicator": [
+    "step-indicator/component.tsx",
+    "step-indicator/demo.tsx",
+    "step-indicator/step-indicator.css",
+  ],
+  "description-list": [
+    "description-list/component.tsx",
+    "description-list/demo.tsx",
+    "description-list/description-list.css",
+  ],
+  "activity-timeline": [
+    "activity-timeline/component.tsx",
+    "activity-timeline/demo.tsx",
+    "activity-timeline/activity-timeline.css",
+  ],
+  "invoice-summary": [
+    "invoice-summary/component.tsx",
+    "invoice-summary/demo.tsx",
+    "invoice-summary/invoice-summary.css",
+  ],
+  "meeting-card": [
+    "meeting-card/component.tsx",
+    "meeting-card/demo.tsx",
+    "meeting-card/meeting-card.css",
+  ],
+  "daily-agenda": [
+    "daily-agenda/component.tsx",
+    "daily-agenda/demo.tsx",
+    "daily-agenda/daily-agenda.css",
+  ],
+  "time-zone-list": [
+    "time-zone-list/component.tsx",
+    "time-zone-list/demo.tsx",
+    "time-zone-list/time-zone-list.css",
+  ],
+  "usage-gauge": [
+    "usage-gauge/component.tsx",
+    "usage-gauge/demo.tsx",
+    "usage-gauge/usage-gauge.css",
+  ],
+  "uptime-history": [
+    "uptime-history/component.tsx",
+    "uptime-history/demo.tsx",
+    "uptime-history/uptime-history.css",
+  ],
+  "deployment-summary": [
+    "deployment-summary/component.tsx",
+    "deployment-summary/demo.tsx",
+    "deployment-summary/deployment-summary.css",
+  ],
   "modal-dialog": ["modal-dialog/component.tsx", "modal-dialog/demo.tsx"],
   drawer: ["drawer/component.tsx", "drawer/demo.tsx"],
   "snap-bottom-sheet": [

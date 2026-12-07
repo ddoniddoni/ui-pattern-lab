@@ -1,20 +1,24 @@
 "use client";
 import { useEffect, useRef, useState, type RefObject } from "react";
-import { categories } from "@/lib/catalog";
+import { groupsByKind, type PatternKind } from "@/lib/catalog";
 import type { CategoryId } from "@/lib/catalog/types";
 
 export type CategoryFilter = CategoryId | "catalog";
 export function readFilters(params: URLSearchParams) {
   const query = (params.get("q") ?? "").trim().normalize("NFC");
+  const value = params.get("kind");
+  const kind: PatternKind =
+    value === "static" || value === "interactive" ? value : "all";
   const category: CategoryFilter =
-    categories.find((item) => item.id === params.get("category"))?.id ??
+    groupsByKind[kind].find((item) => item.id === params.get("category"))?.id ??
     "catalog";
-  return { query, category };
+  return { query, category, kind };
 }
 
 function writeFilters(
   query: string,
   category: CategoryFilter,
+  kind: PatternKind,
   mode: "push" | "replace",
 ) {
   const url = new URL(window.location.href);
@@ -23,6 +27,8 @@ function writeFilters(
   else url.searchParams.delete("q");
   if (category === "catalog") url.searchParams.delete("category");
   else url.searchParams.set("category", category);
+  if (kind === "all") url.searchParams.delete("kind");
+  else url.searchParams.set("kind", kind);
   if (url.search !== location.search) url.hash = "";
   if (url.href === window.location.href) return;
   if (mode === "push") window.history.pushState(null, "", url);
@@ -56,7 +62,7 @@ export function useCatalogQuery(
     const q = value.trim().normalize("NFC");
     const current = readFilters(new URLSearchParams(location.search));
     setDraft((previous) => ({ ...previous, expected: q }));
-    writeFilters(q, current.category, "replace");
+    writeFilters(q, current.category, current.kind, "replace");
   }
 
   function edit(value: string) {
@@ -68,7 +74,13 @@ export function useCatalogQuery(
 
   function choose(next: CategoryFilter) {
     commit(draft.value);
-    writeFilters(draft.value, next, "push");
+    const { kind } = readFilters(new URLSearchParams(location.search));
+    writeFilters(draft.value, next, kind, "push");
+  }
+
+  function chooseKind(next: PatternKind) {
+    commit(draft.value);
+    writeFilters(draft.value, "catalog", next, "push");
   }
 
   useEffect(() => {
@@ -111,6 +123,7 @@ export function useCatalogQuery(
     edit,
     commit,
     choose,
+    chooseKind,
     startComposition() {
       composing.current = true;
       clearTimeout(timer.current);

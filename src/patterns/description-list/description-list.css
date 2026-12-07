@@ -1,0 +1,27 @@
+.description-list p {
+  margin: 0;
+  padding-bottom: 0.75em;
+  border-bottom: 1px solid light-dark(#dce2ed, #3c4b61);
+  font-size: 1.08em;
+  font-weight: 700;
+}
+.description-list dl {
+  display: grid;
+  gap: 0.78em;
+  margin: 1em 0 0;
+}
+.description-list dl div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 0.8em;
+  font-size: 0.94em;
+  overflow-wrap: anywhere;
+}
+.description-list dt {
+  color: light-dark(#53647d, #c1cce0);
+}
+.description-list dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 600;
+}

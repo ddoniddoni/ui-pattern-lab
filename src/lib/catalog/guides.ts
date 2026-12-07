@@ -1,4 +1,19 @@
 import "server-only";
+import { metricCardGuide } from "@/patterns/metric-card/guide";
+import { proportionBarGuide } from "@/patterns/proportion-bar/guide";
+import { rankedListGuide } from "@/patterns/ranked-list/guide";
+import { statusBadgeGuide } from "@/patterns/status-badge/guide";
+import { inlineNoticeGuide } from "@/patterns/inline-notice/guide";
+import { stepIndicatorGuide } from "@/patterns/step-indicator/guide";
+import { descriptionListGuide } from "@/patterns/description-list/guide";
+import { activityTimelineGuide } from "@/patterns/activity-timeline/guide";
+import { invoiceSummaryGuide } from "@/patterns/invoice-summary/guide";
+import { meetingCardGuide } from "@/patterns/meeting-card/guide";
+import { dailyAgendaGuide } from "@/patterns/daily-agenda/guide";
+import { timeZoneListGuide } from "@/patterns/time-zone-list/guide";
+import { usageGaugeGuide } from "@/patterns/usage-gauge/guide";
+import { uptimeHistoryGuide } from "@/patterns/uptime-history/guide";
+import { deploymentSummaryGuide } from "@/patterns/deployment-summary/guide";
 import { modalGuide } from "@/patterns/modal-dialog/guide";
 import { drawerGuide } from "@/patterns/drawer/guide";
 import { snapBottomSheetGuide } from "@/patterns/snap-bottom-sheet/guide";
@@ -38,6 +53,21 @@ import { progressBarGuide } from "@/patterns/progress-bar/guide";
 import type { ReadySlug } from "./index";
 import type { PatternGuide } from "./guide-types";
 export const guides = {
+  "metric-card": metricCardGuide,
+  "proportion-bar": proportionBarGuide,
+  "ranked-list": rankedListGuide,
+  "status-badge": statusBadgeGuide,
+  "inline-notice": inlineNoticeGuide,
+  "step-indicator": stepIndicatorGuide,
+  "description-list": descriptionListGuide,
+  "activity-timeline": activityTimelineGuide,
+  "invoice-summary": invoiceSummaryGuide,
+  "meeting-card": meetingCardGuide,
+  "daily-agenda": dailyAgendaGuide,
+  "time-zone-list": timeZoneListGuide,
+  "usage-gauge": usageGaugeGuide,
+  "uptime-history": uptimeHistoryGuide,
+  "deployment-summary": deploymentSummaryGuide,
   "modal-dialog": modalGuide,
   drawer: drawerGuide,
   "snap-bottom-sheet": snapBottomSheetGuide,

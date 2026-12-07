@@ -1,0 +1,45 @@
+.invoice-summary {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+}
+.invoice-summary caption {
+  text-align: left;
+  font-size: 1.08em;
+  font-weight: 700;
+  padding-bottom: 0.65em;
+}
+.invoice-summary :is(th, td) {
+  padding: 0.3em 0;
+  overflow-wrap: anywhere;
+}
+.invoice-summary th {
+  text-align: left;
+  font-weight: 500;
+  width: 46%;
+}
+.invoice-summary td {
+  text-align: right;
+  font-weight: 600;
+}
+.invoice-summary tbody {
+  font-size: 0.92em;
+}
+.invoice-summary tbody th {
+  color: light-dark(#52647d, #c0cde1);
+}
+.invoice-summary tbody tr:last-child > * {
+  padding-bottom: 1em;
+}
+.invoice-summary tfoot :is(th, td) {
+  border-top: 1px dashed light-dark(#aebed3, #65758c);
+  padding: 0.9em 0 0;
+  font-weight: 700;
+}
+.invoice-summary tfoot td {
+  font-size: 1.25em;
+  color: light-dark(#2852bd, #a5c2ff);
+  padding-top: 0.72em;
+}

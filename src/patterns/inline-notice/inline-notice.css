@@ -1,0 +1,35 @@
+.inline-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.78em;
+  padding: 1em;
+  border-radius: 0.55em;
+  background: light-dark(#edf3ff, #243857);
+  color: light-dark(#203963, #d7e6ff);
+  line-height: 1.55;
+}
+.inline-notice svg {
+  margin-top: 0.11em;
+  flex: none;
+  color: light-dark(#315dbe, #a8c6ff);
+}
+.inline-notice strong {
+  display: block;
+  font-size: 1.04em;
+}
+.inline-notice p {
+  margin: 0.32em 0 0;
+  font-size: 0.92em;
+  color: light-dark(#435575, #ccdaed);
+}
+.inline-notice[data-tone="warning"] {
+  background: light-dark(#fff4db, #47371e);
+  color: light-dark(#72490e, #ffdb99);
+}
+.inline-notice[data-tone="warning"] :is(svg, p) {
+  color: inherit;
+}
+.notice-examples {
+  display: grid;
+  gap: 0.8em;
+}

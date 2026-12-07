@@ -15,7 +15,8 @@ export const metadata: Metadata = {
     default: "패턴 카탈로그 | UI Pattern Lab",
     template: "%s | UI Pattern Lab",
   },
-  description: "한국어로 UI 패턴의 쓰임을 살펴보고 실제 예제로 조작해 보세요.",
+  description:
+    "정적 컴포넌트와 인터랙티브 UI 패턴을 검색하고, 실제 예제와 React 코드를 확인하세요.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

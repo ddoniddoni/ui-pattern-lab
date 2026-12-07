@@ -1,0 +1,50 @@
+.deployment-heading,
+.deployment-source,
+.deployment-source span {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+}
+.deployment-heading {
+  justify-content: space-between;
+  font-weight: 650;
+}
+.deployment-heading > span {
+  flex: none;
+  padding: 0.18em 0.55em;
+  border-radius: 0.35em;
+  font-size: 0.81em;
+  background: light-dark(#e2f4ef, #173f39);
+  color: light-dark(#116550, #94e4cb);
+}
+.deployment-summary p {
+  font-size: 1.66em;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.04em;
+  margin: 0.42em 0;
+}
+.deployment-source {
+  flex-wrap: wrap;
+  gap: 0.4em 1.25em;
+  font-size: 0.85em;
+  color: light-dark(#34578b, #b3d2ff);
+}
+.deployment-source span {
+  min-width: 0;
+}
+.deployment-source svg {
+  flex: none;
+}
+.deployment-source code {
+  font-family: ui-monospace, monospace;
+  overflow-wrap: anywhere;
+}
+.deployment-summary time {
+  display: block;
+  font-size: 0.84em;
+  margin-top: 1em;
+  padding-top: 0.66em;
+  color: light-dark(#566781, #bdcce1);
+  border-top: 1px solid light-dark(#e0e7f1, #3c4b61);
+}

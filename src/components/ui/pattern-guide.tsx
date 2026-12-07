@@ -19,7 +19,7 @@ export function PatternGuide({
       <section aria-labelledby="guide-title">
         <h2 id="guide-title">사용 가이드</h2>
         <div className="guide-row">
-          <h3>조작 방법</h3>
+          <h3>{pattern.demo.mode === "static" ? "구성 방식" : "조작 방법"}</h3>
           <p>{guide.steps}</p>
         </div>
         <div className="guide-row">

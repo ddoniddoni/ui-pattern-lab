@@ -1,0 +1,32 @@
+.daily-agenda p {
+  margin: 0 0 0.92em;
+  font-size: 1.06em;
+  font-weight: 700;
+}
+.daily-agenda ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.77em;
+}
+.daily-agenda li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.8em;
+  font-size: 0.91em;
+}
+.daily-agenda time,
+.daily-agenda li span {
+  font-variant-numeric: tabular-nums;
+  color: light-dark(#54647b, #c3d0e3);
+}
+.daily-agenda li span {
+  font-size: 0.94em;
+}
+.daily-agenda strong {
+  border-inline-start: 0.22em solid light-dark(#4872d6, #94b6ff);
+  font-weight: 620;
+  padding: 0.26em 0 0.26em 0.75em;
+}

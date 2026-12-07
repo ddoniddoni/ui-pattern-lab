@@ -103,21 +103,24 @@ export function DemoHost({
   const [generation, setGeneration] = useState(0);
   const reset = () => setGeneration((n) => n + 1);
   const src = `/demos/${slug}`;
+  const isStatic = demo.mode === "static";
   return (
     <section className="demo-box" aria-labelledby={headingId}>
       <div className="demo-toolbar">
-        <h2 id={headingId}>실행 데모</h2>
+        <h2 id={headingId}>{isStatic ? "정적 예제" : "실행 데모"}</h2>
         <DemoThemePicker theme={theme} onChange={setChoice} />
-        <button
-          type="button"
-          className="demo-reset"
-          onClick={reset}
-          aria-label="초기화"
-          title="초기화"
-        >
-          <RotateCcw aria-hidden size={15} />
-          <span>초기화</span>
-        </button>
+        {!isStatic && (
+          <button
+            type="button"
+            className="demo-reset"
+            onClick={reset}
+            aria-label="초기화"
+            title="초기화"
+          >
+            <RotateCcw aria-hidden size={15} />
+            <span>초기화</span>
+          </button>
+        )}
       </div>
       <div
         className="demo-root demo-viewport"
@@ -142,7 +145,8 @@ export function DemoHost({
       </div>
       <div className="demo-foot">
         <a href={src + "?theme=" + theme} target="_blank" rel="noreferrer">
-          독립 데모 열기 <ExternalLink aria-hidden size={14} />
+          {isStatic ? "새 창에서 보기" : "독립 데모 열기"}{" "}
+          <ExternalLink aria-hidden size={14} />
           <span className="sr-only"> (새 창)</span>
         </a>
       </div>

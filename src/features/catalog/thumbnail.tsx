@@ -4,6 +4,37 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import type { PatternSlug } from "@/lib/catalog";
 
 const scenes = {
+  "metric-card": dynamic(() => import("@/patterns/metric-card/thumbnail")),
+  "proportion-bar": dynamic(
+    () => import("@/patterns/proportion-bar/thumbnail"),
+  ),
+  "ranked-list": dynamic(() => import("@/patterns/ranked-list/thumbnail")),
+  "status-badge": dynamic(() => import("@/patterns/status-badge/thumbnail")),
+  "inline-notice": dynamic(() => import("@/patterns/inline-notice/thumbnail")),
+  "step-indicator": dynamic(
+    () => import("@/patterns/step-indicator/thumbnail"),
+  ),
+  "description-list": dynamic(
+    () => import("@/patterns/description-list/thumbnail"),
+  ),
+  "activity-timeline": dynamic(
+    () => import("@/patterns/activity-timeline/thumbnail"),
+  ),
+  "invoice-summary": dynamic(
+    () => import("@/patterns/invoice-summary/thumbnail"),
+  ),
+  "meeting-card": dynamic(() => import("@/patterns/meeting-card/thumbnail")),
+  "daily-agenda": dynamic(() => import("@/patterns/daily-agenda/thumbnail")),
+  "time-zone-list": dynamic(
+    () => import("@/patterns/time-zone-list/thumbnail"),
+  ),
+  "usage-gauge": dynamic(() => import("@/patterns/usage-gauge/thumbnail")),
+  "uptime-history": dynamic(
+    () => import("@/patterns/uptime-history/thumbnail"),
+  ),
+  "deployment-summary": dynamic(
+    () => import("@/patterns/deployment-summary/thumbnail"),
+  ),
   "modal-dialog": dynamic(() => import("@/patterns/modal-dialog/thumbnail")),
   drawer: dynamic(() => import("@/patterns/drawer/thumbnail")),
   "snap-bottom-sheet": dynamic(

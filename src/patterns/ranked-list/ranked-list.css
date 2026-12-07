@@ -1,0 +1,38 @@
+.ranked-list p {
+  font-size: 1.08em;
+  font-weight: 700;
+  margin: 0 0 1em;
+}
+.ranked-list ol {
+  display: grid;
+  gap: 0.9em;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ranked-list li {
+  display: grid;
+  grid-template-columns: 1em 1fr auto;
+  align-items: baseline;
+  gap: 0.3em 0.55em;
+  font-size: 0.92em;
+}
+.ranked-list li > span {
+  color: light-dark(#526985, #b8c9e5);
+  font-weight: 600;
+}
+.ranked-list li:first-child > span {
+  color: light-dark(#315cd2, #99b9ff);
+}
+.ranked-track {
+  grid-column: 2/-1;
+  height: 0.34em;
+  background: light-dark(#e8eef6, #354155);
+  border-radius: 0.2em;
+}
+.ranked-track i {
+  display: block;
+  height: 100%;
+  background: light-dark(#416bdb, #93b3ff);
+  border-radius: inherit;
+}

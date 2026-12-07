@@ -38,12 +38,16 @@ export default async function PatternPage({
   const pattern = findPattern((await params).slug);
   if (!pattern) notFound();
   const category = categories.find((item) => item.id === pattern.categoryId)!;
+  const sectionUrl =
+    pattern.demo?.mode === "static"
+      ? `/?kind=static#${category.id}`
+      : `/#${category.id}`;
   return (
     <main id="main" className="wrap detail-page">
       <nav aria-label="현재 위치" className="breadcrumbs">
         <Link href="/">패턴 카탈로그</Link>
         <ChevronRight aria-hidden size={14} />
-        <Link href={`/#${category.id}`}>{category.label}</Link>
+        <Link href={sectionUrl}>{category.label}</Link>
         <ChevronRight aria-hidden size={14} />
         <span aria-current="page">{pattern.titleKo}</span>
       </nav>
@@ -94,7 +98,7 @@ export default async function PatternPage({
           <p>이 패턴의 실행 예제를 준비하고 있습니다.</p>
         </section>
       )}
-      <Link className="return-link" href={`/#${category.id}`}>
+      <Link className="return-link" href={sectionUrl}>
         <ArrowLeft aria-hidden size={16} />
         목록으로 돌아가기
       </Link>
