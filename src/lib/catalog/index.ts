@@ -47,6 +47,7 @@ import { breadcrumb } from "@/patterns/breadcrumb/meta";
 import { dataTable } from "@/patterns/data-table/meta";
 import { reorderableList } from "@/patterns/reorderable-list/meta";
 import { imageComparison } from "@/patterns/image-comparison/meta";
+import { lineChart } from "@/patterns/line-chart/meta";
 import { swipeActions } from "@/patterns/swipe-actions/meta";
 import { filterChips } from "@/patterns/filter-chips/meta";
 import type { CategoryId, PatternMeta } from "./types";
@@ -100,6 +101,7 @@ const entries = [
   dataTable,
   reorderableList,
   imageComparison,
+  lineChart,
   swipeActions,
   filterChips,
 ] as const satisfies readonly PatternMeta[];

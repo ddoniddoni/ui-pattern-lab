@@ -80,6 +80,7 @@ const scenes = {
   "image-comparison": dynamic(
     () => import("@/patterns/image-comparison/thumbnail"),
   ),
+  "line-chart": dynamic(() => import("@/patterns/line-chart/thumbnail")),
   "swipe-actions": dynamic(() => import("@/patterns/swipe-actions/thumbnail")),
   "filter-chips": dynamic(() => import("@/patterns/filter-chips/thumbnail")),
   "checkbox-group": dynamic(

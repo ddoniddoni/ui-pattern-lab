@@ -44,6 +44,7 @@ export const demoLoaders = {
   "data-table": () => import("@/patterns/data-table/demo"),
   "reorderable-list": () => import("@/patterns/reorderable-list/demo"),
   "image-comparison": () => import("@/patterns/image-comparison/demo"),
+  "line-chart": () => import("@/patterns/line-chart/demo"),
   "swipe-actions": () => import("@/patterns/swipe-actions/demo"),
   "filter-chips": () => import("@/patterns/filter-chips/demo"),
   "checkbox-group": () => import("@/patterns/checkbox-group/demo"),

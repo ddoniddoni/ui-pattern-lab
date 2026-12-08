@@ -159,6 +159,11 @@ const sources = {
     "image-comparison/component.tsx",
     "image-comparison/demo.tsx",
   ],
+  "line-chart": [
+    "line-chart/component.tsx",
+    "line-chart/demo.tsx",
+    "line-chart/line-chart.css",
+  ],
   "swipe-actions": [
     "swipe-actions/component.tsx",
     "swipe-actions/demo.tsx",

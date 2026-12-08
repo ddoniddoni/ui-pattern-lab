@@ -41,6 +41,7 @@ import { breadcrumbGuide } from "@/patterns/breadcrumb/guide";
 import { dataTableGuide } from "@/patterns/data-table/guide";
 import { reorderableListGuide } from "@/patterns/reorderable-list/guide";
 import { imageComparisonGuide } from "@/patterns/image-comparison/guide";
+import { lineChartGuide } from "@/patterns/line-chart/guide";
 import { swipeActionsGuide } from "@/patterns/swipe-actions/guide";
 import { filterChipsGuide } from "@/patterns/filter-chips/guide";
 import { checkboxGroupGuide } from "@/patterns/checkbox-group/guide";
@@ -95,6 +96,7 @@ export const guides = {
   "data-table": dataTableGuide,
   "reorderable-list": reorderableListGuide,
   "image-comparison": imageComparisonGuide,
+  "line-chart": lineChartGuide,
   "swipe-actions": swipeActionsGuide,
   "filter-chips": filterChipsGuide,
   "checkbox-group": checkboxGroupGuide,
