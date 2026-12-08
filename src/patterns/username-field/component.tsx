@@ -2,8 +2,7 @@
 
 import {
   AlertTriangle,
-  Check,
-  Circle,
+  CircleAlert,
   CircleCheck,
   CircleX,
   LoaderCircle,
@@ -51,24 +50,29 @@ export function UsernameField({
   const id = useId();
   const [composing, setComposing] = useState(false);
   const korean = composing || hangul.test(value);
-  const message = error
-    ? { tone: "error", text: error }
-    : korean
-      ? { tone: "warning", text: koreanNotice }
-      : status
-        ? {
-            tone: status.tone === "taken" ? "error" : status.tone,
-            text: status.message,
-          }
-        : { tone: "hint", text: hint ?? "" };
-  const Icon =
-    message.tone === "error"
-      ? CircleX
-      : message.tone === "warning"
-        ? AlertTriangle
-        : message.tone === "available"
-          ? CircleCheck
-          : null;
+  // 입력을 시작한 뒤 맞추지 못한 조건 중 첫 번째만 고른다.
+  const unmet =
+    value === "" ? undefined : rules.find((rule) => !rule.test(value));
+  // 메시지는 한 줄만 보여 준다. 바로 고칠 수 있는 안내가 앞선다.
+  const message = korean
+    ? { tone: "warning", text: koreanNotice, Icon: AlertTriangle }
+    : unmet
+      ? { tone: "error", text: unmet.label, Icon: CircleAlert }
+      : error
+        ? { tone: "error", text: error, Icon: CircleX }
+        : status
+          ? {
+              tone: status.tone === "taken" ? "error" : status.tone,
+              text: status.message,
+              Icon:
+                status.tone === "taken"
+                  ? CircleX
+                  : status.tone === "available"
+                    ? CircleCheck
+                    : null,
+            }
+          : { tone: "hint", text: hint ?? "", Icon: null };
+  const Icon = message.Icon;
 
   return (
     <div className="username-field" data-invalid={error ? true : undefined}>
@@ -85,7 +89,7 @@ export function UsernameField({
           autoCorrect="off"
           spellCheck={false}
           aria-invalid={error ? true : undefined}
-          aria-describedby={`${id}-message ${id}-rules`}
+          aria-describedby={`${id}-message`}
           onChange={(event) => onChange(event.target.value)}
           onCompositionStart={() => setComposing(true)}
           onCompositionEnd={() => setComposing(false)}
@@ -107,21 +111,6 @@ export function UsernameField({
         {Icon && <Icon size={16} strokeWidth={2.2} aria-hidden />}
         {message.text}
       </p>
-      <ul id={`${id}-rules`} className="username-rules" aria-label="아이디 조건">
-        {rules.map((rule) => {
-          const met = rule.test(value);
-          const RuleIcon = met ? Check : Circle;
-          return (
-            <li key={rule.label} data-met={met || undefined}>
-              <RuleIcon size={14} strokeWidth={met ? 3 : 2} aria-hidden />
-              {rule.label}
-              <span className="username-hidden">
-                {met ? " 충족" : " 미충족"}
-              </span>
-            </li>
-          );
-        })}
-      </ul>
     </div>
   );
 }

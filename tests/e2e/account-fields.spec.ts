@@ -9,9 +9,11 @@ test("아이디 조건과 중복 여부를 알려 주고 사용할 수 있으면
   const next = page.getByRole("button", { name: "다음" });
 
   await input.fill("Ab");
-  await input.blur();
-  await expect(message).toHaveText("아이디 조건을 모두 맞춰 주세요.");
-  await expect(page.locator(".username-rules li[data-met]")).toHaveCount(0);
+  await expect(message).toHaveText("4~16자로 입력해 주세요");
+  await input.fill("Abcd");
+  await expect(message).toHaveText("영문 소문자로 시작해 주세요");
+  await input.fill("ab-cd");
+  await expect(message).toHaveText("영문 소문자, 숫자, 밑줄(_)만 써 주세요");
 
   await input.fill("admin");
   await expect(message).toHaveText("이미 사용 중인 아이디예요");
@@ -52,7 +54,6 @@ test("비밀번호를 보고 숨기며 조건과 일치 여부를 확인한 뒤 
   const password = page.getByLabel("새 비밀번호", { exact: true });
   const confirm = page.getByLabel("새 비밀번호 확인", { exact: true });
   const messages = page.locator(".password-message");
-  const warnings = page.locator(".password-rules li");
   const toggle = page.getByRole("button", { name: "비밀번호 표시" }).first();
   const submit = page.getByRole("button", { name: "비밀번호 설정" });
 
@@ -72,12 +73,16 @@ test("비밀번호를 보고 숨기며 조건과 일치 여부를 확인한 뒤 
   await expect(messages.first()).toHaveText(
     "한글이 입력됐어요. 한/영 키를 확인해 주세요.",
   );
+  await password.fill("a");
+  await expect(messages.first()).toHaveText("8~64자로 입력해 주세요");
   await password.fill("mistlake");
-  await expect(warnings).toHaveText(["숫자를 넣어 주세요"]);
+  await expect(messages.first()).toHaveText("숫자를 넣어 주세요");
   await password.fill("lake_walker1");
-  await expect(warnings).toHaveText(["아이디가 들어가지 않게 해 주세요"]);
+  await expect(messages.first()).toHaveText("아이디가 들어가지 않게 해 주세요");
   await password.fill("mistlake2026");
-  await expect(warnings).toHaveCount(0);
+  await expect(messages.first()).toHaveText(
+    "영문과 숫자를 섞어 8자 이상으로 만들어 주세요.",
+  );
 
   await confirm.fill("mistlake2025");
   await submit.click();

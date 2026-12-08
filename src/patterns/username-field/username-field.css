@@ -69,34 +69,6 @@
 .username-message[data-tone="available"] {
   color: var(--field-success);
 }
-.username-rules {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--field-muted);
-}
-.username-rules li {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-.username-rules li[data-met] {
-  color: var(--field-success);
-}
-.username-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
 @media (prefers-reduced-motion: no-preference) {
   .username-spinner {
     animation: username-spin 900ms linear infinite;
