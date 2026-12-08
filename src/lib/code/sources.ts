@@ -35,6 +35,12 @@ const sources = {
     "inline-notice/demo.tsx",
     "inline-notice/inline-notice.css",
   ],
+  "notification-center": [
+    "notification-center/component.tsx",
+    "notification-center/demo.tsx",
+    "notification-center/notification-center.css",
+    "use-popup-placement.ts",
+  ],
   "step-indicator": [
     "step-indicator/component.tsx",
     "step-indicator/demo.tsx",
@@ -50,6 +56,12 @@ const sources = {
     "activity-timeline/demo.tsx",
     "activity-timeline/activity-timeline.css",
   ],
+  "diff-viewer": [
+    "diff-viewer/component.tsx",
+    "diff-viewer/demo.tsx",
+    "diff-viewer/diff-viewer.css",
+    "diff-viewer/diff.ts",
+  ],
   "invoice-summary": [
     "invoice-summary/component.tsx",
     "invoice-summary/demo.tsx",
@@ -64,6 +76,18 @@ const sources = {
     "daily-agenda/component.tsx",
     "daily-agenda/demo.tsx",
     "daily-agenda/daily-agenda.css",
+  ],
+  "month-calendar": [
+    "month-calendar/component.tsx",
+    "month-calendar/demo.tsx",
+    "month-calendar/month-calendar.css",
+    "month-calendar/calendar.ts",
+  ],
+  "time-slot-picker": [
+    "time-slot-picker/component.tsx",
+    "time-slot-picker/demo.tsx",
+    "time-slot-picker/time-slot-picker.css",
+    "time-slot-picker/slot-time.ts",
   ],
   "time-zone-list": [
     "time-zone-list/component.tsx",
@@ -84,6 +108,12 @@ const sources = {
     "deployment-summary/component.tsx",
     "deployment-summary/demo.tsx",
     "deployment-summary/deployment-summary.css",
+  ],
+  "log-viewer": [
+    "log-viewer/component.tsx",
+    "log-viewer/demo.tsx",
+    "log-viewer/log-viewer.css",
+    "log-viewer/log-lines.ts",
   ],
   "modal-dialog": ["modal-dialog/component.tsx", "modal-dialog/demo.tsx"],
   drawer: ["drawer/component.tsx", "drawer/demo.tsx"],
@@ -204,7 +234,25 @@ const sources = {
     "form-validation/component.tsx",
     "form-validation/demo.tsx",
   ],
+  "multi-step-form": [
+    "multi-step-form/component.tsx",
+    "multi-step-form/demo.tsx",
+    "multi-step-form/multi-step-form.css",
+    "multi-step-form/stay-booking.ts",
+  ],
   "file-upload": ["file-upload/component.tsx", "file-upload/demo.tsx"],
+  "image-cropper": [
+    "image-cropper/component.tsx",
+    "image-cropper/demo.tsx",
+    "image-cropper/image-cropper.css",
+    "image-cropper/photos.tsx",
+  ],
+  "signature-pad": [
+    "signature-pad/component.tsx",
+    "signature-pad/demo.tsx",
+    "signature-pad/signature-pad.css",
+    "signature-pad/signature-strokes.ts",
+  ],
   toast: ["toast/component.tsx", "toast/demo.tsx"],
   "loading-button": ["loading-button/component.tsx", "loading-button/demo.tsx"],
   "pull-to-refresh": [
@@ -279,6 +327,12 @@ const sources = {
     "range-slider/component.tsx",
     "range-slider/demo.tsx",
     "range-slider/range-slider.css",
+  ],
+  "color-picker": [
+    "color-picker/component.tsx",
+    "color-picker/demo.tsx",
+    "color-picker/color-picker.css",
+    "color-picker/color.ts",
   ],
   "time-picker": ["time-picker/component.tsx", "time-picker/demo.tsx"],
   "number-stepper": ["number-stepper/component.tsx", "number-stepper/demo.tsx"],

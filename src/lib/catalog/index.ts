@@ -3,16 +3,21 @@ import { proportionBar } from "@/patterns/proportion-bar/meta";
 import { rankedList } from "@/patterns/ranked-list/meta";
 import { statusBadge } from "@/patterns/status-badge/meta";
 import { inlineNotice } from "@/patterns/inline-notice/meta";
+import { notificationCenter } from "@/patterns/notification-center/meta";
 import { stepIndicator } from "@/patterns/step-indicator/meta";
 import { descriptionList } from "@/patterns/description-list/meta";
 import { activityTimeline } from "@/patterns/activity-timeline/meta";
+import { diffViewer } from "@/patterns/diff-viewer/meta";
 import { invoiceSummary } from "@/patterns/invoice-summary/meta";
 import { meetingCard } from "@/patterns/meeting-card/meta";
 import { dailyAgenda } from "@/patterns/daily-agenda/meta";
+import { monthCalendar } from "@/patterns/month-calendar/meta";
+import { timeSlotPicker } from "@/patterns/time-slot-picker/meta";
 import { timeZoneList } from "@/patterns/time-zone-list/meta";
 import { usageGauge } from "@/patterns/usage-gauge/meta";
 import { uptimeHistory } from "@/patterns/uptime-history/meta";
 import { deploymentSummary } from "@/patterns/deployment-summary/meta";
+import { logViewer } from "@/patterns/log-viewer/meta";
 import { modalDialog } from "@/patterns/modal-dialog/meta";
 import { drawer } from "@/patterns/drawer/meta";
 import { lightbox } from "@/patterns/lightbox/meta";
@@ -41,12 +46,16 @@ import { segmentedControl } from "@/patterns/segmented-control/meta";
 import { passwordField } from "@/patterns/password-field/meta";
 import { amountInput } from "@/patterns/amount-input/meta";
 import { formValidation } from "@/patterns/form-validation/meta";
+import { multiStepForm } from "@/patterns/multi-step-form/meta";
 import { fileUpload } from "@/patterns/file-upload/meta";
+import { imageCropper } from "@/patterns/image-cropper/meta";
+import { signaturePad } from "@/patterns/signature-pad/meta";
 import { checkboxGroup } from "@/patterns/checkbox-group/meta";
 import { radioGroup } from "@/patterns/radio-group/meta";
 import { switchPattern } from "@/patterns/switch/meta";
 import { slider } from "@/patterns/slider/meta";
 import { rangeSlider } from "@/patterns/range-slider/meta";
+import { colorPicker } from "@/patterns/color-picker/meta";
 import { timePicker } from "@/patterns/time-picker/meta";
 import { numberStepper } from "@/patterns/number-stepper/meta";
 import { progressBar } from "@/patterns/progress-bar/meta";
@@ -77,16 +86,21 @@ const entries = [
   rankedList,
   statusBadge,
   inlineNotice,
+  notificationCenter,
   stepIndicator,
   descriptionList,
   activityTimeline,
+  diffViewer,
   invoiceSummary,
   meetingCard,
   dailyAgenda,
+  monthCalendar,
+  timeSlotPicker,
   timeZoneList,
   usageGauge,
   uptimeHistory,
   deploymentSummary,
+  logViewer,
   modalDialog,
   drawer,
   lightbox,
@@ -115,12 +129,16 @@ const entries = [
   segmentedControl,
   amountInput,
   formValidation,
+  multiStepForm,
   fileUpload,
+  imageCropper,
+  signaturePad,
   checkboxGroup,
   radioGroup,
   switchPattern,
   slider,
   rangeSlider,
+  colorPicker,
   timePicker,
   numberStepper,
   progressBar,

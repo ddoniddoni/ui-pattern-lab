@@ -1,0 +1,478 @@
+.color-field {
+  --color-ink: light-dark(#1b2330, #eef2f7);
+  --color-muted: light-dark(#596476, #b0bac8);
+  --color-line: light-dark(#cfd6df, #3d4450);
+  --color-paper: light-dark(#fff, #22262d);
+  --color-input-bg: light-dark(#fff, #191d23);
+  --color-input-line: light-dark(#a9b3c1, #5d6878);
+  --color-focus: light-dark(#1c68d8, #82b6ff);
+  --color-warning: light-dark(#8a5a00, #f3c46b);
+  /* 손잡이는 어떤 색 위에서도 보이도록 흰 테두리와 어두운 테두리를 겹친다. */
+  --color-thumb-ring:
+    0 0 0 1.5px #000000b3, inset 0 0 0 1px #00000059, 0 2px 6px #0000004d;
+  container-type: inline-size;
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  color: var(--color-ink);
+}
+.color-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+.color-label {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+.color-output {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+.color-output b {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+.color-chip {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border: 1px solid light-dark(#0000004d, #ffffff66);
+  border-radius: 50%;
+  background: var(--color);
+}
+/* 가로는 채도, 세로는 밝기. 흰색에서 순색으로 가는 층 위에 아래로 짙어지는 검정 층을 겹친다. */
+.color-area {
+  position: relative;
+  height: 180px;
+  border-radius: 12px;
+  background:
+    linear-gradient(to top, #000, transparent),
+    linear-gradient(to right, #fff, hsl(var(--hue) 100% 50%));
+  box-shadow: inset 0 0 0 1px #0000001f;
+  /* 영역 안에서는 끌기를 받고, 두 손가락 확대는 브라우저에 맡긴다. */
+  touch-action: pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  cursor: crosshair;
+}
+.color-area:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+.color-area-thumb,
+.color-hue-thumb {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: var(--color-thumb-ring);
+  pointer-events: none;
+}
+.color-area-thumb {
+  top: var(--y);
+  left: var(--x);
+  background: var(--color);
+}
+.color-area:focus-visible .color-area-thumb,
+.color-area[data-dragging] .color-area-thumb {
+  transform: scale(1.2);
+}
+/* 손잡이 반지름만큼 안쪽에서 막대를 시작해 양 끝 손잡이가 잘리지 않게 한다. */
+.color-hue {
+  display: grid;
+  align-items: center;
+  height: 44px;
+  padding: 0 12px;
+  /* 세로 스크롤은 브라우저에 맡기고 가로 움직임만 받는다. */
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  cursor: pointer;
+}
+.color-hue-rail {
+  position: relative;
+  display: block;
+  height: 16px;
+  border-radius: 8px;
+  background: linear-gradient(
+    to right,
+    hsl(0 100% 50%),
+    hsl(60 100% 50%),
+    hsl(120 100% 50%),
+    hsl(180 100% 50%),
+    hsl(240 100% 50%),
+    hsl(300 100% 50%),
+    hsl(360 100% 50%)
+  );
+  box-shadow: inset 0 0 0 1px #0000001f;
+}
+.color-hue:focus-visible .color-hue-rail {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 6px;
+}
+.color-hue-thumb {
+  top: 50%;
+  left: var(--hue-at);
+  background: hsl(var(--hue) 100% 50%);
+}
+.color-hue[data-dragging] .color-hue-thumb {
+  transform: scale(1.2);
+}
+.color-area[data-dragging],
+.color-hue[data-dragging] {
+  cursor: grabbing;
+}
+.color-swatches {
+  display: grid;
+  gap: 6px;
+}
+.color-swatches-label {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+.color-swatches-label small {
+  font-size: 13px;
+  font-weight: 500;
+}
+.color-swatch-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 44px;
+}
+.color-swatch,
+.color-swatch-slot {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.color-swatch {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid light-dark(#0000002e, #ffffff40);
+  background: var(--swatch);
+  color: var(--swatch-ink);
+  cursor: pointer;
+}
+/* 고른 견본은 색만이 아니라 두 겹 고리와 체크 표시로도 구분한다. */
+.color-swatch[aria-checked="true"] {
+  box-shadow:
+    0 0 0 2px var(--color-paper),
+    0 0 0 4px var(--color-ink);
+}
+.color-swatch:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 6px;
+}
+.color-swatch-slot {
+  border: 1.5px dashed var(--color-line);
+}
+.color-hex {
+  display: grid;
+  gap: 4px;
+}
+.color-hex label {
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+.color-hex input {
+  width: min(100%, 200px);
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1.5px solid var(--color-input-line);
+  border-radius: 10px;
+  background: var(--color-input-bg);
+  color: inherit;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+.color-hex input:focus-visible {
+  border-color: var(--color-focus);
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+}
+.color-hex input[aria-invalid="true"] {
+  border-color: var(--color-warning);
+}
+/* 메시지는 한 줄 자리를 늘 잡아 두어 문구가 바뀌어도 아래 내용이 밀리지 않는다. */
+.color-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 21px;
+  margin-top: -8px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: var(--color-muted);
+}
+.color-message svg {
+  flex: none;
+  margin-top: 2px;
+}
+.color-message[data-tone="warning"] {
+  color: var(--color-warning);
+}
+/* 좁은 화면에서는 대비 경고가 두 줄이 되므로 두 줄 자리를 잡는다. */
+@container (width < 340px) {
+  .color-message {
+    min-height: 42px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .color-area-thumb,
+  .color-hue-thumb {
+    transition: transform 120ms ease;
+  }
+  .color-swatch {
+    transition: box-shadow 140ms ease;
+  }
+}
+@media (forced-colors: active) {
+  .color-area-thumb,
+  .color-hue-thumb {
+    border-color: Canvas;
+    outline: 2px solid CanvasText;
+  }
+  .color-swatch[aria-checked="true"] {
+    outline: 3px solid CanvasText;
+    outline-offset: 2px;
+  }
+}
+
+.demo-surface.color-scene {
+  background: light-dark(#f2eee6, #16151a);
+  padding: 20px 14px;
+  container-type: inline-size;
+}
+.color-card {
+  display: grid;
+  gap: 18px;
+  width: min(100%, 420px);
+  padding: 26px 22px 22px;
+  border-radius: 22px;
+  color: light-dark(#1b2330, #eef2f7);
+  background: light-dark(#fff, #22262d);
+  box-shadow:
+    0 12px 38px #2a20100f,
+    0 2px 5px #2a201006;
+  letter-spacing: -0.02em;
+}
+.color-intro {
+  display: grid;
+  gap: 2px;
+}
+.color-eyebrow {
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: light-dark(#9a4a12, #f2b283);
+}
+.color-card h2 {
+  font-size: 22px;
+  font-weight: 750;
+  line-height: 1.35;
+  word-break: keep-all;
+}
+.color-lead {
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: light-dark(#596476, #b0bac8);
+}
+.color-preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 18px;
+  margin: 0;
+  padding: 16px;
+  border-radius: 16px;
+  background: light-dark(#f6f3ee, #2a2d33);
+}
+/* 칼선 자리를 점선으로 보여 주는 원형 스티커 */
+.color-sticker {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-content: center;
+  gap: 2px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: var(--sticker);
+  color: var(--sticker-ink);
+  text-align: center;
+  box-shadow:
+    0 0 0 1px light-dark(#0000001f, #ffffff2e),
+    0 6px 16px #0000001f;
+}
+.color-sticker::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1.5px dashed currentColor;
+  border-radius: 50%;
+  opacity: 0.45;
+}
+.color-sticker b {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+.color-sticker small {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.color-preview figcaption {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: keep-all;
+  font-variant-numeric: tabular-nums;
+  color: light-dark(#454f5f, #c6cfdb);
+}
+.color-preview figcaption b {
+  font-weight: 700;
+  color: light-dark(#1b2330, #eef2f7);
+}
+.color-inks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.color-inks legend {
+  margin-bottom: 6px;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+.color-ink {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0 10px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1.5px solid light-dark(#cfd6df, #3d4450);
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+/* 실제 라디오는 보이지 않게 두고 카드 전체를 누르는 영역으로 쓴다. */
+.color-ink input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: inherit;
+  opacity: 0;
+  cursor: pointer;
+}
+.color-ink:has(input:checked) {
+  border-color: light-dark(#1b2330, #eef2f7);
+  box-shadow: inset 0 0 0 1px light-dark(#1b2330, #eef2f7);
+}
+.color-ink:has(input:focus-visible) {
+  outline: 2px solid light-dark(#1c68d8, #82b6ff);
+  outline-offset: 2px;
+}
+.color-ink-sample {
+  display: grid;
+  grid-row: span 2;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid light-dark(#0000002e, #ffffff40);
+  border-radius: 50%;
+  background: var(--sticker);
+  color: var(--sticker-ink);
+  font-size: 15px;
+  font-weight: 800;
+}
+.color-ink-name {
+  font-weight: 650;
+}
+.color-ink-ratio {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: light-dark(#596476, #b0bac8);
+}
+.color-ink em {
+  position: absolute;
+  top: -9px;
+  right: 10px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: light-dark(#9a4a12, #f2b283);
+  color: light-dark(#fff, #1b1410);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 18px;
+}
+.color-note {
+  display: block;
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: light-dark(#596476, #b0bac8);
+}
+@container (width < 330px) {
+  .color-card {
+    padding: 20px 16px 16px;
+    border-radius: 18px;
+  }
+  .color-sticker {
+    width: 104px;
+    height: 104px;
+  }
+  .color-ink {
+    gap: 0 8px;
+    padding: 10px;
+  }
+  .color-ink-sample {
+    width: 28px;
+    height: 28px;
+  }
+}

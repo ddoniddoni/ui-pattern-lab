@@ -11,6 +11,9 @@ const scenes = {
   "ranked-list": dynamic(() => import("@/patterns/ranked-list/thumbnail")),
   "status-badge": dynamic(() => import("@/patterns/status-badge/thumbnail")),
   "inline-notice": dynamic(() => import("@/patterns/inline-notice/thumbnail")),
+  "notification-center": dynamic(
+    () => import("@/patterns/notification-center/thumbnail"),
+  ),
   "step-indicator": dynamic(
     () => import("@/patterns/step-indicator/thumbnail"),
   ),
@@ -20,11 +23,18 @@ const scenes = {
   "activity-timeline": dynamic(
     () => import("@/patterns/activity-timeline/thumbnail"),
   ),
+  "diff-viewer": dynamic(() => import("@/patterns/diff-viewer/thumbnail")),
   "invoice-summary": dynamic(
     () => import("@/patterns/invoice-summary/thumbnail"),
   ),
   "meeting-card": dynamic(() => import("@/patterns/meeting-card/thumbnail")),
   "daily-agenda": dynamic(() => import("@/patterns/daily-agenda/thumbnail")),
+  "month-calendar": dynamic(
+    () => import("@/patterns/month-calendar/thumbnail"),
+  ),
+  "time-slot-picker": dynamic(
+    () => import("@/patterns/time-slot-picker/thumbnail"),
+  ),
   "time-zone-list": dynamic(
     () => import("@/patterns/time-zone-list/thumbnail"),
   ),
@@ -35,6 +45,7 @@ const scenes = {
   "deployment-summary": dynamic(
     () => import("@/patterns/deployment-summary/thumbnail"),
   ),
+  "log-viewer": dynamic(() => import("@/patterns/log-viewer/thumbnail")),
   "modal-dialog": dynamic(() => import("@/patterns/modal-dialog/thumbnail")),
   drawer: dynamic(() => import("@/patterns/drawer/thumbnail")),
   lightbox: dynamic(() => import("@/patterns/lightbox/thumbnail")),
@@ -79,7 +90,12 @@ const scenes = {
   "form-validation": dynamic(
     () => import("@/patterns/form-validation/thumbnail"),
   ),
+  "multi-step-form": dynamic(
+    () => import("@/patterns/multi-step-form/thumbnail"),
+  ),
   "file-upload": dynamic(() => import("@/patterns/file-upload/thumbnail")),
+  "image-cropper": dynamic(() => import("@/patterns/image-cropper/thumbnail")),
+  "signature-pad": dynamic(() => import("@/patterns/signature-pad/thumbnail")),
   toast: dynamic(() => import("@/patterns/toast/thumbnail")),
   "loading-button": dynamic(
     () => import("@/patterns/loading-button/thumbnail"),
@@ -121,6 +137,7 @@ const scenes = {
   switch: dynamic(() => import("@/patterns/switch/thumbnail")),
   slider: dynamic(() => import("@/patterns/slider/thumbnail")),
   "range-slider": dynamic(() => import("@/patterns/range-slider/thumbnail")),
+  "color-picker": dynamic(() => import("@/patterns/color-picker/thumbnail")),
   "time-picker": dynamic(() => import("@/patterns/time-picker/thumbnail")),
   "number-stepper": dynamic(
     () => import("@/patterns/number-stepper/thumbnail"),

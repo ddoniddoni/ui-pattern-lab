@@ -1,0 +1,426 @@
+.cropper {
+  --crop-ink: light-dark(#26231f, #f1eee9);
+  --crop-muted: light-dark(#5d574f, #bdb6ac);
+  --crop-accent: light-dark(#a84a2c, #f0a586);
+  --crop-field: light-dark(#f2ece3, #353029);
+  --crop-field-hover: light-dark(#e8dfd2, #433c33);
+  --crop-focus: light-dark(#1c68d8, #82b6ff);
+  --crop-warning: light-dark(#8a5a00, #f3c46b);
+  container-type: inline-size;
+  min-width: 0;
+  color: var(--crop-ink);
+}
+/* 사진을 편집하는 자리라 두 테마 모두 어두운 바탕에 둔다. */
+.cropper-stage {
+  --stage-ratio: 0.75;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / var(--stage-ratio);
+  overflow: hidden;
+  border-radius: 16px;
+  background: #22252b;
+  /* 한 손가락 끌기와 두 손가락 확대를 사진 영역 안에서만 받는다. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: grab;
+}
+.cropper[data-dragging] .cropper-stage {
+  cursor: grabbing;
+}
+.cropper-stage:focus-visible {
+  outline: 3px solid var(--crop-focus);
+  outline-offset: 3px;
+}
+/* 틀은 사진 영역 가운데에 고정하고 위아래와 양옆에 여백을 둔다. */
+.cropper-frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(84cqw, calc(80cqw * var(--stage-ratio) * var(--crop-aspect)));
+  aspect-ratio: var(--crop-aspect);
+  transform: translate(-50%, -50%);
+}
+.crop-photo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background-size: 100% 100%;
+  pointer-events: none;
+}
+.crop-photo > svg,
+.crop-photo > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* 틀 바깥은 어둡게 덮고 틀 안에는 삼등분 안내선을 그린다. */
+.cropper-guide {
+  position: absolute;
+  inset: 0;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 100vmax #10131899;
+  background-image:
+    linear-gradient(#ffffff70, #ffffff70),
+    linear-gradient(#ffffff70, #ffffff70),
+    linear-gradient(#ffffff70, #ffffff70), linear-gradient(#ffffff70, #ffffff70);
+  background-position:
+    33.333% 0,
+    66.667% 0,
+    0 33.333%,
+    0 66.667%;
+  background-size:
+    1px 100%,
+    1px 100%,
+    100% 1px,
+    100% 1px;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+.cropper-frame[data-round] .cropper-guide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1.5px dashed #ffffffd9;
+  border-radius: 50%;
+}
+.crop-preview {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #22252b;
+}
+
+.cropper-controls {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+}
+.cropper-zoom-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cropper-zoom-label {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+.cropper-zoom-value {
+  margin-right: auto;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  color: var(--crop-accent);
+}
+.cropper-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.25;
+  white-space: nowrap;
+  color: var(--crop-ink);
+  background: var(--crop-field);
+}
+.cropper-reset svg {
+  width: 16px;
+  height: 16px;
+}
+.cropper-zoom-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cropper-step {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--crop-ink);
+  background: var(--crop-field);
+}
+.cropper-step svg {
+  width: 18px;
+  height: 18px;
+}
+.cropper-range {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
+  accent-color: var(--crop-accent);
+  cursor: pointer;
+}
+.cropper-reset:focus-visible,
+.cropper-step:focus-visible,
+.cropper-range:focus-visible {
+  outline: 2px solid var(--crop-focus);
+  outline-offset: 2px;
+}
+.cropper-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 21px;
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: var(--crop-muted);
+}
+.cropper-message svg {
+  flex: none;
+  margin-top: 2px;
+}
+.cropper-message[data-tone="warning"] {
+  color: var(--crop-warning);
+}
+@media (hover: hover) {
+  .cropper-reset:hover,
+  .cropper-step:hover {
+    background: var(--crop-field-hover);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cropper:not([data-dragging]) .cropper-stage .crop-photo {
+    transition:
+      transform 140ms ease-out,
+      width 140ms ease-out,
+      height 140ms ease-out;
+  }
+}
+@container (width < 360px) {
+  .cropper-stage {
+    --stage-ratio: 1;
+  }
+  /* 좁은 화면에서 안내가 두 줄이 되어도 아래 내용이 움직이지 않게 한다. */
+  .cropper-message {
+    min-height: 42px;
+  }
+}
+@media (forced-colors: active) {
+  .cropper-guide {
+    border-color: Highlight;
+  }
+}
+
+.demo-surface.crop-scene {
+  --wash: light-dark(#f1ebe2, #1c1a17);
+  --dots: light-dark(#dccfbd, #3a352e);
+  container-type: inline-size;
+  padding: clamp(12px, 3cqw, 26px);
+}
+.crop-card {
+  width: min(100%, 880px);
+  padding: 24px 22px 20px;
+  border-radius: 22px;
+  color: light-dark(#26231f, #f1eee9);
+  background: light-dark(#fffdf9, #26231f);
+  box-shadow:
+    0 12px 36px #3a2c1a14,
+    0 2px 5px #3a2c1a0d;
+  letter-spacing: -0.02em;
+}
+.crop-eyebrow {
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: light-dark(#a84a2c, #f0a586);
+}
+.crop-card h2 {
+  font-size: 22px;
+  font-weight: 750;
+  line-height: 1.35;
+  word-break: keep-all;
+}
+.crop-lead {
+  margin: 4px 0 18px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: light-dark(#5d574f, #bdb6ac);
+}
+.crop-layout {
+  display: grid;
+  gap: 20px;
+}
+.crop-side {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  min-width: 0;
+}
+.crop-photos legend,
+.crop-previews h3 {
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.crop-photo-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.crop-photo-option {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding: 4px 4px 6px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: light-dark(#f4efe7, #312c26);
+  cursor: pointer;
+}
+.crop-photo-option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.crop-photo-option:has(input:checked) {
+  border-color: light-dark(#a84a2c, #f0a586);
+  background: light-dark(#fbeee6, #3e2c24);
+}
+.crop-photo-option:has(input:focus-visible) {
+  outline: 2px solid light-dark(#1c68d8, #82b6ff);
+  outline-offset: 2px;
+}
+.crop-photo-thumb {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.crop-photo-thumb > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.crop-photo-name {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.4;
+  text-align: center;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.crop-preview-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px 18px;
+}
+.crop-previews figure {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  margin: 0;
+}
+.crop-previews figcaption {
+  font-size: 13px;
+  line-height: 1.4;
+  color: light-dark(#5d574f, #bdb6ac);
+}
+.crop-avatar-photo {
+  width: 88px;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 3px light-dark(#fff, #26231f),
+    0 0 0 4px light-dark(#d8ccbb, #4a4239);
+}
+.crop-namecard {
+  flex: 1 1 190px;
+  max-width: 300px;
+}
+/* 명함 앞면은 90×50mm 비율이다. 글자는 명함 너비에 맞춰 줄어든다. */
+.crop-card-face {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 5;
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: 6px;
+  color: #26231f;
+  background: #fffaf0;
+  box-shadow:
+    0 6px 16px #3a2c1a24,
+    0 0 0 1px #3a2c1a1f;
+}
+.crop-card-face::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 5%;
+  background: #a84a2c;
+}
+.crop-card-photo {
+  position: absolute;
+  top: 16%;
+  left: 7%;
+  height: 64%;
+  border-radius: 3px;
+}
+.crop-card-text {
+  position: absolute;
+  top: 20%;
+  left: 49%;
+  right: 6%;
+  display: grid;
+  gap: 2.4cqw;
+  line-height: 1.25;
+}
+.crop-card-text b {
+  font-size: 7.2cqw;
+  font-weight: 800;
+  color: #a84a2c;
+}
+.crop-card-text span {
+  font-size: 5.4cqw;
+  font-weight: 650;
+}
+.crop-card-text small {
+  font-size: 4.4cqw;
+  color: #5d574f;
+}
+.crop-note {
+  display: block;
+  margin-top: 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: light-dark(#5d574f, #bdb6ac);
+}
+@container (min-width: 720px) {
+  .crop-layout {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 28px;
+  }
+}
+@container (width < 360px) {
+  .crop-card {
+    padding: 20px 14px 16px;
+    border-radius: 18px;
+  }
+}
+@media (forced-colors: active) {
+  .crop-photo-option:has(input:checked) {
+    border-color: Highlight;
+  }
+}

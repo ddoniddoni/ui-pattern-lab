@@ -1,0 +1,406 @@
+.diff-viewer {
+  --diff-ink: light-dark(#1b2330, #eef2f7);
+  --diff-muted: light-dark(#596476, #b0bac8);
+  --diff-line: light-dark(#d9dee5, #3a414c);
+  --diff-bg: light-dark(#fff, #1c2027);
+  --diff-head: light-dark(#f5f6f8, #262b33);
+  --diff-control: light-dark(#e9edf2, #2a2f37);
+  --diff-thumb: light-dark(#fff, #48505d);
+  --diff-thumb-line: light-dark(#a9b3c1, #6f7a8a);
+  --diff-focus: light-dark(#1c68d8, #82b6ff);
+  --diff-add-bg: light-dark(#eaf7ee, #15332a);
+  --diff-add-no: light-dark(#d5f0de, #1b4134);
+  --diff-add-mark: light-dark(#a8e3bc, #23694a);
+  --diff-add-ink: light-dark(#13693c, #7fe0ab);
+  --diff-del-bg: light-dark(#fdeeed, #3a1d20);
+  --diff-del-no: light-dark(#f9dad8, #4a2428);
+  --diff-del-mark: light-dark(#f5b9b4, #7d2e33);
+  --diff-del-ink: light-dark(#b0312a, #ff9f97);
+  --diff-hatch: light-dark(#e3e7ec, #323843);
+  --diff-fold: light-dark(#eef3fa, #222b38);
+  --diff-fold-hover: light-dark(#e0e9f6, #2a3546);
+  --diff-fold-ink: light-dark(#2a5a9e, #9cc2ff);
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  color: var(--diff-ink);
+  container-type: inline-size;
+}
+.diff-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 요약, 보기 방식, 변경 이동 */
+.diff-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+.diff-summary {
+  margin-right: auto;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+.diff-summary b {
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.diff-summary b[data-kind="add"] {
+  color: var(--diff-add-ink);
+}
+.diff-summary b[data-kind="del"] {
+  color: var(--diff-del-ink);
+}
+.diff-narrow-note {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--diff-muted);
+}
+.diff-modes {
+  display: flex;
+  flex: none;
+  padding: 3px;
+  border: 1px solid var(--diff-line);
+  border-radius: 12px;
+  background: var(--diff-control);
+}
+.diff-mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px 0 11px;
+  border: 1.5px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 550;
+  white-space: nowrap;
+  color: var(--diff-muted);
+  cursor: pointer;
+}
+/* 선택은 색만이 아니라 흰 배경, 테두리, 굵은 글자로 함께 보여 준다. */
+.diff-mode[aria-checked="true"] {
+  border-color: var(--diff-thumb-line);
+  background: var(--diff-thumb);
+  font-weight: 700;
+  color: var(--diff-ink);
+}
+.diff-mode:focus-visible,
+.diff-step:focus-visible,
+.diff-fold button:focus-visible {
+  outline: 2px solid var(--diff-focus);
+  outline-offset: 1px;
+}
+.diff-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.diff-position {
+  margin-right: 4px;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--diff-muted);
+}
+.diff-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 13px 0 9px;
+  border: 1px solid var(--diff-thumb-line);
+  border-radius: 10px;
+  background: var(--diff-bg);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--diff-ink);
+  cursor: pointer;
+}
+.diff-step:disabled {
+  border-color: var(--diff-line);
+  color: var(--diff-muted);
+  opacity: 0.6;
+  cursor: default;
+}
+@media (hover: hover) {
+  .diff-mode[aria-checked="false"]:hover {
+    color: var(--diff-ink);
+  }
+  .diff-step:not(:disabled):hover {
+    background: var(--diff-head);
+  }
+  .diff-fold button:hover {
+    background: var(--diff-fold-hover);
+  }
+}
+
+/* 비교 표. 고정 배치라 긴 줄도 칸 안에서 줄바꿈되어 가로로 넘치지 않는다. */
+.diff-frame {
+  overflow: clip;
+  border: 1px solid var(--diff-line);
+  border-radius: 12px;
+  background: var(--diff-bg);
+}
+.diff-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+  line-height: 22px;
+}
+.diff-col-no {
+  width: 3.4em;
+}
+.diff-table thead th {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--diff-line);
+  background: var(--diff-head);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.35;
+  text-align: start;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  color: var(--diff-muted);
+}
+.diff-table :is(td, th) {
+  vertical-align: top;
+}
+.diff-no {
+  padding: 3px 8px 3px 4px;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  color: var(--diff-muted);
+  user-select: none;
+}
+.diff-code {
+  padding: 3px 12px 3px 6px;
+}
+.diff-viewer[data-mode="split"] tr > :nth-child(3) {
+  border-left: 1px solid var(--diff-line);
+}
+.diff-viewer[data-mode="split"] thead th:nth-child(2) {
+  border-left: 1px solid var(--diff-line);
+}
+.diff-code[data-kind="add"] {
+  background: var(--diff-add-bg);
+}
+.diff-no[data-kind="add"] {
+  background: var(--diff-add-no);
+  color: var(--diff-add-ink);
+}
+.diff-code[data-kind="del"] {
+  background: var(--diff-del-bg);
+}
+.diff-no[data-kind="del"] {
+  background: var(--diff-del-no);
+  color: var(--diff-del-ink);
+}
+/* 나란히 보기에서 반대쪽에 짝이 없는 칸은 빗금으로 비워 둔다. */
+.diff-table [data-empty] {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--diff-hatch) 0 1px,
+    transparent 1px 7px
+  );
+}
+.diff-line {
+  display: grid;
+  grid-template-columns: 1em minmax(0, 1fr);
+  gap: 4px;
+  min-height: 22px;
+}
+.diff-sign {
+  font-weight: 750;
+  text-align: center;
+}
+[data-kind="add"] > .diff-line > .diff-sign {
+  color: var(--diff-add-ink);
+}
+[data-kind="del"] > .diff-line > .diff-sign {
+  color: var(--diff-del-ink);
+}
+.diff-text {
+  min-width: 0;
+  white-space: pre-wrap;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+/* 줄 전체가 바뀐 줄은 기호와 배경으로 구분하고, 바뀐 낱말만 밑줄이나 취소선을 더한다. */
+.diff-whole {
+  text-decoration: none;
+}
+.diff-word {
+  padding-inline: 1px;
+  border-radius: 3px;
+  box-decoration-break: clone;
+  text-decoration-thickness: 1.5px;
+}
+ins.diff-word {
+  background: var(--diff-add-mark);
+  text-underline-offset: 3px;
+}
+del.diff-word {
+  background: var(--diff-del-mark);
+}
+
+/* 접힌 구간 */
+.diff-fold td {
+  padding: 0;
+  border-block: 1px solid var(--diff-line);
+}
+.diff-fold button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  background: var(--diff-fold);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--diff-fold-ink);
+  cursor: pointer;
+}
+.diff-fold button:focus-visible {
+  outline-offset: -3px;
+}
+
+/* 지금 보고 있는 변경 묶음은 왼쪽 막대로, 키보드 포커스는 테두리로 보여 준다. */
+.diff-table tbody[data-current] > tr > :first-child {
+  box-shadow: inset 4px 0 var(--diff-focus);
+}
+.diff-table tbody:focus {
+  outline: none;
+}
+.diff-table tbody:focus-visible {
+  outline: 2px solid var(--diff-focus);
+  outline-offset: -2px;
+}
+.diff-empty-note {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--diff-muted);
+}
+@container (width < 420px) {
+  .diff-table {
+    font-size: 13px;
+    line-height: 20px;
+  }
+  .diff-col-no {
+    width: 2.7em;
+  }
+  .diff-no {
+    padding-inline: 2px 5px;
+    font-size: 11px;
+  }
+  .diff-table thead th {
+    padding-inline: 5px;
+    font-size: 11px;
+  }
+  .diff-code {
+    padding-inline: 2px 8px;
+  }
+  .diff-line {
+    min-height: 20px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .diff-mode,
+  .diff-step,
+  .diff-fold button {
+    transition:
+      color 160ms ease,
+      background-color 160ms ease;
+  }
+  .diff-table tbody[data-current] > tr > :first-child {
+    animation: diff-current-in 320ms ease-out;
+  }
+}
+@keyframes diff-current-in {
+  from {
+    box-shadow: inset 0 0 var(--diff-focus);
+  }
+}
+@media (forced-colors: active) {
+  .diff-mode[aria-checked="true"] {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .diff-table tbody[data-current] > tr > :first-child {
+    border-left: 4px solid Highlight;
+  }
+}
+
+.demo-surface.diff-scene {
+  background: light-dark(#f1efe9, #15161a);
+  padding: 20px 14px;
+  container-type: inline-size;
+}
+.diff-card {
+  display: grid;
+  gap: 18px;
+  width: min(100%, 980px);
+  padding: 26px 24px 22px;
+  border-radius: 22px;
+  color: light-dark(#1b2330, #eef2f7);
+  background: light-dark(#fff, #22262d);
+  box-shadow:
+    0 12px 38px #2a20100f,
+    0 2px 5px #2a201006;
+  letter-spacing: -0.02em;
+}
+.diff-card-head {
+  display: grid;
+  gap: 2px;
+}
+.diff-eyebrow {
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: light-dark(#9a4a12, #f2b283);
+}
+.diff-card h2 {
+  font-size: 22px;
+  font-weight: 750;
+  line-height: 1.35;
+  word-break: keep-all;
+}
+.diff-lead {
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 1.55;
+  word-break: keep-all;
+  color: light-dark(#596476, #b0bac8);
+}
+.diff-card-note {
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: light-dark(#596476, #b0bac8);
+}
+@container (width < 420px) {
+  .diff-card {
+    padding: 20px 14px 16px;
+    border-radius: 18px;
+  }
+}

@@ -1,0 +1,442 @@
+.slot-picker {
+  --slot-ink: light-dark(#1b2330, #eef2f7);
+  --slot-muted: light-dark(#5a6577, #b0bac8);
+  --slot-line: light-dark(#cfd6df, #414854);
+  --slot-surface: light-dark(#fff, #2a2f37);
+  --slot-closed: light-dark(#eef1f4, #23272e);
+  --slot-stripe: light-dark(#dde2e8, #30353d);
+  --slot-accent: light-dark(#1e5bb8, #8ab8ff);
+  --slot-accent-ink: light-dark(#fff, #0f1a2b);
+  --slot-accent-soft: light-dark(#e3edfb, #233653);
+  --slot-focus: light-dark(#1c68d8, #82b6ff);
+  --slot-warning: light-dark(#94520a, #f4c27a);
+  --slot-error: light-dark(#c0322b, #ff8f86);
+  --slot-success: light-dark(#1f6b45, #7fd6a5);
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  color: var(--slot-ink);
+}
+.slot-field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.slot-label {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+/* 날짜 고르기 */
+.slot-days {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+.slot-day {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 1px;
+  min-width: 0;
+  min-height: 68px;
+  padding: 6px 2px;
+  border: 1.5px solid var(--slot-line);
+  border-radius: 12px;
+  background: var(--slot-surface);
+  font: inherit;
+  line-height: 1.25;
+  color: var(--slot-ink);
+  cursor: pointer;
+}
+.slot-day-week {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--slot-muted);
+}
+.slot-day-date {
+  font-size: 18px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.slot-day-count {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--slot-success);
+  white-space: nowrap;
+}
+.slot-day[data-full] .slot-day-count {
+  color: var(--slot-muted);
+}
+/* 고른 날은 색만이 아니라 굵은 테두리와 채운 배경으로도 구분한다. */
+.slot-day[aria-checked="true"] {
+  border-color: var(--slot-accent);
+  background: var(--slot-accent);
+  box-shadow: 0 0 0 1px var(--slot-accent);
+  color: var(--slot-accent-ink);
+}
+.slot-day[aria-checked="true"] .slot-day-week,
+.slot-day[aria-checked="true"] .slot-day-count {
+  color: inherit;
+}
+@media (hover: hover) {
+  .slot-day[aria-checked="false"]:hover {
+    border-color: var(--slot-accent);
+  }
+}
+
+/* 시간 칸 */
+.slot-periods {
+  display: grid;
+  gap: 12px;
+}
+.slot-period {
+  display: grid;
+  gap: 6px;
+}
+.slot-period-name {
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.4;
+  color: var(--slot-muted);
+}
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.slot-item {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1px;
+  min-width: 0;
+  height: 56px;
+  padding: 0 4px;
+  border: 1.5px solid var(--slot-line);
+  border-radius: 10px;
+  background: var(--slot-surface);
+  font: inherit;
+  line-height: 1.3;
+  color: var(--slot-ink);
+  cursor: pointer;
+}
+.slot-time {
+  font-size: 15px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* 상태 글자가 없어도 줄을 비워 두어 칸 높이와 글자 위치가 흔들리지 않게 한다. */
+.slot-note {
+  min-height: 1.3em;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--slot-muted);
+}
+.slot-item[data-status="closed"] {
+  border-color: transparent;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--slot-closed) 0 6px,
+    var(--slot-stripe) 6px 8px
+  );
+  color: var(--slot-muted);
+  cursor: not-allowed;
+}
+.slot-item[data-status="closed"] .slot-time {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+.slot-item[data-status="blocked"] {
+  border-style: dashed;
+  color: var(--slot-muted);
+  cursor: not-allowed;
+}
+.slot-item[data-covered] {
+  border-color: var(--slot-accent);
+  background: var(--slot-accent-soft);
+}
+.slot-item[data-covered] .slot-note {
+  color: var(--slot-accent);
+}
+.slot-item[aria-checked="true"] {
+  border-color: var(--slot-accent);
+  background: var(--slot-accent);
+  box-shadow: 0 0 0 1px var(--slot-accent);
+  color: var(--slot-accent-ink);
+}
+.slot-item[aria-checked="true"] .slot-note {
+  color: inherit;
+}
+@media (hover: hover) {
+  .slot-item[data-status="open"][aria-checked="false"]:hover {
+    border-color: var(--slot-accent);
+  }
+}
+.slot-day:focus-visible,
+.slot-item:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid var(--slot-focus);
+  outline-offset: 2px;
+}
+
+/* 메시지 한 줄. 두 줄 높이를 미리 잡아 문장이 길어져도 아래 버튼이 밀리지 않는다. */
+.slot-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 42px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: var(--slot-muted);
+}
+.slot-message svg {
+  flex: none;
+  margin-top: 3px;
+}
+.slot-message[data-tone="warning"] {
+  color: var(--slot-warning);
+}
+.slot-message[data-tone="error"] {
+  color: var(--slot-error);
+}
+.slot-message[data-tone="selected"] {
+  font-weight: 650;
+  color: var(--slot-ink);
+}
+.slot-message[data-tone="selected"] svg {
+  color: var(--slot-success);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .slot-day,
+  .slot-item {
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease,
+      color 160ms ease;
+  }
+}
+@media (forced-colors: active) {
+  .slot-day[aria-checked="true"],
+  .slot-item[aria-checked="true"],
+  .slot-item[data-covered] {
+    outline: 3px solid Highlight;
+    outline-offset: -4px;
+  }
+}
+
+/* 예제 화면 */
+.demo-surface.slot-scene {
+  padding: 20px 14px;
+  background: light-dark(#f1efe9, #15161a);
+  container-type: inline-size;
+}
+.slot-card {
+  display: grid;
+  gap: 18px;
+  width: min(100%, 540px);
+  padding: 26px 22px 22px;
+  border-radius: 22px;
+  color: light-dark(#1b2330, #eef2f7);
+  background: light-dark(#fff, #1f2329);
+  box-shadow:
+    0 12px 38px #2a20100f,
+    0 2px 5px #2a201006;
+  letter-spacing: -0.02em;
+}
+.slot-head {
+  display: grid;
+  gap: 2px;
+}
+.slot-eyebrow {
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: light-dark(#9a4a12, #f2b283);
+}
+.slot-card h2 {
+  font-size: 22px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.slot-lead {
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: light-dark(#596476, #b0bac8);
+}
+.slot-length {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.slot-length legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+.slot-length-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.slot-length-option {
+  position: relative;
+  display: grid;
+  gap: 1px;
+  min-height: 52px;
+  padding: 8px 12px;
+  border: 1.5px solid light-dark(#cfd6df, #414854);
+  border-radius: 12px;
+  background: light-dark(#fff, #2a2f37);
+  line-height: 1.35;
+  cursor: pointer;
+}
+.slot-length-option input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.slot-length-option b {
+  font-size: 15px;
+  font-weight: 700;
+}
+.slot-length-option small {
+  font-size: 12px;
+  color: light-dark(#596476, #b0bac8);
+}
+.slot-length-option:has(input:checked) {
+  border-color: light-dark(#1e5bb8, #8ab8ff);
+  background: light-dark(#e3edfb, #233653);
+  box-shadow: 0 0 0 1px light-dark(#1e5bb8, #8ab8ff);
+}
+.slot-length-option:has(input:focus-visible) {
+  outline: 2px solid light-dark(#1c68d8, #82b6ff);
+  outline-offset: 2px;
+}
+.slot-submit,
+.slot-again {
+  min-height: 48px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 12px;
+  background: light-dark(#1b2330, #eef2f7);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  color: light-dark(#fff, #15161a);
+  cursor: pointer;
+}
+.slot-submit:focus-visible,
+.slot-again:focus-visible {
+  outline: 2px solid light-dark(#1c68d8, #82b6ff);
+  outline-offset: 2px;
+}
+.slot-disclaimer {
+  margin-top: -8px;
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: light-dark(#596476, #b0bac8);
+}
+
+/* 확정 요약 카드 */
+.slot-done {
+  display: grid;
+  gap: 14px;
+}
+.slot-done-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: light-dark(#e2f3ea, #1f3a2c);
+  color: light-dark(#1f6b45, #7fd6a5);
+}
+.slot-done h3 {
+  font-size: 20px;
+  font-weight: 750;
+  line-height: 1.4;
+}
+.slot-done h3:focus {
+  outline: none;
+}
+.slot-done h3:focus-visible {
+  outline: 2px solid light-dark(#1c68d8, #82b6ff);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.slot-done dl {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 16px;
+  border-radius: 14px;
+  background: light-dark(#f6f4ef, #2a2d33);
+}
+.slot-done dl div {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.slot-done dt {
+  color: light-dark(#596476, #b0bac8);
+}
+.slot-done dd {
+  margin: 0;
+  font-weight: 650;
+  word-break: keep-all;
+}
+.slot-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .slot-done {
+    animation: slot-done-in 260ms ease-out;
+  }
+}
+@keyframes slot-done-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+/* 좁은 화면에서는 칸을 두 열로 바꾸고 높이는 그대로 둔다. */
+@container (width < 440px) {
+  .slot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (width < 360px) {
+  .slot-card {
+    padding: 20px 16px 16px;
+    border-radius: 18px;
+  }
+  .slot-days {
+    gap: 4px;
+  }
+  .slot-day-date {
+    font-size: 16px;
+  }
+}
