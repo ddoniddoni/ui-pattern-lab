@@ -1,0 +1,339 @@
+.bullet-chart {
+  --bullet-poor: light-dark(#c3ccd8, #5a6472);
+  --bullet-fair: light-dark(#d8dfe8, #454e5b);
+  --bullet-good: light-dark(#ebeff4, #333a45);
+  --bullet-bar: light-dark(#1f4f8f, #8ab8f5);
+  --bullet-target: light-dark(#151c27, #f2f5f9);
+  --bullet-paper: light-dark(#fff, #22262d);
+  --bullet-hover: light-dark(#f5f8fc, #2a2f37);
+  --bullet-ink: light-dark(#1a2230, #f2f5f9);
+  --bullet-muted: light-dark(#596476, #b0bac8);
+  --bullet-over: light-dark(#1c5fc4, #8fc0ff);
+  --bullet-focus: light-dark(#1c68d8, #82b6ff);
+  --bullet-tip-bg: light-dark(#1b2433, #eef2f7);
+  --bullet-tip-ink: light-dark(#fff, #151c27);
+  --name-col: 6.5em;
+  --status-col: 10.5em;
+  --col-gap: 14px;
+  --row-pad: 10px;
+  container-type: inline-size;
+  font-variant-numeric: tabular-nums;
+}
+.bullet-rows {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bullet-row {
+  position: relative;
+}
+/* 줄 전체가 초점을 받아 이름, 막대, 값 글을 한 덩어리로 읽고 보여 준다. */
+.bullet-meter {
+  display: grid;
+  grid-template-columns: var(--name-col) minmax(0, 1fr) var(--status-col);
+  grid-template-areas: "name track status";
+  align-items: center;
+  column-gap: var(--col-gap);
+  min-height: 60px;
+  padding: 8px var(--row-pad);
+  border-radius: 12px;
+  color: var(--bullet-ink);
+}
+.bullet-meter:focus-visible {
+  outline: 2px solid var(--bullet-focus);
+  outline-offset: 0;
+}
+.bullet-name {
+  grid-area: name;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+/* 구간 띠는 배경 그라디언트 하나로 그려 경계에서 틈이 생기지 않는다. */
+.bullet-track {
+  grid-area: track;
+  position: relative;
+  height: 26px;
+  border-radius: 5px;
+  background: linear-gradient(
+    to right,
+    var(--bullet-poor) 0 calc(var(--a) * 100%),
+    var(--bullet-fair) calc(var(--a) * 100%) calc(var(--b) * 100%),
+    var(--bullet-good) calc(var(--b) * 100%)
+  );
+}
+.bullet-bar {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 0;
+  width: calc(var(--v) * 100%);
+  min-width: 2px;
+  border-radius: 3px;
+  background: var(--bullet-bar);
+  transform-origin: left center;
+}
+.bullet-target {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  left: calc(var(--t) * 100%);
+  width: 3px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: var(--bullet-target);
+  box-shadow: 0 0 0 1.5px var(--bullet-paper);
+}
+.bullet-status {
+  grid-area: status;
+  display: grid;
+  justify-items: end;
+  text-align: right;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+.bullet-status-main {
+  font-size: 14px;
+  font-weight: 700;
+}
+.bullet-meter[data-state="over"] .bullet-status-main,
+.bullet-meter[data-state="met"] .bullet-status-main {
+  color: var(--bullet-over);
+}
+.bullet-status-sub {
+  font-size: 13px;
+  color: var(--bullet-muted);
+}
+/* 설명은 막대가 시작하는 자리에 맞춰 줄 위에 띄운다.
+   줄 안에 있어 마우스를 설명으로 옮겨도 닫히지 않는다. */
+.bullet-tip {
+  position: absolute;
+  z-index: 5;
+  bottom: calc(100% - 6px);
+  --tip-left: calc(var(--row-pad) + var(--name-col) + var(--col-gap));
+  left: var(--tip-left);
+  width: max-content;
+  max-width: min(300px, calc(100% - var(--tip-left) - var(--row-pad)));
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--bullet-tip-bg);
+  color: var(--bullet-tip-ink);
+  box-shadow: 0 6px 18px #0d1a2e2e;
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.bullet-tip strong {
+  font-weight: 700;
+}
+.bullet-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 10px 0 0;
+  padding: 0 var(--row-pad);
+  list-style: none;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--bullet-muted);
+}
+.bullet-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.bullet-key {
+  width: 14px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--bullet-good);
+}
+.bullet-key[data-band="poor"] {
+  background: var(--bullet-poor);
+}
+.bullet-key[data-band="fair"] {
+  background: var(--bullet-fair);
+}
+.bullet-key-bar {
+  width: 16px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--bullet-bar);
+}
+.bullet-key-target {
+  width: 3px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--bullet-target);
+}
+.bullet-hint {
+  margin-top: 4px;
+  padding: 0 var(--row-pad);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--bullet-muted);
+  word-break: keep-all;
+}
+/* 좁은 화면에서는 이름과 값 글을 위에 두고 막대가 줄 너비를 모두 쓴다. */
+@container (width < 460px) {
+  .bullet-chart {
+    --row-pad: 8px;
+  }
+  .bullet-meter {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "name status"
+      "track track";
+    align-items: end;
+    row-gap: 10px;
+    padding-block: 10px 12px;
+  }
+  .bullet-status {
+    max-width: 62cqw;
+  }
+  .bullet-tip {
+    --tip-left: var(--row-pad);
+  }
+}
+@media (hover: hover) {
+  .bullet-row:hover .bullet-meter {
+    background: var(--bullet-hover);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bullet-bar {
+    animation: bullet-grow 640ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    animation-delay: calc(var(--i) * 80ms);
+  }
+  .bullet-meter {
+    transition: background-color 140ms ease-out;
+  }
+}
+@keyframes bullet-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.demo-surface.bullet-scene {
+  background: light-dark(#eaf0f5, #12161b);
+  padding: 20px 14px;
+  container-type: inline-size;
+}
+.bullet-card {
+  width: min(100%, 620px);
+  border-radius: 24px;
+  padding: 24px 18px 18px;
+  color: light-dark(#1a2230, #f2f5f9);
+  background: light-dark(#fff, #22262d);
+  box-shadow:
+    0 12px 38px #0d25480c,
+    0 2px 5px #122e4e05;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+.bullet-card-head {
+  padding: 0 10px 14px;
+}
+.bullet-eyebrow {
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: light-dark(#2f6b4f, #8fd3b0);
+}
+.bullet-card h2 {
+  font-size: 20px;
+  font-weight: 750;
+  line-height: 1.4;
+}
+.bullet-basis {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: light-dark(#596476, #b0bac8);
+}
+.bullet-summary {
+  display: grid;
+  gap: 4px;
+  margin: 14px 0 6px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  background: light-dark(#f3f6fa, #2b3038);
+}
+.bullet-summary div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.bullet-summary dd {
+  font-weight: 700;
+}
+.bullet-table {
+  margin-top: 6px;
+  border-top: 1px solid light-dark(#e2e7ee, #363d48);
+}
+.bullet-table summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  color: light-dark(#3d4757, #d2d9e3);
+}
+.bullet-table summary:focus-visible {
+  outline: 2px solid light-dark(#1c68d8, #82b6ff);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.bullet-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.bullet-table caption {
+  padding-bottom: 6px;
+  text-align: left;
+  font-size: 13px;
+  color: light-dark(#596476, #b0bac8);
+}
+.bullet-table th,
+.bullet-table td {
+  padding: 7px 4px;
+  text-align: left;
+  border-bottom: 1px solid light-dark(#edf1f5, #2f353e);
+}
+.bullet-table thead th {
+  font-size: 13px;
+  font-weight: 650;
+  color: light-dark(#596476, #b0bac8);
+}
+.bullet-table :is(td, th):not(:first-child) {
+  text-align: right;
+}
+.bullet-table tbody th {
+  font-weight: 500;
+  word-break: keep-all;
+}
+.bullet-note {
+  display: block;
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: light-dark(#596476, #b0bac8);
+}
+@container (width < 360px) {
+  .bullet-card {
+    border-radius: 20px;
+    padding: 20px 8px 14px;
+  }
+  .bullet-card-head {
+    padding-inline: 8px;
+  }
+}

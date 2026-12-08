@@ -2,9 +2,9 @@
 
 ## 현재 상태
 
-2026-12-08 기준 로컬 카탈로그는 11개 분류에 패턴 81개와 비교 가이드 4개를 제공한다. [정적 예제 15개](http://127.0.0.1:3000/?kind=static)와 [인터랙티브 예제 66개](http://127.0.0.1:3000/?kind=interactive)를 유형별로 찾고, 실제 React 코드를 복사하거나 즐겨찾기에 저장할 수 있다.
+2026-12-08 기준 로컬 카탈로그는 11개 분류에 패턴 90개와 비교 가이드 4개를 제공한다. [정적 예제 15개](http://127.0.0.1:3000/?kind=static)와 [인터랙티브 예제 75개](http://127.0.0.1:3000/?kind=interactive)를 유형별로 찾고, 실제 React 코드를 복사하거나 즐겨찾기에 저장할 수 있다.
 
-[산장 데모](http://127.0.0.1:3000/?q=산장)와 [인쇄소 컴포넌트](http://127.0.0.1:3000/?q=인쇄소), [선택 메뉴](http://127.0.0.1:3000/patterns/selection-menu), [금액 입력](http://127.0.0.1:3000/patterns/amount-input), [스와이프 액션](http://127.0.0.1:3000/patterns/swipe-actions), [스냅 바텀 시트](http://127.0.0.1:3000/patterns/snap-bottom-sheet), [당겨서 새로고침](http://127.0.0.1:3000/patterns/pull-to-refresh), [길게 눌러 확정](http://127.0.0.1:3000/patterns/hold-to-confirm), [순서 바꾸기 목록](http://127.0.0.1:3000/patterns/reorderable-list), [라인 차트](http://127.0.0.1:3000/patterns/line-chart), [아이디 입력](http://127.0.0.1:3000/patterns/username-field), [비밀번호 입력](http://127.0.0.1:3000/patterns/password-field), [인증번호 입력](http://127.0.0.1:3000/patterns/otp-input), [휴대폰 번호 입력](http://127.0.0.1:3000/patterns/phone-input), [이메일 입력](http://127.0.0.1:3000/patterns/email-input), [명령 팔레트](http://127.0.0.1:3000/patterns/command-palette), [태그 입력](http://127.0.0.1:3000/patterns/tag-input), [별점](http://127.0.0.1:3000/patterns/star-rating), [세그먼트 컨트롤](http://127.0.0.1:3000/patterns/segmented-control), [트리 뷰](http://127.0.0.1:3000/patterns/tree-view), [캐러셀](http://127.0.0.1:3000/patterns/carousel), [인라인 편집](http://127.0.0.1:3000/patterns/inline-edit), [범위 슬라이더](http://127.0.0.1:3000/patterns/range-slider), [멘션 입력](http://127.0.0.1:3000/patterns/mention-input), [컨텍스트 메뉴](http://127.0.0.1:3000/patterns/context-menu), [라이트박스](http://127.0.0.1:3000/patterns/lightbox), [목차와 읽기 위치](http://127.0.0.1:3000/patterns/table-of-contents), [칸반 보드](http://127.0.0.1:3000/patterns/kanban-board), [막대 차트](http://127.0.0.1:3000/patterns/bar-chart), [활동 히트맵](http://127.0.0.1:3000/patterns/activity-heatmap), [월 달력](http://127.0.0.1:3000/patterns/month-calendar), [시간 칸 선택](http://127.0.0.1:3000/patterns/time-slot-picker), [단계별 입력 폼](http://127.0.0.1:3000/patterns/multi-step-form), [색 선택기](http://127.0.0.1:3000/patterns/color-picker), [사진 자르기](http://127.0.0.1:3000/patterns/image-cropper), [서명 입력](http://127.0.0.1:3000/patterns/signature-pad), [알림 센터](http://127.0.0.1:3000/patterns/notification-center), [변경 비교](http://127.0.0.1:3000/patterns/diff-viewer), [실시간 로그](http://127.0.0.1:3000/patterns/log-viewer)
+[산장 데모](http://127.0.0.1:3000/?q=산장)와 [인쇄소 컴포넌트](http://127.0.0.1:3000/?q=인쇄소), [선택 메뉴](http://127.0.0.1:3000/patterns/selection-menu), [금액 입력](http://127.0.0.1:3000/patterns/amount-input), [스와이프 액션](http://127.0.0.1:3000/patterns/swipe-actions), [스냅 바텀 시트](http://127.0.0.1:3000/patterns/snap-bottom-sheet), [당겨서 새로고침](http://127.0.0.1:3000/patterns/pull-to-refresh), [길게 눌러 확정](http://127.0.0.1:3000/patterns/hold-to-confirm), [순서 바꾸기 목록](http://127.0.0.1:3000/patterns/reorderable-list), [라인 차트](http://127.0.0.1:3000/patterns/line-chart), [아이디 입력](http://127.0.0.1:3000/patterns/username-field), [비밀번호 입력](http://127.0.0.1:3000/patterns/password-field), [인증번호 입력](http://127.0.0.1:3000/patterns/otp-input), [휴대폰 번호 입력](http://127.0.0.1:3000/patterns/phone-input), [이메일 입력](http://127.0.0.1:3000/patterns/email-input), [명령 팔레트](http://127.0.0.1:3000/patterns/command-palette), [태그 입력](http://127.0.0.1:3000/patterns/tag-input), [별점](http://127.0.0.1:3000/patterns/star-rating), [세그먼트 컨트롤](http://127.0.0.1:3000/patterns/segmented-control), [트리 뷰](http://127.0.0.1:3000/patterns/tree-view), [캐러셀](http://127.0.0.1:3000/patterns/carousel), [인라인 편집](http://127.0.0.1:3000/patterns/inline-edit), [범위 슬라이더](http://127.0.0.1:3000/patterns/range-slider), [멘션 입력](http://127.0.0.1:3000/patterns/mention-input), [컨텍스트 메뉴](http://127.0.0.1:3000/patterns/context-menu), [라이트박스](http://127.0.0.1:3000/patterns/lightbox), [목차와 읽기 위치](http://127.0.0.1:3000/patterns/table-of-contents), [칸반 보드](http://127.0.0.1:3000/patterns/kanban-board), [막대 차트](http://127.0.0.1:3000/patterns/bar-chart), [활동 히트맵](http://127.0.0.1:3000/patterns/activity-heatmap), [월 달력](http://127.0.0.1:3000/patterns/month-calendar), [시간 칸 선택](http://127.0.0.1:3000/patterns/time-slot-picker), [단계별 입력 폼](http://127.0.0.1:3000/patterns/multi-step-form), [색 선택기](http://127.0.0.1:3000/patterns/color-picker), [사진 자르기](http://127.0.0.1:3000/patterns/image-cropper), [서명 입력](http://127.0.0.1:3000/patterns/signature-pad), [알림 센터](http://127.0.0.1:3000/patterns/notification-center), [변경 비교](http://127.0.0.1:3000/patterns/diff-viewer), [실시간 로그](http://127.0.0.1:3000/patterns/log-viewer), [기간 전환 지표](http://127.0.0.1:3000/patterns/period-metrics), [도넛 차트](http://127.0.0.1:3000/patterns/donut-chart), [목표 대비 막대](http://127.0.0.1:3000/patterns/bullet-chart), [더 보기 글](http://127.0.0.1:3000/patterns/read-more), [펼치는 표 행](http://127.0.0.1:3000/patterns/expandable-table), [고급 설정 펼침](http://127.0.0.1:3000/patterns/advanced-options), [하단 탭 바](http://127.0.0.1:3000/patterns/bottom-navigation), [접히는 사이드바](http://127.0.0.1:3000/patterns/collapsible-sidebar), [더 보기 목록](http://127.0.0.1:3000/patterns/load-more-list)
 
 각 실행 데모에서 라이트와 다크를 선택할 수 있다. 비교 화면의 두 컴포넌트도 서로 다른 테마로 볼 수 있다. [툴팁 배치](http://localhost:3000/patterns/tooltip)와 [두 컴포넌트 비교](http://localhost:3000/compare/checkbox-radio)
 
@@ -615,6 +615,40 @@ npm run test:e2e
 - 테스트를 고친 곳: 시간 칸 선택은 1시간 상담에서 오후 3시를 고르면 "3시부터 4시까지"가 맞는데 "3시 30분까지"를 기대했다. 알림 센터는 "작업실" 제목을 찾을 때 "작업실 첫 화면"도 걸려 정확히 일치하게 했다. 공개 목록 테스트는 3차 패턴의 Helper, Calendar, Placement 탭까지 실제 파일과 맞춰 본다.
 - 남은 3차 경고는 실시간 로그와 단계별 입력 폼의 반복문 안 배열 찾기 4개, 알림 센터 패널을 직접 만든 비모달 창으로 둔 것 1개다. 알림 센터 패널은 바깥 내용을 계속 쓸 수 있어야 해서 모달 dialog로 바꾸지 않는다.
 
+### 2026-12-08 / 4차 컴포넌트 9개
+
+- [추가 컴포넌트 개발 계획](COMPONENT_ROADMAP.md)의 4차 28번부터 36번까지를 `feature/roadmap-batch4`에서 구현했다. 패턴 폴더와 E2E 파일은 병렬 작업으로 나눠 만들고, 등록 파일 5곳과 썸네일 장면, 문서는 한곳에서 합쳤다.
+- [기간 전환 지표](http://127.0.0.1:3000/patterns/period-metrics): 오늘, 7일, 30일 기간 전환, 미끄러지는 선택 표시, 숫자 세어 올리기와 추이 선 다시 그리기(동작 줄이기에서는 바로 바꿈), 비교 기준을 적은 변화 문장과 부호, 낮을수록 좋은 지표의 색 뒤집기, 이전 값 0 처리, %p 차이, 최고와 최저 글, 네 열, 두 열, 한 열 배치, 기간 변경 알림. 물안개 산장 예약 지표 예제.
+- [도넛 차트](http://127.0.0.1:3000/patterns/donut-chart): 범례 로빙 포커스와 방향키 선택, 조각 누르기와 바깥으로 나오기, 다시 눌러 합계, 마우스 미리보기, 3% 미만 기타 묶음과 펼치기, 최대 나머지 반올림으로 합 100%, 표로 보기 전환. 골목 인쇄소 이번 달 주문 종류 비율 예제.
+- [목표 대비 막대](http://127.0.0.1:3000/patterns/bullet-chart): 구간 띠, 실적 막대, 목표 눈금을 겹친 meter 줄, 목표의 n%와 남은 양, 목표 초과 문구, 마우스와 초점 설명(Escape로 닫기), 좁은 화면에서 이름을 위로 올리는 배치, 동작 줄이기에서 막대 자라기 끄기, 표로 보기. 물안개 산장 12월 지표(매출, 객실 점유율, 후기 평점, 재방문율) 예제.
+- [더 보기 글](http://127.0.0.1:3000/patterns/read-more): 넘칠 때만 더 보기 버튼, 줄 경계에서 자르고 다음 줄에만 흐림, 펼침 높이 전환, 작성자를 붙인 버튼 이름과 aria-expanded, 접을 때 버튼이 화면 위로 벗어나면 스크롤 보정, 너비가 바뀌면 다시 재기, 접힌 동안 보이는 줄까지만 화면 읽기 도구에 읽힘. 물안개 산장 숙박 후기 다섯 개 예제.
+- [펼치는 표 행](http://127.0.0.1:3000/patterns/expandable-table): 행 펼치기와 접기(aria-expanded, aria-controls), 여러 행 동시 펼침, 모두 펼치기와 모두 접기, 정렬 머리 칸(aria-sort)과 정렬 뒤 펼침 유지, 고정 열 너비, 640px 미만 카드 목록과 정렬 선택, 배치 전환 때 포커스 이어 주기, 동작 줄이기. 골목 인쇄소 12월 주문 8건 예제.
+- [고급 설정 펼침](http://127.0.0.1:3000/patterns/advanced-options): 접힌 줄의 바뀐 수 배지와 요약, aria-expanded와 설명 연결, 고급 설정만 되돌리는 기본값으로 버튼과 되돌린 개수 알림, 접힌 영역의 오류를 제출할 때 자동으로 펼치고 첫 오류 칸으로 포커스 이동, 고정 가격표로 예상 가격과 내역 갱신. 골목 인쇄소 명함 주문 옵션 예제.
+- [하단 탭 바](http://127.0.0.1:3000/patterns/bottom-navigation): 링크 탭 이동과 현재 화면 표시, 배지 개수를 담은 링크 이름, 같은 탭 다시 눌러 맨 위로, 화면별 스크롤 위치 기억, 스크롤 방향에 따른 탭 바 숨김과 초점 시 다시 보이기, 동작 줄이기에서 숨기지 않기, safe-area 아래 여백. 골목 인쇄소 모바일 화면 예제.
+- [접히는 사이드바](http://127.0.0.1:3000/patterns/collapsible-sidebar): 접기 버튼과 [ 키로 아이콘 줄 접기와 펴기, 입력란과 데모 밖 포커스에서 단축키 무시, 접힌 상태 이름표(포인터, 포커스, Escape), 옆으로 뜨는 하위 메뉴와 방향키, 720px보다 좁은 영역의 서랍(Escape, 바깥 누르기, Tab 순환, 메뉴 버튼으로 포커스 복원), aria-current 현재 표시. 골목 인쇄소 작업 관리 화면 예제.
+- [더 보기 목록](http://127.0.0.1:3000/patterns/load-more-list): 더 보기 버튼과 "40개 중 20개" 상태 줄, 불러오는 동안 같은 버튼에 진행 표시와 목록 aria-busy, 첫 새 후기로 포커스 이동, 실패하면 목록을 두고 다시 시도, 자동 불러오기 토글(스크롤 영역 IntersectionObserver), "후기 40개를 모두 봤어요" 끝 상태, 상세에서 돌아오면 불러온 개수와 스크롤 위치, 포커스 복원, 늘어난 수를 상태 영역에 알림. 0.6초 지연과 한 번 실패 설정이 있는 물안개 산장 후기 40개 예제.
+- 코드 탭은 기간 전환 지표, 도넛 차트, 더 보기 글, 고급 설정 펼침이 Helper 탭을 더한 네 파일이고 나머지 다섯 개는 세 파일이다. `tests/e2e/publishing.spec.ts`의 Helper 대조 목록에 네 도우미 파일을 더했다.
+- 더 보기 목록은 처음 20개 뒤 10개씩 불러오도록 정하고 로드맵의 데모 문장과 끝 문구를 이에 맞췄다.
+- E2E 파일 9개를 작성했다. 검사 결과는 다음 기록에 있다.
+
+### 2026-12-08 / 4차 컴포넌트 검사
+
+| 검사                   | 결과    | 확인 내용                                                     |
+| ---------------------- | ------- | ------------------------------------------------------------- |
+| 형식                   | PASS    | 처음에는 11개 파일이 어긋나 Prettier로 정리한 뒤 통과         |
+| 린트                   | PASS    | 오류와 경고 없음                                              |
+| 타입                   | PASS    | 오류 없음                                                     |
+| 단위 테스트            | PASS    | 25개 통과                                                     |
+| 빌드                   | PASS    | 운영 빌드에서 정적 페이지 191개 생성                          |
+| 신규 E2E               | PASS    | 처음 46개 중 5개 실패. 고친 뒤 관련 파일 2회 반복 실행도 통과 |
+| 전체 E2E               | PASS    | Chromium 287개 통과                                           |
+| React Doctor           | 경고    | 82점, 오류 없음, 경고 32개. 4차 패턴의 경고는 3개             |
+| 화면 확인, 실기기 확인 | NOT_RUN | 요청 전이라 실행하지 않음                                     |
+
+- 접히는 사이드바: 좁은 영역에서 어두운 바깥을 누르면 서랍이 닫히고 메뉴 버튼으로 포커스를 돌려준 뒤, 이어지는 mousedown이 사라진 바깥 아래의 본문을 눌러 포커스를 빼앗았다. 데모 안의 바깥을 누른 pointerdown은 기본 동작을 막아 포커스가 메뉴 버튼에 남게 했다.
+- 테스트를 고친 곳: 펼치는 표 행과 기간 전환 지표는 데모가 그려지기 전에 값을 읽어 빈 값이 나와, 표 머리 칸과 기본 기간 라디오가 나타난 뒤 읽게 했다. 접히는 사이드바의 이름표 찾기는 `has` 안의 locator가 내비게이션부터 찾아 항목 안에서 걸리지 않았다. 더 보기 글은 김하늘 님 후기가 다섯 줄이라 펼쳐도 1.4줄(36px)만 늘어나는데 40px보다 크게 늘기를 기대해, 한 줄 가까이(20px) 늘어나는지 보고 끝까지 보이는지는 그대로 확인한다.
+- 남은 4차 경고 3개는 모두 의도한 선택이다. 목표 대비 막대는 배경 구간과 목표선을 그려야 해서 네이티브 meter 대신 `role="meter"`를 쓴다. 더 보기 목록은 처음 그린 항목에 나타나는 움직임을 주지 않으려고 첫 개수를 상태로 고정한다. 접히는 사이드바는 컴포넌트가 커서 경고가 났고, 서랍과 옆 메뉴 동작을 나누는 정리는 다음 작업으로 둔다.
+
 ## 다음 작업
 
 1. iOS와 Android 실기기에서 날짜 선택, 시간 입력, 세로 스크롤과 가상 키보드 표시 전후 배치를 확인한다.
@@ -633,3 +667,4 @@ npm run test:e2e
 14. [추가 컴포넌트 개발 계획](COMPONENT_ROADMAP.md)의 2차 9개는 자동 검사를 통과했다. 두 테마와 320px 화면을 확인하고, 남은 경고 3개를 정리한다. 멘션 입력은 여러 줄 입력란에 콤보박스 역할을 붙였으므로 접근성 검사 도구를 들이면 함께 판단한다.
 15. iOS와 Android 실기기에서 컨텍스트 메뉴 길게 누르기, 라이트박스 밀기와 두 손가락 확대, 칸반 보드 터치 끌기, 멘션 입력의 한글 조합 중 확정을 확인한다.
 16. [추가 컴포넌트 개발 계획](COMPONENT_ROADMAP.md)의 3차 9개는 자동 검사를 통과했다. 두 테마와 320px 화면을 확인하고 남은 경고 5개를 정리한다. 실기기에서 서명 입력의 펜 압력, 사진 자르기의 두 손가락 확대, 색 선택기와 시간 칸 선택의 터치 조작을 확인한다.
+17. [추가 컴포넌트 개발 계획](COMPONENT_ROADMAP.md)의 4차 9개는 자동 검사를 통과했다. 두 테마와 320px 화면을 확인하고, 실기기에서 하단 탭 바와 접히는 사이드바 서랍, 도넛 차트 조각 누르기를 확인한다. 접히는 사이드바의 큰 컴포넌트 경고를 정리한다.

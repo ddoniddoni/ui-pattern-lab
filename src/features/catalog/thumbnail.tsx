@@ -5,9 +5,14 @@ import type { PatternSlug } from "@/lib/catalog";
 
 const scenes = {
   "metric-card": dynamic(() => import("@/patterns/metric-card/thumbnail")),
+  "period-metrics": dynamic(
+    () => import("@/patterns/period-metrics/thumbnail"),
+  ),
   "proportion-bar": dynamic(
     () => import("@/patterns/proportion-bar/thumbnail"),
   ),
+  "donut-chart": dynamic(() => import("@/patterns/donut-chart/thumbnail")),
+  "bullet-chart": dynamic(() => import("@/patterns/bullet-chart/thumbnail")),
   "ranked-list": dynamic(() => import("@/patterns/ranked-list/thumbnail")),
   "status-badge": dynamic(() => import("@/patterns/status-badge/thumbnail")),
   "inline-notice": dynamic(() => import("@/patterns/inline-notice/thumbnail")),
@@ -63,6 +68,13 @@ const scenes = {
   tooltip: dynamic(() => import("@/patterns/tooltip/thumbnail")),
   tabs: dynamic(() => import("@/patterns/tabs/thumbnail")),
   accordion: dynamic(() => import("@/patterns/accordion/thumbnail")),
+  "read-more": dynamic(() => import("@/patterns/read-more/thumbnail")),
+  "expandable-table": dynamic(
+    () => import("@/patterns/expandable-table/thumbnail"),
+  ),
+  "advanced-options": dynamic(
+    () => import("@/patterns/advanced-options/thumbnail"),
+  ),
   carousel: dynamic(() => import("@/patterns/carousel/thumbnail")),
   select: dynamic(() => import("@/patterns/select/thumbnail")),
   combobox: dynamic(() => import("@/patterns/combobox/thumbnail")),
@@ -110,7 +122,16 @@ const scenes = {
   "empty-state": dynamic(() => import("@/patterns/empty-state/thumbnail")),
   "copy-button": dynamic(() => import("@/patterns/copy-button/thumbnail")),
   pagination: dynamic(() => import("@/patterns/pagination/thumbnail")),
+  "load-more-list": dynamic(
+    () => import("@/patterns/load-more-list/thumbnail"),
+  ),
   breadcrumb: dynamic(() => import("@/patterns/breadcrumb/thumbnail")),
+  "bottom-navigation": dynamic(
+    () => import("@/patterns/bottom-navigation/thumbnail"),
+  ),
+  "collapsible-sidebar": dynamic(
+    () => import("@/patterns/collapsible-sidebar/thumbnail"),
+  ),
   "tree-view": dynamic(() => import("@/patterns/tree-view/thumbnail")),
   "table-of-contents": dynamic(
     () => import("@/patterns/table-of-contents/thumbnail"),

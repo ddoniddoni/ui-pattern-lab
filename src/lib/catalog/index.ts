@@ -1,5 +1,8 @@
 import { metricCard } from "@/patterns/metric-card/meta";
+import { periodMetrics } from "@/patterns/period-metrics/meta";
 import { proportionBar } from "@/patterns/proportion-bar/meta";
+import { donutChart } from "@/patterns/donut-chart/meta";
+import { bulletChart } from "@/patterns/bullet-chart/meta";
 import { rankedList } from "@/patterns/ranked-list/meta";
 import { statusBadge } from "@/patterns/status-badge/meta";
 import { inlineNotice } from "@/patterns/inline-notice/meta";
@@ -29,6 +32,9 @@ import { selectionMenu } from "@/patterns/selection-menu/meta";
 import { tooltip } from "@/patterns/tooltip/meta";
 import { tabs } from "@/patterns/tabs/meta";
 import { accordion } from "@/patterns/accordion/meta";
+import { readMore } from "@/patterns/read-more/meta";
+import { expandableTable } from "@/patterns/expandable-table/meta";
+import { advancedOptions } from "@/patterns/advanced-options/meta";
 import { carousel } from "@/patterns/carousel/meta";
 import { select } from "@/patterns/select/meta";
 import { combobox } from "@/patterns/combobox/meta";
@@ -67,7 +73,10 @@ import { skeleton } from "@/patterns/skeleton/meta";
 import { emptyState } from "@/patterns/empty-state/meta";
 import { copyButton } from "@/patterns/copy-button/meta";
 import { pagination } from "@/patterns/pagination/meta";
+import { loadMoreList } from "@/patterns/load-more-list/meta";
 import { breadcrumb } from "@/patterns/breadcrumb/meta";
+import { bottomNavigation } from "@/patterns/bottom-navigation/meta";
+import { collapsibleSidebar } from "@/patterns/collapsible-sidebar/meta";
 import { treeView } from "@/patterns/tree-view/meta";
 import { tableOfContents } from "@/patterns/table-of-contents/meta";
 import { dataTable } from "@/patterns/data-table/meta";
@@ -82,7 +91,10 @@ import { filterChips } from "@/patterns/filter-chips/meta";
 import type { CategoryId, PatternMeta } from "./types";
 const entries = [
   metricCard,
+  periodMetrics,
   proportionBar,
+  donutChart,
+  bulletChart,
   rankedList,
   statusBadge,
   inlineNotice,
@@ -112,6 +124,9 @@ const entries = [
   tooltip,
   tabs,
   accordion,
+  readMore,
+  expandableTable,
+  advancedOptions,
   carousel,
   select,
   combobox,
@@ -150,7 +165,10 @@ const entries = [
   emptyState,
   copyButton,
   pagination,
+  loadMoreList,
   breadcrumb,
+  bottomNavigation,
+  collapsibleSidebar,
   treeView,
   tableOfContents,
   dataTable,

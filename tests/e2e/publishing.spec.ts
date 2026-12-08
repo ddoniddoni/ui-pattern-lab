@@ -98,6 +98,10 @@ test("공개 목록의 실제 소스와 공유 주소, 독립 데모의 색인 �
       "signature-pad": "signature-strokes.ts",
       "diff-viewer": "diff.ts",
       "log-viewer": "log-lines.ts",
+      "period-metrics": "booking-stats.ts",
+      "donut-chart": "donut-geometry.ts",
+      "read-more": "visible-lines.ts",
+      "advanced-options": "business-card.ts",
     };
     if (helpers[slug]) sources.push(["Helper", helpers[slug]]);
     if (
