@@ -1,0 +1,358 @@
+.donut {
+  --donut-ink: light-dark(#1a2230, #f2f5f9);
+  --donut-muted: light-dark(#596476, #b0bac8);
+  /* 조각 사이 틈은 놓인 카드의 배경색과 같게 맞춘다. */
+  --donut-gap: light-dark(#fff, #22262d);
+  --donut-track: light-dark(#eef1f5, #2d333c);
+  --donut-other: light-dark(#7d8794, #7a8494);
+  --donut-band: light-dark(#eef2f7, #2e343d);
+  --donut-hover: light-dark(#f6f8fb, #272d36);
+  --donut-line: light-dark(#e2e7ee, #363d48);
+  --donut-focus: light-dark(#1c68d8, #82b6ff);
+  container-type: inline-size;
+  color: var(--donut-ink);
+  font-variant-numeric: tabular-nums;
+}
+.donut-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+.donut-view {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--donut-line);
+  border-radius: 12px;
+  background: none;
+  color: var(--donut-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.donut-view:focus-visible,
+.donut-key:focus-visible {
+  outline: 2px solid var(--donut-focus);
+  outline-offset: 2px;
+}
+.donut-body {
+  display: grid;
+  gap: 18px;
+  justify-items: center;
+}
+.donut-figure {
+  position: relative;
+  width: min(100%, 240px);
+  aspect-ratio: 1;
+  container-type: inline-size;
+}
+.donut-ring {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.donut-track {
+  fill: none;
+  stroke: var(--donut-track);
+  stroke-width: 30;
+}
+.donut-slice {
+  fill: var(--slice);
+  stroke: var(--donut-gap);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+/* 고른 조각은 색이 아니라 자리로도 구분되게 바깥으로 옮긴다. */
+.donut-slice[data-state="selected"] {
+  transform: translate(calc(var(--dx) * 1px), calc(var(--dy) * 1px));
+}
+.donut-slice[data-state="preview"] {
+  transform: translate(calc(var(--dx) * 0.5px), calc(var(--dy) * 0.5px));
+}
+.donut-ring[data-active] .donut-slice:not([data-state]) {
+  opacity: 0.72;
+}
+/* 가운데 글은 고리 구멍 안에 놓이고 누르기를 가로막지 않는다. */
+.donut-center {
+  position: absolute;
+  inset: 30%;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1px;
+  text-align: center;
+  pointer-events: none;
+}
+.donut-center span {
+  min-height: 1.5em;
+  max-width: 100%;
+  overflow: hidden;
+  font-size: max(12px, 5.6cqi);
+  line-height: 1.5;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--donut-muted);
+}
+.donut-center-name {
+  font-weight: 650;
+}
+.donut-center-value {
+  font-size: max(20px, 11cqi);
+  font-weight: 780;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+.donut-center[data-preview] .donut-center-value {
+  color: var(--donut-muted);
+}
+.donut-side {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+.donut-legend {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.donut-key {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) auto 4.2ch;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--donut-ink);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.donut-key-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--slice);
+}
+.donut-key-name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.donut-key-value {
+  color: var(--donut-muted);
+  white-space: nowrap;
+}
+.donut-key-percent {
+  font-weight: 700;
+  text-align: right;
+}
+.donut-key[data-preview] {
+  background: var(--donut-hover);
+}
+/* 고른 항목은 배경, 왼쪽 막대, 굵은 이름으로 함께 표시한다. */
+.donut-key[aria-pressed="true"] {
+  background: var(--donut-band);
+  box-shadow: inset 3px 0 0 var(--donut-ink);
+}
+.donut-key[aria-pressed="true"] .donut-key-name {
+  font-weight: 750;
+}
+.donut-members {
+  margin-left: 22px;
+  padding: 10px 12px;
+  border-left: 2px solid var(--donut-other);
+  border-radius: 0 10px 10px 0;
+  background: var(--donut-hover);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.donut-members p {
+  color: var(--donut-muted);
+  word-break: keep-all;
+}
+.donut-members ul {
+  display: grid;
+  gap: 2px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.donut-members li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 6ch;
+  gap: 10px;
+}
+.donut-members-value {
+  color: var(--donut-muted);
+}
+.donut-members strong {
+  font-weight: 650;
+  text-align: right;
+}
+.donut-hint {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--donut-muted);
+  word-break: keep-all;
+}
+.donut-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.donut-table caption {
+  padding-bottom: 6px;
+  text-align: left;
+  font-size: 13px;
+  color: var(--donut-muted);
+}
+.donut-table th,
+.donut-table td {
+  padding: 8px 6px;
+  text-align: left;
+  border-bottom: 1px solid var(--donut-line);
+}
+.donut-table thead th {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--donut-muted);
+}
+.donut-table :is(td, th):not(:first-child) {
+  text-align: right;
+}
+.donut-table tbody th {
+  font-weight: 500;
+}
+.donut-table tr[data-member] :is(th, td) {
+  font-size: 13px;
+  color: var(--donut-muted);
+}
+.donut-table tr[data-member] th {
+  padding-left: 22px;
+}
+.donut-table tr[aria-current] {
+  background: var(--donut-band);
+}
+.donut-table tr[aria-current] :is(th, td),
+.donut-table tfoot :is(th, td) {
+  font-weight: 700;
+}
+.donut-table tfoot :is(th, td) {
+  border-bottom: 0;
+}
+.donut-empty {
+  font-size: 14px;
+  color: var(--donut-muted);
+}
+.donut-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@container (width >= 460px) {
+  .donut-body {
+    grid-template-columns: minmax(180px, 220px) minmax(0, 1fr);
+    align-items: center;
+    justify-items: stretch;
+    gap: 24px;
+  }
+}
+@media (hover: hover) {
+  .donut-key[aria-pressed="false"]:hover {
+    background: var(--donut-hover);
+  }
+  .donut-view:hover {
+    background: var(--donut-hover);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .donut-slice {
+    animation: donut-in 420ms ease-out backwards;
+    animation-delay: calc(var(--i) * 70ms);
+    transition:
+      transform 200ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      opacity 160ms ease-out;
+  }
+  .donut-key {
+    transition: background-color 140ms ease-out;
+  }
+}
+@keyframes donut-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.demo-surface.donut-scene {
+  background: light-dark(#f1ede6, #17150f);
+  padding: 20px 14px;
+  container-type: inline-size;
+}
+.donut-card {
+  width: min(100%, 580px);
+  border-radius: 24px;
+  padding: 24px 22px 18px;
+  color: light-dark(#1a2230, #f2f5f9);
+  background: light-dark(#fff, #22262d);
+  box-shadow:
+    0 12px 38px #2e22100d,
+    0 2px 5px #2e221006;
+  letter-spacing: -0.025em;
+}
+.donut-eyebrow {
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: light-dark(#94531c, #f0b47c);
+}
+.donut-card h2 {
+  font-size: 20px;
+  font-weight: 750;
+  line-height: 1.4;
+}
+.donut-period {
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: light-dark(#596476, #b0bac8);
+  word-break: keep-all;
+}
+.donut-card .donut {
+  margin-top: 6px;
+}
+.donut-note {
+  display: block;
+  margin-top: 14px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: light-dark(#596476, #b0bac8);
+  word-break: keep-all;
+}
+@container (width < 360px) {
+  .donut-card {
+    border-radius: 20px;
+    padding: 20px 12px 14px;
+  }
+}

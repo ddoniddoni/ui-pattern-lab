@@ -1,0 +1,208 @@
+.read-more {
+  --read-more-ink: light-dark(#1b2330, #eef2f7);
+  --read-more-accent: light-dark(#2e5bb8, #9dbcff);
+  --read-more-hover: light-dark(#eef3fc, #26324a);
+  --read-more-focus: light-dark(#1c68d8, #82b6ff);
+  /* 흐림이 끝나는 색. 글을 놓은 바탕색과 맞춘다. */
+  --read-more-bg: light-dark(#fff, #22262d);
+  --read-more-leading: 1.7;
+  min-width: 0;
+  color: var(--read-more-ink);
+  /* 접을 때 위로 스크롤하면 글 상자 위에 이만큼 남긴다. */
+  scroll-margin-top: var(--read-more-scroll-margin, 16px);
+}
+/* 펼친 높이는 잰 값(--read-more-full)으로 둬서 높이를 부드럽게 늘린다.
+   재기 전에는 제한이 없다. */
+.read-more-box {
+  position: relative;
+  overflow: hidden;
+  max-height: var(--read-more-full, none);
+  line-height: var(--read-more-leading);
+}
+/* 접으면 정한 줄 수와 다음 줄의 윗부분만 보여 준다. 재기 전(서버 렌더)에는
+   줄 높이(1lh)로 계산하므로 처음부터 접힌 모양으로 그린다. 짧은 글은
+   이 높이보다 낮아 그대로 보인다. */
+.read-more[data-expanded="false"] .read-more-box {
+  max-height: calc(
+    var(--read-more-clip, calc(var(--read-more-lines) * 1lh)) + 0.6lh
+  );
+}
+/* 흐림은 잘린 다음 줄에만 덮어 이어진다는 느낌만 주고, 읽을 줄의 글자
+   대비는 낮추지 않는다. 짧은 글에서는 상자 밖에 놓여 잘려 보이지 않는다. */
+.read-more-box::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: var(--read-more-clip, calc(var(--read-more-lines) * 1lh));
+  height: 0.6lh;
+  background: linear-gradient(to bottom, transparent, var(--read-more-bg) 85%);
+  pointer-events: none;
+}
+.read-more[data-expanded="true"] .read-more-box::after {
+  opacity: 0;
+}
+.read-more-text > * {
+  margin-block: 0;
+}
+.read-more-text > * + * {
+  margin-top: 0.6em;
+}
+.read-more-excerpt {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.read-more-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  margin-inline-start: -10px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--read-more-accent);
+  cursor: pointer;
+}
+.read-more-toggle svg {
+  flex: none;
+}
+/* 넘침을 재기 전에는 자리만 잡아 두고 보이지 않게 한다. 포커스와 화면 읽기
+   도구에서도 빠진다. 넘치면 같은 자리에 나타나 긴 글의 배치가 밀리지 않는다. */
+.read-more-toggle[data-pending] {
+  visibility: hidden;
+}
+.read-more[data-expanded="true"] .read-more-toggle svg {
+  transform: rotate(180deg);
+}
+.read-more-toggle:focus-visible {
+  outline: 2px solid var(--read-more-focus);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .read-more-toggle:hover {
+    background: var(--read-more-hover);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .read-more-box {
+    transition: max-height 0.28s cubic-bezier(0.2, 0, 0, 1);
+  }
+  .read-more-box::after {
+    transition: opacity 0.2s ease;
+  }
+  .read-more-toggle svg {
+    transition: transform 0.2s ease;
+  }
+}
+/* 강제 색 모드에서는 흐림을 그릴 수 없으므로 다음 줄을 보이지 않게 자른다. */
+@media (forced-colors: active) {
+  .read-more[data-expanded="false"] .read-more-box {
+    max-height: var(--read-more-clip, calc(var(--read-more-lines) * 1lh));
+  }
+  .read-more-box::after {
+    display: none;
+  }
+  .read-more-toggle:hover {
+    outline: 1px solid ButtonText;
+  }
+}
+
+/* 데모 */
+.demo-surface.readmore-scene {
+  background: light-dark(#ecf0ea, #13161c);
+  padding: 20px 14px;
+  container-type: inline-size;
+}
+.readmore-card {
+  width: min(100%, 600px);
+  padding: 24px 22px 18px;
+  border-radius: 22px;
+  color: light-dark(#1b2330, #eef2f7);
+  background: light-dark(#fff, #22262d);
+  box-shadow:
+    0 12px 38px #1d3a240c,
+    0 2px 5px #1a2e1e05;
+  letter-spacing: -0.02em;
+}
+.readmore-eyebrow {
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: light-dark(#2e6b47, #8fd6aa);
+}
+.readmore-card h2 {
+  font-size: 22px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.readmore-lead {
+  margin: 4px 0 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: light-dark(#596476, #b0bac8);
+}
+.readmore-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.readmore-list > li {
+  padding: 14px 0 10px;
+  border-top: 1px solid light-dark(#e6e9ee, #353b45);
+}
+.readmore-list > li:first-child {
+  border-top: 0;
+}
+.readmore-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+.readmore-head h3 {
+  font-size: 15px;
+  font-weight: 700;
+}
+.readmore-head small {
+  font-size: 12px;
+  color: light-dark(#596476, #b0bac8);
+}
+.readmore-review .read-more {
+  --read-more-ink: light-dark(#323b4a, #d3dae4);
+  --read-more-bg: light-dark(#fff, #22262d);
+  /* 위로 스크롤하면 작성자 이름까지 보이게 한다. */
+  --read-more-scroll-margin: 56px;
+  font-size: 15px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.readmore-note {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: light-dark(#596476, #b0bac8);
+}
+@container (width < 360px) {
+  .readmore-card {
+    padding: 20px 16px 14px;
+    border-radius: 18px;
+  }
+}

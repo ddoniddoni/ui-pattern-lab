@@ -1,6 +1,9 @@
 import "server-only";
 import { metricCardGuide } from "@/patterns/metric-card/guide";
+import { periodMetricsGuide } from "@/patterns/period-metrics/guide";
 import { proportionBarGuide } from "@/patterns/proportion-bar/guide";
+import { donutChartGuide } from "@/patterns/donut-chart/guide";
+import { bulletChartGuide } from "@/patterns/bullet-chart/guide";
 import { rankedListGuide } from "@/patterns/ranked-list/guide";
 import { statusBadgeGuide } from "@/patterns/status-badge/guide";
 import { inlineNoticeGuide } from "@/patterns/inline-notice/guide";
@@ -30,6 +33,9 @@ import { selectionMenuGuide } from "@/patterns/selection-menu/guide";
 import { tooltipGuide } from "@/patterns/tooltip/guide";
 import { tabsGuide } from "@/patterns/tabs/guide";
 import { accordionGuide } from "@/patterns/accordion/guide";
+import { readMoreGuide } from "@/patterns/read-more/guide";
+import { expandableTableGuide } from "@/patterns/expandable-table/guide";
+import { advancedOptionsGuide } from "@/patterns/advanced-options/guide";
 import { carouselGuide } from "@/patterns/carousel/guide";
 import { selectGuide } from "@/patterns/select/guide";
 import { comboboxGuide } from "@/patterns/combobox/guide";
@@ -59,7 +65,10 @@ import { skeletonGuide } from "@/patterns/skeleton/guide";
 import { emptyStateGuide } from "@/patterns/empty-state/guide";
 import { copyButtonGuide } from "@/patterns/copy-button/guide";
 import { paginationGuide } from "@/patterns/pagination/guide";
+import { loadMoreListGuide } from "@/patterns/load-more-list/guide";
 import { breadcrumbGuide } from "@/patterns/breadcrumb/guide";
+import { bottomNavigationGuide } from "@/patterns/bottom-navigation/guide";
+import { collapsibleSidebarGuide } from "@/patterns/collapsible-sidebar/guide";
 import { treeViewGuide } from "@/patterns/tree-view/guide";
 import { tableOfContentsGuide } from "@/patterns/table-of-contents/guide";
 import { dataTableGuide } from "@/patterns/data-table/guide";
@@ -84,7 +93,10 @@ import type { ReadySlug } from "./index";
 import type { PatternGuide } from "./guide-types";
 export const guides = {
   "metric-card": metricCardGuide,
+  "period-metrics": periodMetricsGuide,
   "proportion-bar": proportionBarGuide,
+  "donut-chart": donutChartGuide,
+  "bullet-chart": bulletChartGuide,
   "ranked-list": rankedListGuide,
   "status-badge": statusBadgeGuide,
   "inline-notice": inlineNoticeGuide,
@@ -114,6 +126,9 @@ export const guides = {
   tooltip: tooltipGuide,
   tabs: tabsGuide,
   accordion: accordionGuide,
+  "read-more": readMoreGuide,
+  "expandable-table": expandableTableGuide,
+  "advanced-options": advancedOptionsGuide,
   carousel: carouselGuide,
   select: selectGuide,
   combobox: comboboxGuide,
@@ -143,7 +158,10 @@ export const guides = {
   "empty-state": emptyStateGuide,
   "copy-button": copyButtonGuide,
   pagination: paginationGuide,
+  "load-more-list": loadMoreListGuide,
   breadcrumb: breadcrumbGuide,
+  "bottom-navigation": bottomNavigationGuide,
+  "collapsible-sidebar": collapsibleSidebarGuide,
   "tree-view": treeViewGuide,
   "table-of-contents": tableOfContentsGuide,
   "data-table": dataTableGuide,

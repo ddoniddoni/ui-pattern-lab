@@ -1,0 +1,327 @@
+.period-metrics {
+  --pm-ink: light-dark(#1a2230, #f2f5f9);
+  --pm-muted: light-dark(#596476, #b0bac8);
+  --pm-line: light-dark(#e1e6ed, #363d48);
+  --pm-card: light-dark(#fff, #262b33);
+  --pm-track: light-dark(#e9edf2, #2a2f37);
+  --pm-track-line: light-dark(#cfd6df, #3d4450);
+  --pm-thumb: light-dark(#fff, #48505d);
+  --pm-thumb-line: light-dark(#a9b3c1, #6f7a8a);
+  --pm-focus: light-dark(#1c68d8, #82b6ff);
+  --pm-spark: light-dark(#3b6fb6, #8fb8f2);
+  --pm-spark-soft: light-dark(#3b6fb61a, #8fb8f224);
+  --pm-good: light-dark(#08704f, #7fe3bc);
+  --pm-good-bg: light-dark(#e2f4eb, #173a2d);
+  --pm-bad: light-dark(#b42318, #ffaba1);
+  --pm-bad-bg: light-dark(#fdebe9, #4a2421);
+  --pm-flat-bg: light-dark(#eef1f5, #2f353e);
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  color: var(--pm-ink);
+  container: period-metrics / inline-size;
+}
+.pm-head {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+}
+.pm-label {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+/* 칸 너비가 모두 같아 선택 표시를 순번만큼 옮긴다. 서버에서도 같은 자리다. */
+.pm-periods {
+  position: relative;
+  display: grid;
+  grid-auto-columns: minmax(64px, 1fr);
+  grid-auto-flow: column;
+  max-width: 100%;
+  padding: 3px;
+  border: 1px solid var(--pm-track-line);
+  border-radius: 12px;
+  background: var(--pm-track);
+}
+.pm-thumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc((100% - 6px) / var(--count));
+  transform: translateX(calc(var(--index) * 100%));
+  border: 1.5px solid var(--pm-thumb-line);
+  border-radius: 9px;
+  background: var(--pm-thumb);
+  box-shadow: 0 1px 3px light-dark(#0f1d3824, #0000004d);
+  pointer-events: none;
+}
+.pm-period {
+  position: relative;
+  z-index: 1;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--pm-muted);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+/* 선택은 색만이 아니라 굵은 글자와 흰 배경으로도 구분한다. */
+.pm-period[aria-checked="true"] {
+  font-weight: 750;
+  color: var(--pm-ink);
+}
+@media (hover: hover) {
+  .pm-period[aria-checked="false"]:hover {
+    color: var(--pm-ink);
+  }
+}
+.pm-period:focus-visible {
+  z-index: 2;
+  outline: 2px solid var(--pm-focus);
+  outline-offset: 1px;
+}
+.pm-basis {
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: var(--pm-muted);
+}
+.pm-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@container period-metrics (width >= 400px) {
+  .pm-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container period-metrics (width >= 720px) {
+  .pm-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.pm-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--pm-line);
+  border-radius: 16px;
+  background: var(--pm-card);
+}
+.pm-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 8px;
+}
+.pm-name {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: var(--pm-muted);
+}
+.pm-hint {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--pm-muted);
+}
+/* 숫자 글자 폭을 고정해 세어 가는 동안 글자가 좌우로 흔들리지 않게 한다. */
+.pm-value {
+  display: block;
+  font-size: 28px;
+  font-weight: 760;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.pm-change {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+}
+.pm-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 8px 2px 6px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  color: var(--pm-muted);
+  background: var(--pm-flat-bg);
+}
+.pm-badge svg {
+  flex: none;
+}
+.pm-change[data-tone="good"] .pm-badge {
+  color: var(--pm-good);
+  background: var(--pm-good-bg);
+}
+.pm-change[data-tone="bad"] .pm-badge {
+  color: var(--pm-bad);
+  background: var(--pm-bad-bg);
+}
+/* 문장 길이가 달라도 아래 추이 선이 들쭉날쭉하지 않게 두 줄을 잡아 둔다. */
+.pm-sentence {
+  min-height: 3em;
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: var(--pm-ink);
+}
+.pm-trend {
+  margin-top: auto;
+  padding-top: 4px;
+}
+.pm-spark {
+  position: relative;
+  height: 40px;
+  margin-right: 4px;
+}
+.pm-spark svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.pm-area {
+  fill: var(--pm-spark-soft);
+}
+.pm-line {
+  fill: none;
+  stroke: var(--pm-spark);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.pm-dot {
+  position: absolute;
+  top: var(--end);
+  left: 100%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: var(--pm-spark);
+  box-shadow: 0 0 0 2px var(--pm-card);
+}
+.pm-extremes {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.5;
+  word-break: keep-all;
+  font-variant-numeric: tabular-nums;
+  color: var(--pm-muted);
+}
+.pm-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pm-thumb {
+    transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .pm-period {
+    transition: color 160ms ease;
+  }
+  .period-metrics[data-redraw] .pm-spark svg {
+    animation: pm-draw 520ms cubic-bezier(0.3, 0.7, 0.3, 1);
+  }
+  .period-metrics[data-redraw] .pm-dot {
+    animation: pm-dot 520ms ease-out;
+  }
+}
+@keyframes pm-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+@keyframes pm-dot {
+  0%,
+  70% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+@media (forced-colors: active) {
+  .pm-period[aria-checked="true"] {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+.demo-surface.pm-scene {
+  background: light-dark(#e9efe8, #141814);
+  padding: 20px 14px;
+  container-type: inline-size;
+}
+.pm-panel {
+  display: grid;
+  gap: 16px;
+  width: min(100%, 960px);
+  padding: 24px;
+  border-radius: 24px;
+  color: light-dark(#1a2230, #f2f5f9);
+  background: light-dark(#f8faf7, #1d2126);
+  box-shadow:
+    0 12px 38px #13281a12,
+    0 2px 5px #13281a08;
+  letter-spacing: -0.02em;
+}
+.pm-intro {
+  display: grid;
+  gap: 2px;
+}
+.pm-eyebrow {
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: light-dark(#2f6b4f, #8fd3b0);
+}
+.pm-panel h2 {
+  font-size: 22px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.pm-lead {
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: light-dark(#596476, #b0bac8);
+}
+.pm-note {
+  font-size: 12px;
+  line-height: 1.5;
+  color: light-dark(#596476, #b0bac8);
+}
+@container (width < 400px) {
+  .pm-panel {
+    padding: 20px 14px;
+    border-radius: 20px;
+  }
+}

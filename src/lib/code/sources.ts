@@ -15,10 +15,27 @@ const sources = {
     "metric-card/demo.tsx",
     "metric-card/metric-card.css",
   ],
+  "period-metrics": [
+    "period-metrics/component.tsx",
+    "period-metrics/demo.tsx",
+    "period-metrics/period-metrics.css",
+    "period-metrics/booking-stats.ts",
+  ],
   "proportion-bar": [
     "proportion-bar/component.tsx",
     "proportion-bar/demo.tsx",
     "proportion-bar/proportion-bar.css",
+  ],
+  "donut-chart": [
+    "donut-chart/component.tsx",
+    "donut-chart/demo.tsx",
+    "donut-chart/donut-chart.css",
+    "donut-chart/donut-geometry.ts",
+  ],
+  "bullet-chart": [
+    "bullet-chart/component.tsx",
+    "bullet-chart/demo.tsx",
+    "bullet-chart/bullet-chart.css",
   ],
   "ranked-list": [
     "ranked-list/component.tsx",
@@ -156,6 +173,23 @@ const sources = {
   ],
   tabs: ["tabs/component.tsx", "tabs/demo.tsx"],
   accordion: ["accordion/component.tsx", "accordion/demo.tsx"],
+  "read-more": [
+    "read-more/component.tsx",
+    "read-more/demo.tsx",
+    "read-more/read-more.css",
+    "read-more/visible-lines.ts",
+  ],
+  "expandable-table": [
+    "expandable-table/component.tsx",
+    "expandable-table/demo.tsx",
+    "expandable-table/expandable-table.css",
+  ],
+  "advanced-options": [
+    "advanced-options/component.tsx",
+    "advanced-options/demo.tsx",
+    "advanced-options/advanced-options.css",
+    "advanced-options/business-card.ts",
+  ],
   carousel: [
     "carousel/component.tsx",
     "carousel/demo.tsx",
@@ -269,7 +303,22 @@ const sources = {
   "empty-state": ["empty-state/component.tsx", "empty-state/demo.tsx"],
   "copy-button": ["copy-button/component.tsx", "copy-button/demo.tsx"],
   pagination: ["pagination/component.tsx", "pagination/demo.tsx"],
+  "load-more-list": [
+    "load-more-list/component.tsx",
+    "load-more-list/demo.tsx",
+    "load-more-list/load-more-list.css",
+  ],
   breadcrumb: ["breadcrumb/component.tsx", "breadcrumb/demo.tsx"],
+  "bottom-navigation": [
+    "bottom-navigation/component.tsx",
+    "bottom-navigation/demo.tsx",
+    "bottom-navigation/bottom-navigation.css",
+  ],
+  "collapsible-sidebar": [
+    "collapsible-sidebar/component.tsx",
+    "collapsible-sidebar/demo.tsx",
+    "collapsible-sidebar/collapsible-sidebar.css",
+  ],
   "tree-view": [
     "tree-view/component.tsx",
     "tree-view/demo.tsx",
