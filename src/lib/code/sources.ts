@@ -122,6 +122,16 @@ const sources = {
     "use-popup-placement.ts",
   ],
   "text-field": ["text-field/component.tsx", "text-field/demo.tsx"],
+  "username-field": [
+    "username-field/component.tsx",
+    "username-field/demo.tsx",
+    "username-field/username-field.css",
+  ],
+  "password-field": [
+    "password-field/component.tsx",
+    "password-field/demo.tsx",
+    "password-field/password-field.css",
+  ],
   "amount-input": [
     "amount-input/component.tsx",
     "amount-input/demo.tsx",

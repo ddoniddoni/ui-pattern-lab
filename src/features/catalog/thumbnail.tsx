@@ -53,6 +53,12 @@ const scenes = {
     () => import("@/patterns/date-range-picker/thumbnail"),
   ),
   "text-field": dynamic(() => import("@/patterns/text-field/thumbnail")),
+  "username-field": dynamic(
+    () => import("@/patterns/username-field/thumbnail"),
+  ),
+  "password-field": dynamic(
+    () => import("@/patterns/password-field/thumbnail"),
+  ),
   "amount-input": dynamic(() => import("@/patterns/amount-input/thumbnail")),
   "form-validation": dynamic(
     () => import("@/patterns/form-validation/thumbnail"),
