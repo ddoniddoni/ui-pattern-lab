@@ -87,6 +87,11 @@ const sources = {
   ],
   "modal-dialog": ["modal-dialog/component.tsx", "modal-dialog/demo.tsx"],
   drawer: ["drawer/component.tsx", "drawer/demo.tsx"],
+  "command-palette": [
+    "command-palette/component.tsx",
+    "command-palette/demo.tsx",
+    "command-palette/command-palette.css",
+  ],
   "snap-bottom-sheet": [
     "snap-bottom-sheet/component.tsx",
     "snap-bottom-sheet/demo.tsx",
@@ -110,6 +115,11 @@ const sources = {
   ],
   tabs: ["tabs/component.tsx", "tabs/demo.tsx"],
   accordion: ["accordion/component.tsx", "accordion/demo.tsx"],
+  carousel: [
+    "carousel/component.tsx",
+    "carousel/demo.tsx",
+    "carousel/carousel.css",
+  ],
   select: ["select/component.tsx", "select/demo.tsx"],
   "date-range-picker": [
     "date-range-picker/component.tsx",
@@ -131,6 +141,37 @@ const sources = {
     "password-field/component.tsx",
     "password-field/demo.tsx",
     "password-field/password-field.css",
+  ],
+  "otp-input": [
+    "otp-input/component.tsx",
+    "otp-input/demo.tsx",
+    "otp-input/otp-input.css",
+  ],
+  "phone-input": [
+    "phone-input/component.tsx",
+    "phone-input/demo.tsx",
+    "phone-input/phone-input.css",
+  ],
+  "email-input": [
+    "email-input/component.tsx",
+    "email-input/demo.tsx",
+    "email-input/email-input.css",
+    "use-popup-placement.ts",
+  ],
+  "tag-input": [
+    "tag-input/component.tsx",
+    "tag-input/demo.tsx",
+    "tag-input/tag-input.css",
+  ],
+  "star-rating": [
+    "star-rating/component.tsx",
+    "star-rating/demo.tsx",
+    "star-rating/star-rating.css",
+  ],
+  "segmented-control": [
+    "segmented-control/component.tsx",
+    "segmented-control/demo.tsx",
+    "segmented-control/segmented-control.css",
   ],
   "amount-input": [
     "amount-input/component.tsx",
@@ -159,6 +200,11 @@ const sources = {
   "copy-button": ["copy-button/component.tsx", "copy-button/demo.tsx"],
   pagination: ["pagination/component.tsx", "pagination/demo.tsx"],
   breadcrumb: ["breadcrumb/component.tsx", "breadcrumb/demo.tsx"],
+  "tree-view": [
+    "tree-view/component.tsx",
+    "tree-view/demo.tsx",
+    "tree-view/tree-view.css",
+  ],
   "data-table": ["data-table/component.tsx", "data-table/demo.tsx"],
   "reorderable-list": [
     "reorderable-list/component.tsx",

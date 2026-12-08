@@ -1,0 +1,283 @@
+.otp-field {
+  --field-ink: light-dark(#1b2330, #eef2f7);
+  --field-muted: light-dark(#596476, #b0bac8);
+  --field-line: light-dark(#a9b3c1, #5d6878);
+  --field-focus: light-dark(#1c68d8, #82b6ff);
+  --field-error: light-dark(#bf3527, #ff9d90);
+  --field-bg: light-dark(#fff, #191d23);
+  --field-filled: light-dark(#f4f6f9, #20252c);
+  display: grid;
+  gap: 6px;
+  color: var(--field-ink);
+}
+.otp-field label {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+.otp-input {
+  position: relative;
+  width: min(100%, calc(var(--otp-length) * 52px));
+}
+.otp-cells {
+  display: grid;
+  grid-template-columns: repeat(var(--otp-length), minmax(0, 1fr));
+  gap: clamp(4px, 2cqw, 8px);
+}
+.otp-cells span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 56px;
+  border: 1.5px solid var(--field-line);
+  border-radius: 10px;
+  background: var(--field-bg);
+  font-size: 24px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+.otp-cells span[data-filled] {
+  border-color: var(--field-ink);
+  background: var(--field-filled);
+}
+.otp-cells span[data-active] {
+  border-color: var(--field-focus);
+  outline: 2px solid var(--field-focus);
+  outline-offset: 1px;
+}
+/* 빈 칸에서 다음 숫자가 들어갈 위치를 보여 주는 커서 */
+.otp-cells span[data-active]:empty::after {
+  content: "";
+  width: 2px;
+  height: 26px;
+  border-radius: 1px;
+  background: var(--field-focus);
+}
+.otp-field[data-invalid] .otp-cells span {
+  border-color: var(--field-error);
+}
+.otp-input[data-readonly] .otp-cells span {
+  border-style: dashed;
+  color: var(--field-muted);
+}
+/* 실제 입력란은 칸 위에 투명하게 겹쳐 두고 칸 모양으로만 값을 보여 준다. */
+.otp-input input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+  font-size: 16px;
+  cursor: text;
+}
+.otp-input input::selection {
+  background: transparent;
+}
+.otp-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 21px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: var(--field-muted);
+}
+.otp-message svg {
+  flex: none;
+  margin-top: 2px;
+}
+.otp-message[data-tone="error"] {
+  color: var(--field-error);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .otp-cells span[data-active]:empty::after {
+    animation: otp-caret 1s steps(1) infinite;
+  }
+}
+@keyframes otp-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+.demo-surface.otp-scene {
+  background: light-dark(#eef1f8, #13161c);
+  padding: 20px 14px;
+  container-type: inline-size;
+}
+.otp-card {
+  width: min(100%, 400px);
+  padding: 26px 22px 22px;
+  border-radius: 22px;
+  color: light-dark(#1b2330, #eef2f7);
+  background: light-dark(#fff, #22262d);
+  box-shadow:
+    0 12px 38px #0d25480c,
+    0 2px 5px #122e4e05;
+  letter-spacing: -0.02em;
+}
+.otp-eyebrow {
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: light-dark(#2e5bb8, #9dbcff);
+}
+.otp-card h2 {
+  font-size: 22px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.otp-lead {
+  margin: 4px 0 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: light-dark(#596476, #b0bac8);
+}
+.otp-lead b {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: light-dark(#1b2330, #eef2f7);
+}
+.otp-sms {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border-radius: 14px 14px 14px 4px;
+  background: light-dark(#eef2f6, #2d333c);
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.otp-sms figcaption {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 650;
+  color: light-dark(#596476, #b0bac8);
+}
+.otp-sms strong {
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+.otp-card form {
+  display: grid;
+  gap: 12px;
+}
+.otp-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.otp-timer {
+  color: light-dark(#596476, #b0bac8);
+}
+.otp-timer time {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: light-dark(#1b2330, #eef2f7);
+}
+.otp-timer[data-expired] time {
+  color: light-dark(#bf3527, #ff9d90);
+}
+.otp-resend {
+  min-height: 44px;
+  padding: 0 4px;
+  font: inherit;
+  font-weight: 650;
+  color: light-dark(#2e5bb8, #9dbcff);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.otp-resend:disabled {
+  color: light-dark(#7a8494, #8b95a3);
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+.otp-submit,
+.otp-done button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 700;
+}
+.otp-submit {
+  width: 100%;
+  color: light-dark(#fff, #0f1d38);
+  background: light-dark(#2e5bb8, #9dbcff);
+}
+.otp-submit:disabled {
+  color: light-dark(#7a8494, #8b95a3);
+  background: light-dark(#e4e8ee, #2d333c);
+}
+.otp-note {
+  display: block;
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: light-dark(#596476, #b0bac8);
+}
+.otp-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.otp-done {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+.otp-done:focus-visible,
+.otp-done button:focus-visible,
+.otp-resend:focus-visible,
+.otp-submit:focus-visible {
+  outline: 2px solid light-dark(#1c68d8, #82b6ff);
+  outline-offset: 2px;
+}
+.otp-done > svg {
+  color: light-dark(#087557, #74e4bb);
+}
+.otp-done small {
+  font-size: 13px;
+  color: light-dark(#596476, #b0bac8);
+}
+.otp-done button {
+  margin-top: 6px;
+  padding: 0 14px;
+  color: light-dark(#1b2330, #eef2f7);
+  background: light-dark(#eef2f6, #2d333c);
+}
+@container (width < 330px) {
+  .otp-card {
+    padding: 20px 16px 16px;
+    border-radius: 18px;
+  }
+  .otp-cells span {
+    height: 48px;
+    font-size: 20px;
+  }
+}

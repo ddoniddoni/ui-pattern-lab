@@ -1,0 +1,303 @@
+.segment-field {
+  --segment-ink: light-dark(#1b2330, #eef2f7);
+  --segment-muted: light-dark(#596476, #b0bac8);
+  --segment-track: light-dark(#e9edf2, #2a2f37);
+  --segment-line: light-dark(#cfd6df, #3d4450);
+  --segment-thumb: light-dark(#fff, #48505d);
+  --segment-thumb-line: light-dark(#a9b3c1, #6f7a8a);
+  --segment-focus: light-dark(#1c68d8, #82b6ff);
+  --segment-height: 44px;
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  min-width: 0;
+  color: var(--segment-ink);
+}
+.segment-field[data-size="large"] {
+  --segment-height: 52px;
+}
+.segment-label {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+.segment-track {
+  position: relative;
+  display: flex;
+  width: max-content;
+  max-width: 100%;
+  padding: 3px;
+  border: 1px solid var(--segment-line);
+  border-radius: 12px;
+  background: var(--segment-track);
+}
+.segment-item {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: var(--segment-height);
+  padding: 0 16px;
+  border: 1.5px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 550;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: var(--segment-muted);
+  cursor: pointer;
+}
+.segment-item svg {
+  flex: none;
+}
+/* 선택은 색만이 아니라 굵은 글자와 흰 배경으로도 구분한다. */
+.segment-item[aria-checked="true"] {
+  font-weight: 700;
+  color: var(--segment-ink);
+}
+@media (hover: hover) {
+  .segment-item[aria-checked="false"]:hover {
+    color: var(--segment-ink);
+  }
+}
+.segment-item:focus-visible {
+  z-index: 2;
+  outline: 2px solid var(--segment-focus);
+  outline-offset: 1px;
+}
+/* 굵기가 바뀌어도 항목 너비가 흔들리지 않도록 굵은 글자 너비를 미리 잡아 둔다. */
+.segment-text {
+  display: inline-grid;
+}
+.segment-text::after {
+  content: attr(data-text);
+  content: attr(data-text) / "";
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: 700;
+}
+.segment-indicator {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  display: none;
+  width: var(--segment-w);
+  transform: translateX(var(--segment-x));
+  border: 1.5px solid var(--segment-thumb-line);
+  border-radius: 9px;
+  background: var(--segment-thumb);
+  box-shadow: 0 1px 3px light-dark(#0f1d3824, #0000004d);
+  pointer-events: none;
+}
+.segment-track[data-placed] .segment-indicator {
+  display: block;
+}
+/* 자리를 재기 전에는 선택한 항목 자체에 배경을 칠해 둔다. */
+.segment-track:not([data-placed]) .segment-item[aria-checked="true"] {
+  border-color: var(--segment-thumb-line);
+  background: var(--segment-thumb);
+}
+/* 문구가 들어갈 자리가 없으면 글자를 줄이거나 자르지 않고 아이콘만 남긴다. */
+.segment-field[data-compact] > .segment-track .segment-item[data-icon] {
+  padding-inline: 13px;
+}
+.segment-field[data-compact]
+  > .segment-track
+  .segment-item[data-icon]
+  .segment-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* 모든 문구를 펼쳤을 때의 너비를 재는 숨긴 사본. 넘쳐도 화면을 밀지 않게 잘라 둔다. */
+.segment-measure {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+.segment-measure .segment-track {
+  max-width: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .segment-indicator {
+    transition:
+      transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      width 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .segment-item {
+    transition: color 160ms ease;
+  }
+}
+@media (forced-colors: active) {
+  .segment-item[aria-checked="true"] {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+.demo-surface.segment-scene {
+  background: light-dark(#f1efe9, #15161a);
+  padding: 20px 14px;
+  container-type: inline-size;
+}
+.segment-card {
+  display: grid;
+  gap: 16px;
+  width: min(100%, 420px);
+  padding: 26px 22px 22px;
+  border-radius: 22px;
+  color: light-dark(#1b2330, #eef2f7);
+  background: light-dark(#fff, #22262d);
+  box-shadow:
+    0 12px 38px #2a20100f,
+    0 2px 5px #2a201006;
+  letter-spacing: -0.02em;
+}
+.segment-head {
+  display: grid;
+  gap: 2px;
+}
+.segment-eyebrow {
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: light-dark(#9a4a12, #f2b283);
+}
+.segment-card h2 {
+  font-size: 22px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.segment-lead {
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: light-dark(#596476, #b0bac8);
+}
+.segment-lead b {
+  font-weight: 650;
+  color: light-dark(#1b2330, #eef2f7);
+}
+.segment-preview {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 14px;
+  border-radius: 14px;
+  background: light-dark(#f6f4ef, #2a2d33);
+}
+.segment-preview svg {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  margin-inline: auto;
+  --sheet: light-dark(#fff, #3a3f48);
+  --sheet-line: light-dark(#3b4658, #c3ccd8);
+  --ink-line: light-dark(#a9b3c1, #7d8796);
+  --accent: light-dark(#c1611f, #f2b283);
+  color: light-dark(#596476, #b0bac8);
+}
+.segment-preview .sheet {
+  fill: var(--sheet);
+  stroke: var(--sheet-line);
+  stroke-width: 1.5;
+}
+.segment-preview .sheet-blank {
+  fill: none;
+  stroke: var(--ink-line);
+  stroke-dasharray: 4 3;
+}
+.segment-preview .text-line {
+  stroke: var(--ink-line);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.segment-preview .title-line {
+  stroke: var(--accent);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.segment-preview .staple {
+  fill: var(--sheet-line);
+}
+.segment-preview text {
+  fill: currentColor;
+  font-size: 11px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+.segment-preview figcaption {
+  font-size: 14px;
+  line-height: 1.55;
+  word-break: keep-all;
+  color: light-dark(#454f5f, #c6cfdb);
+}
+.segment-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+  padding-top: 14px;
+  border-top: 1px solid light-dark(#e3e6eb, #353a43);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.segment-price span {
+  color: light-dark(#596476, #b0bac8);
+}
+.segment-price strong {
+  font-size: 24px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.segment-breakdown {
+  margin-top: -10px;
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: keep-all;
+  font-variant-numeric: tabular-nums;
+  color: light-dark(#596476, #b0bac8);
+}
+.segment-note {
+  font-size: 13px;
+  line-height: 1.5;
+  color: light-dark(#596476, #b0bac8);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .segment-preview svg {
+    animation: segment-preview-in 260ms ease-out;
+  }
+}
+@keyframes segment-preview-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@container (width < 330px) {
+  .segment-card {
+    padding: 20px 16px 16px;
+    border-radius: 18px;
+  }
+}

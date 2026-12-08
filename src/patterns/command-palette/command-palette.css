@@ -1,0 +1,443 @@
+.command-layer {
+  --command-ink: light-dark(#23262d, #eef1f5);
+  --command-muted: light-dark(#5b626e, #b3bac6);
+  --command-line: light-dark(#dcd6ca, #3d434d);
+  --command-bg: light-dark(#fffdf8, #1f2228);
+  --command-active: light-dark(#e8f0f8, #2a3a4c);
+  --command-accent: light-dark(#1d5a86, #8cc8f0);
+  --command-focus: light-dark(#1c68d8, #82b6ff);
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  align-items: start;
+  padding: clamp(12px, 7cqw, 56px) 12px 12px;
+  color: var(--command-ink);
+  letter-spacing: -0.02em;
+}
+.command-scrim {
+  position: absolute;
+  inset: 0;
+  background: light-dark(#2a24183d, #0000008c);
+}
+.command-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 520px);
+  max-height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--command-line);
+  border-radius: 16px;
+  background: var(--command-bg);
+  box-shadow:
+    0 20px 50px #1a14082e,
+    0 2px 6px #1a140814;
+}
+.command-panel:focus {
+  outline: none;
+}
+.command-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px 4px 14px;
+  border-bottom: 1px solid var(--command-line);
+  color: var(--command-muted);
+}
+/* 검색어 입력에 포커스가 있을 때 아래 선을 굵게 바꿔 위치를 보여 준다. */
+.command-search:has(input:focus) {
+  border-bottom-color: var(--command-focus);
+  box-shadow: inset 0 -2px 0 var(--command-focus);
+}
+.command-search input {
+  flex: 1;
+  min-width: 0;
+  min-height: 52px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  font-size: 16px;
+  color: var(--command-ink);
+}
+.command-search input::placeholder {
+  color: var(--command-muted);
+}
+.command-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  color: var(--command-muted);
+}
+.command-close:hover {
+  background: var(--command-active);
+}
+.command-close:focus-visible {
+  outline: 2px solid var(--command-focus);
+  outline-offset: -2px;
+}
+.command-list {
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: 340px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 6px 6px;
+}
+.command-list:empty {
+  display: none;
+}
+.command-group-title {
+  padding: 10px 10px 4px;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: var(--command-muted);
+}
+.command-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 15px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+/* 색만으로 구분하지 않도록 고른 줄에는 왼쪽 막대도 함께 그린다. */
+.command-option[aria-selected="true"] {
+  background: var(--command-active);
+  box-shadow: inset 3px 0 0 var(--command-accent);
+}
+.command-label {
+  flex: 1;
+  min-width: 0;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.command-label b {
+  font-weight: 800;
+  color: var(--command-accent);
+}
+.command-group-name {
+  flex: none;
+  font-size: 12px;
+  color: var(--command-muted);
+}
+.command-layer kbd {
+  flex: none;
+  min-width: 24px;
+  padding: 1px 6px;
+  border: 1px solid var(--command-line);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--command-muted);
+  background: light-dark(#f6f3ec, #2a2e35);
+}
+.command-empty {
+  display: grid;
+  gap: 4px;
+  padding: 28px 16px;
+  text-align: center;
+  word-break: keep-all;
+}
+.command-empty p {
+  font-size: 15px;
+  font-weight: 700;
+}
+.command-empty small {
+  font-size: 13px;
+  color: var(--command-muted);
+}
+.command-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 8px 14px;
+  border-top: 1px solid var(--command-line);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--command-muted);
+}
+.command-count {
+  font-weight: 650;
+}
+.command-keys {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.command-keys kbd {
+  min-width: 0;
+  padding: 0 5px;
+}
+.command-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@container (width < 420px) {
+  .command-layer {
+    padding: 10px 8px 8px;
+  }
+  .command-keys {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .command-scrim {
+    animation: command-fade 160ms ease-out;
+  }
+  .command-panel {
+    animation: command-in 180ms cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+}
+@keyframes command-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes command-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+}
+
+.demo-surface.palette-scene {
+  position: relative;
+  isolation: isolate;
+  padding: 20px 14px;
+  background: light-dark(#f1ece2, #14161a);
+  container-type: inline-size;
+}
+/* 데모 테마 바꾸기 명령은 이 장면의 색 구성만 바꾸고 사이트 설정은 건드리지 않는다. */
+.palette-scene[data-scheme="light"] {
+  color-scheme: light;
+}
+.palette-scene[data-scheme="dark"] {
+  color-scheme: dark;
+}
+.palette-scene:focus {
+  outline: none;
+}
+.palette-scene:focus-visible {
+  outline: 2px solid light-dark(#1c68d8, #82b6ff);
+  outline-offset: -4px;
+}
+.palette-board {
+  --board-ink: light-dark(#23262d, #eef1f5);
+  --board-muted: light-dark(#5b626e, #b3bac6);
+  --board-line: light-dark(#dcd6ca, #3d434d);
+  --board-focus: light-dark(#1c68d8, #82b6ff);
+  display: grid;
+  gap: 14px;
+  width: min(100%, 560px);
+  padding: 22px 20px 20px;
+  border-radius: 20px;
+  color: var(--board-ink);
+  background: light-dark(#fffdf8, #22252b);
+  box-shadow:
+    0 12px 38px #2a20100f,
+    0 2px 5px #2a201008;
+  letter-spacing: -0.02em;
+}
+.palette-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.palette-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: light-dark(#1d5a86, #8cc8f0);
+}
+.palette-head h2 {
+  font-size: 22px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.palette-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 8px 0 14px;
+  border: 1px solid var(--board-line);
+  border-radius: 10px;
+  background: light-dark(#f6f3ec, #2a2e35);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--board-ink);
+}
+.palette-open:hover {
+  border-color: var(--board-muted);
+}
+.palette-open kbd {
+  padding: 1px 6px;
+  border: 1px solid var(--board-line);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--board-muted);
+  background: light-dark(#fff, #1f2228);
+}
+.palette-field {
+  display: grid;
+  gap: 6px;
+}
+.palette-field label {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+.palette-field input {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1.5px solid light-dark(#a9b0ba, #5d6878);
+  border-radius: 10px;
+  background: light-dark(#fff, #191c21);
+  font: inherit;
+  font-size: 16px;
+  color: var(--board-ink);
+}
+.palette-field input::placeholder {
+  color: var(--board-muted);
+}
+.palette-open:focus-visible,
+.palette-field input:focus-visible {
+  outline: 2px solid var(--board-focus);
+  outline-offset: 2px;
+}
+.palette-message {
+  min-height: 21px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: light-dark(#f3efe4, #2a2d33);
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.palette-orders {
+  display: grid;
+  gap: 8px;
+}
+.palette-orders li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "no title badge"
+    "no detail badge";
+  align-items: center;
+  column-gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--board-line);
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.palette-orders[data-view="cards"] {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+.palette-orders[data-view="cards"] li {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "no"
+    "title"
+    "detail"
+    "badge";
+  align-items: start;
+  justify-items: start;
+  row-gap: 2px;
+  padding: 12px;
+}
+.palette-orders[data-view="cards"] .palette-badge {
+  margin-top: 8px;
+}
+.palette-order-no {
+  grid-area: no;
+  font-size: 12px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: var(--board-muted);
+}
+.palette-orders strong {
+  grid-area: title;
+  font-weight: 700;
+  word-break: keep-all;
+}
+.palette-order-detail {
+  grid-area: detail;
+  font-size: 13px;
+  color: var(--board-muted);
+}
+.palette-badge {
+  grid-area: badge;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: light-dark(#5a4a12, #f1d98a);
+  background: light-dark(#fbefc4, #3c3420);
+}
+.palette-badge[data-status="printing"] {
+  color: light-dark(#14507a, #a8d6f5);
+  background: light-dark(#dcecf8, #1f3448);
+}
+.palette-badge[data-status="done"] {
+  color: light-dark(#17603f, #9ee2bd);
+  background: light-dark(#dcf2e5, #1d3a2b);
+}
+.palette-none,
+.palette-note {
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: var(--board-muted);
+}
+.palette-none {
+  padding: 16px 0;
+  text-align: center;
+}
+@container (width < 400px) {
+  .palette-board {
+    padding: 18px 14px 16px;
+    border-radius: 16px;
+  }
+  .palette-orders li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "no badge"
+      "title title"
+      "detail detail";
+  }
+  .palette-orders[data-view="cards"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
