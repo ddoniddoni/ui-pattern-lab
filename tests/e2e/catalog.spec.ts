@@ -109,7 +109,10 @@ test("모바일 직접 주소에서 빈 결과를 복구하고 입력 중 히스
   await expect(input).toHaveValue("대화상자");
   await page.getByRole("button", { name: "전체 분류에서 보기" }).click();
   await expect(
-    page.locator("article mark").filter({ hasText: "대화상자" }),
+    page
+      .locator("article", { hasText: "Modal dialog" })
+      .locator("mark")
+      .filter({ hasText: "대화상자" }),
   ).toBeVisible();
   await expect
     .poll(() => new URL(page.url()).searchParams.has("category"))

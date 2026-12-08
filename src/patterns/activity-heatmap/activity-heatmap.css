@@ -1,0 +1,351 @@
+.heatmap {
+  --heatmap-ink: light-dark(#1b2330, #eef2f7);
+  --heatmap-muted: light-dark(#596476, #b0bac8);
+  --heatmap-focus: light-dark(#1c68d8, #82b6ff);
+  --heatmap-soft: light-dark(#f1f4f8, #2b3038);
+  --heatmap-line: light-dark(#bcc5d1, #4f5968);
+  --heatmap-0: light-dark(#f4f6f9, #1b1f25);
+  --heatmap-1: light-dark(#c8ebdb, #1f4b3e);
+  --heatmap-2: light-dark(#80cfac, #2a7b5f);
+  --heatmap-3: light-dark(#2ca479, #46b58b);
+  --heatmap-4: light-dark(#0b6a4f, #9de9c7);
+  --heatmap-label: 22px;
+  --heatmap-gap: 3px;
+  width: 100%;
+  min-width: 0;
+  color: var(--heatmap-ink);
+  font-variant-numeric: tabular-nums;
+}
+/* 기간 글이 줄바꿈되어도 넘기기 버튼이 제자리에 있도록 위에 붙인다. */
+.heatmap-period {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.heatmap-period p {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  min-width: 0;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.45;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+.heatmap[data-compact] .heatmap-period p {
+  text-align: center;
+}
+.heatmap-page {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  color: var(--heatmap-ink);
+  background: var(--heatmap-soft);
+}
+.heatmap-page[aria-disabled="true"] {
+  color: light-dark(#a3acb9, #66707e);
+  cursor: default;
+}
+.heatmap-page:focus-visible {
+  outline: 2px solid var(--heatmap-focus);
+  outline-offset: 2px;
+}
+.heatmap-body {
+  display: grid;
+  gap: 4px;
+}
+.heatmap[data-compact] .heatmap-body {
+  width: 100%;
+  max-width: calc(var(--heatmap-label) + var(--heatmap-weeks) * 40px);
+  margin-inline: auto;
+}
+.heatmap-months,
+.heatmap-row {
+  display: grid;
+  grid-template-columns:
+    var(--heatmap-label)
+    repeat(var(--heatmap-weeks), minmax(0, 1fr));
+  gap: var(--heatmap-gap);
+}
+.heatmap-months {
+  height: 17px;
+  overflow: hidden;
+  font-size: 11px;
+  line-height: 17px;
+  color: var(--heatmap-muted);
+}
+.heatmap-months span {
+  grid-row: 1;
+  white-space: nowrap;
+}
+.heatmap-grid {
+  display: grid;
+  gap: var(--heatmap-gap);
+}
+.heatmap-weekday {
+  display: flex;
+  align-items: center;
+  font-size: 11px;
+  line-height: 1;
+  color: var(--heatmap-muted);
+}
+/* 칸이 작은 1년 보기에서는 월, 수, 금만 적는다. */
+.heatmap:not([data-compact]) .heatmap-weekday[data-minor] span {
+  visibility: hidden;
+}
+.heatmap-cell {
+  min-width: 0;
+}
+.heatmap-cell button {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: var(--heatmap-0);
+  touch-action: manipulation;
+  cursor: pointer;
+}
+/* 0인 날도 칸이 있다는 것을 테두리로 보여 준다. */
+.heatmap-cell button[data-level="0"] {
+  box-shadow: inset 0 0 0 1px var(--heatmap-line);
+}
+.heatmap :is(.heatmap-cell button, .heatmap-legend span)[data-level="1"] {
+  background: var(--heatmap-1);
+}
+.heatmap :is(.heatmap-cell button, .heatmap-legend span)[data-level="2"] {
+  background: var(--heatmap-2);
+}
+.heatmap :is(.heatmap-cell button, .heatmap-legend span)[data-level="3"] {
+  background: var(--heatmap-3);
+}
+.heatmap :is(.heatmap-cell button, .heatmap-legend span)[data-level="4"] {
+  background: var(--heatmap-4);
+}
+.heatmap-cell button[data-preview] {
+  z-index: 1;
+  outline: 2px dashed var(--heatmap-muted);
+  outline-offset: 1px;
+}
+.heatmap-cell[aria-selected="true"] button {
+  z-index: 2;
+  outline: 2px solid var(--heatmap-ink);
+  outline-offset: 1px;
+}
+.heatmap-cell button:focus-visible {
+  z-index: 3;
+  outline: 3px solid var(--heatmap-focus);
+  outline-offset: 1px;
+}
+.heatmap-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin-top: 14px;
+}
+/* 미리보기 표시와 두 줄 높이를 미리 잡아 마우스를 올려도 아래가 밀리지 않는다. */
+.heatmap-detail {
+  display: flex;
+  flex: 1 1 240px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  min-height: 3em;
+  font-size: 15px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.heatmap-detail strong {
+  font-weight: 700;
+}
+.heatmap-detail-count {
+  font-weight: 650;
+  color: light-dark(#0b6a4f, #9de9c7);
+}
+.heatmap-detail-tag {
+  order: 3;
+  padding: 0 7px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--heatmap-muted);
+  background: var(--heatmap-soft);
+  visibility: hidden;
+}
+.heatmap-detail[data-preview] .heatmap-detail-tag {
+  visibility: visible;
+}
+.heatmap-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--heatmap-muted);
+}
+.heatmap-legend li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.heatmap-legend span {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--heatmap-0);
+}
+.heatmap-legend span[data-level="0"] {
+  box-shadow: inset 0 0 0 1px var(--heatmap-line);
+}
+.heatmap-hint {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: var(--heatmap-muted);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .heatmap-cell button {
+    transition:
+      outline-offset 120ms ease-out,
+      background-color 160ms ease-out;
+  }
+}
+
+.demo-surface.heatmap-scene {
+  background: light-dark(#eef3f1, #12171a);
+  padding: 20px 14px;
+  container-type: inline-size;
+}
+.heatmap-card {
+  width: min(100%, 900px);
+  padding: 24px 22px 20px;
+  border-radius: 22px;
+  color: light-dark(#1b2330, #eef2f7);
+  background: light-dark(#fff, #22262d);
+  box-shadow:
+    0 12px 38px #0d25480c,
+    0 2px 5px #122e4e05;
+  letter-spacing: -0.02em;
+}
+.heatmap-eyebrow {
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: light-dark(#0b6a4f, #9de9c7);
+}
+.heatmap-card h2 {
+  font-size: 22px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.heatmap-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 8px;
+  margin: 14px 0 16px;
+}
+.heatmap-summary div {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: light-dark(#f3f6f8, #2b3038);
+}
+.heatmap-summary dt {
+  font-size: 13px;
+  line-height: 1.5;
+  color: light-dark(#596476, #b0bac8);
+}
+.heatmap-summary dd {
+  margin: 2px 0 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+  word-break: keep-all;
+  font-variant-numeric: tabular-nums;
+}
+.heatmap-summary small {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: light-dark(#596476, #b0bac8);
+}
+.heatmap-table {
+  margin-top: 14px;
+  border-top: 1px solid light-dark(#e2e7ee, #363d48);
+}
+.heatmap-table summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  color: light-dark(#3d4757, #d2d9e3);
+}
+.heatmap-table summary:focus-visible {
+  outline: 2px solid light-dark(#1c68d8, #82b6ff);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.heatmap-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.heatmap-table th,
+.heatmap-table td {
+  padding: 7px 4px;
+  text-align: left;
+  border-bottom: 1px solid light-dark(#edf1f5, #2f353e);
+}
+.heatmap-table thead th {
+  font-size: 13px;
+  font-weight: 650;
+  color: light-dark(#596476, #b0bac8);
+}
+.heatmap-table tbody th {
+  font-weight: 500;
+}
+.heatmap-table :is(td, thead th):not(:first-child) {
+  text-align: right;
+}
+.heatmap-note {
+  display: block;
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: light-dark(#596476, #b0bac8);
+}
+@container (width < 400px) {
+  .heatmap-card {
+    padding: 20px 14px 16px;
+    border-radius: 18px;
+  }
+  .heatmap {
+    --heatmap-label: 18px;
+    --heatmap-gap: 2px;
+  }
+}
+.heatmap-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -139,9 +139,7 @@ export function matchCommand(
   if (!typed.length) return { tier: 0, score: 0, indices: [] };
   const byLabel = matchText(command.label, typed);
   if (byLabel) return byLabel;
-  const keyword = command.keywords?.findIndex((word) =>
-    matchText(word, typed),
-  );
+  const keyword = command.keywords?.findIndex((word) => matchText(word, typed));
   if (keyword === undefined || keyword < 0) return undefined;
   return { tier: 3, score: keyword, indices: [] };
 }
@@ -191,9 +189,7 @@ function sectionsFor(
         command,
         indices: match.indices,
       }));
-    return items.length
-      ? [{ title: "검색 결과", items, showGroup: true }]
-      : [];
+    return items.length ? [{ title: "검색 결과", items, showGroup: true }] : [];
   }
   const sections: Section[] = [];
   const latest = recent

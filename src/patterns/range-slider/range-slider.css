@@ -1,0 +1,298 @@
+.range-field {
+  --range-ink: light-dark(#1b2330, #eef2f7);
+  --range-muted: light-dark(#596476, #b0bac8);
+  --range-line: light-dark(#d5dbe4, #3a424e);
+  --range-accent: light-dark(#2e5bb8, #9dbcff);
+  --range-bar: light-dark(#e1e6ee, #303741);
+  --range-bar-on: light-dark(#93b2ea, #4f72b3);
+  --range-focus: light-dark(#1c68d8, #82b6ff);
+  --range-warning: light-dark(#8a5a00, #f3c46b);
+  --range-paper: light-dark(#fff, #22262d);
+  --range-input-bg: light-dark(#fff, #191d23);
+  --range-input-line: light-dark(#a9b3c1, #5d6878);
+  display: grid;
+  gap: 10px;
+  color: var(--range-ink);
+  font-variant-numeric: tabular-nums;
+}
+.range-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+}
+.range-label {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+.range-output {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+/* 손잡이 반지름만큼 안쪽에서 막대를 시작해 양 끝 손잡이가 잘리지 않게 한다. */
+.range-track {
+  padding: 4px 12px 0;
+  /* 세로 스크롤은 브라우저에 맡기고 가로 움직임만 받는다. */
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+.range-field[data-dragging] .range-track,
+.range-field[data-dragging] .range-thumb {
+  cursor: grabbing;
+}
+.range-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 72px;
+}
+.range-bars span {
+  flex: 1;
+  min-height: 3px;
+  height: var(--size);
+  border-radius: 4px 4px 1px 1px;
+  background: var(--range-bar);
+}
+.range-bars span[data-in] {
+  background: var(--range-bar-on);
+}
+.range-rail {
+  position: relative;
+  height: 44px;
+}
+.range-rail::before,
+.range-fill {
+  content: "";
+  position: absolute;
+  top: 20px;
+  height: 4px;
+  border-radius: 2px;
+}
+.range-rail::before {
+  inset-inline: 0;
+  background: var(--range-line);
+}
+.range-fill {
+  left: var(--low);
+  width: calc(var(--high) - var(--low));
+  background: var(--range-accent);
+}
+/* 보이는 원은 24px이고 누르는 영역은 44px이다. */
+.range-thumb {
+  position: absolute;
+  top: 0;
+  left: var(--at);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: -22px;
+  border-radius: 50%;
+  outline: none;
+  cursor: grab;
+}
+.range-thumb::before {
+  content: "";
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--range-accent);
+  border-radius: 50%;
+  background: var(--range-paper);
+  box-shadow: 0 1px 4px #0d254829;
+}
+.range-thumb:focus {
+  z-index: 1;
+}
+.range-thumb:focus-visible::before {
+  outline: 2px solid var(--range-focus);
+  outline-offset: 3px;
+}
+.range-field[data-dragging] .range-thumb:focus::before {
+  background: var(--range-accent);
+}
+.range-inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+}
+.range-input {
+  position: relative;
+  display: grid;
+  gap: 4px;
+}
+/* 두 입력란 사이의 물결표는 꾸밈이라 화면 읽기 도구에서 읽지 않는다. */
+.range-input + .range-input::before {
+  content: "~";
+  content: "~"/ "";
+  position: absolute;
+  bottom: 11px;
+  left: -16px;
+  font-size: 15px;
+  color: var(--range-muted);
+}
+.range-input label {
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: var(--range-muted);
+}
+.range-input-box {
+  position: relative;
+}
+.range-input input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 32px 0 12px;
+  border: 1.5px solid var(--range-input-line);
+  border-radius: 10px;
+  background: var(--range-input-bg);
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.range-input input:focus-visible {
+  border-color: var(--range-focus);
+  outline: 2px solid var(--range-focus);
+  outline-offset: 1px;
+}
+.range-input-box span {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  font-size: 14px;
+  color: var(--range-muted);
+  pointer-events: none;
+}
+.range-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 21px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: var(--range-muted);
+}
+.range-message svg {
+  flex: none;
+  margin-top: 2px;
+}
+.range-message[data-tone="warning"] {
+  color: var(--range-warning);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .range-bars span {
+    transition: background-color 160ms ease;
+  }
+  .range-thumb::before {
+    transition: background-color 120ms ease;
+  }
+}
+
+.demo-surface.range-scene {
+  background: light-dark(#eaf0f2, #13161c);
+  padding: 20px 14px;
+  container-type: inline-size;
+}
+.range-card {
+  width: min(100%, 420px);
+  padding: 26px 22px 22px;
+  border-radius: 22px;
+  color: light-dark(#1b2330, #eef2f7);
+  background: light-dark(#fff, #22262d);
+  box-shadow:
+    0 12px 38px #0d25480c,
+    0 2px 5px #122e4e05;
+  letter-spacing: -0.02em;
+}
+.range-eyebrow {
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: light-dark(#2e5bb8, #9dbcff);
+}
+.range-card h2 {
+  font-size: 22px;
+  font-weight: 750;
+  line-height: 1.35;
+  word-break: keep-all;
+}
+.range-lead {
+  margin: 4px 0 18px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: light-dark(#596476, #b0bac8);
+}
+.range-result {
+  display: grid;
+  gap: 10px;
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid light-dark(#e2e7ee, #363d48);
+}
+.range-count {
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.range-count b {
+  font-size: 18px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  color: light-dark(#2e5bb8, #9dbcff);
+}
+.range-rooms {
+  display: grid;
+  gap: 2px;
+}
+.range-rooms li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  background: light-dark(#f4f6f9, #2a2f37);
+}
+.range-rooms li span:last-child {
+  flex: none;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.range-empty {
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: light-dark(#596476, #b0bac8);
+}
+.range-note {
+  display: block;
+  margin-top: 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: light-dark(#596476, #b0bac8);
+}
+@container (width < 330px) {
+  .range-card {
+    padding: 20px 16px 16px;
+    border-radius: 18px;
+  }
+  .range-bars {
+    gap: 2px;
+    height: 60px;
+  }
+}

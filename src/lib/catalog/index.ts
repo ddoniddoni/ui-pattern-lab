@@ -15,7 +15,9 @@ import { uptimeHistory } from "@/patterns/uptime-history/meta";
 import { deploymentSummary } from "@/patterns/deployment-summary/meta";
 import { modalDialog } from "@/patterns/modal-dialog/meta";
 import { drawer } from "@/patterns/drawer/meta";
+import { lightbox } from "@/patterns/lightbox/meta";
 import { commandPalette } from "@/patterns/command-palette/meta";
+import { contextMenu } from "@/patterns/context-menu/meta";
 import { snapBottomSheet } from "@/patterns/snap-bottom-sheet/meta";
 import { popover } from "@/patterns/popover/meta";
 import { selectionMenu } from "@/patterns/selection-menu/meta";
@@ -27,11 +29,13 @@ import { select } from "@/patterns/select/meta";
 import { combobox } from "@/patterns/combobox/meta";
 import { dateRangePicker } from "@/patterns/date-range-picker/meta";
 import { textField } from "@/patterns/text-field/meta";
+import { inlineEdit } from "@/patterns/inline-edit/meta";
 import { usernameField } from "@/patterns/username-field/meta";
 import { otpInput } from "@/patterns/otp-input/meta";
 import { phoneInput } from "@/patterns/phone-input/meta";
 import { emailInput } from "@/patterns/email-input/meta";
 import { tagInput } from "@/patterns/tag-input/meta";
+import { mentionInput } from "@/patterns/mention-input/meta";
 import { starRating } from "@/patterns/star-rating/meta";
 import { segmentedControl } from "@/patterns/segmented-control/meta";
 import { passwordField } from "@/patterns/password-field/meta";
@@ -42,6 +46,7 @@ import { checkboxGroup } from "@/patterns/checkbox-group/meta";
 import { radioGroup } from "@/patterns/radio-group/meta";
 import { switchPattern } from "@/patterns/switch/meta";
 import { slider } from "@/patterns/slider/meta";
+import { rangeSlider } from "@/patterns/range-slider/meta";
 import { timePicker } from "@/patterns/time-picker/meta";
 import { numberStepper } from "@/patterns/number-stepper/meta";
 import { progressBar } from "@/patterns/progress-bar/meta";
@@ -55,10 +60,14 @@ import { copyButton } from "@/patterns/copy-button/meta";
 import { pagination } from "@/patterns/pagination/meta";
 import { breadcrumb } from "@/patterns/breadcrumb/meta";
 import { treeView } from "@/patterns/tree-view/meta";
+import { tableOfContents } from "@/patterns/table-of-contents/meta";
 import { dataTable } from "@/patterns/data-table/meta";
 import { reorderableList } from "@/patterns/reorderable-list/meta";
+import { kanbanBoard } from "@/patterns/kanban-board/meta";
 import { imageComparison } from "@/patterns/image-comparison/meta";
 import { lineChart } from "@/patterns/line-chart/meta";
+import { barChart } from "@/patterns/bar-chart/meta";
+import { activityHeatmap } from "@/patterns/activity-heatmap/meta";
 import { swipeActions } from "@/patterns/swipe-actions/meta";
 import { filterChips } from "@/patterns/filter-chips/meta";
 import type { CategoryId, PatternMeta } from "./types";
@@ -80,7 +89,9 @@ const entries = [
   deploymentSummary,
   modalDialog,
   drawer,
+  lightbox,
   commandPalette,
+  contextMenu,
   snapBottomSheet,
   popover,
   selectionMenu,
@@ -92,12 +103,14 @@ const entries = [
   combobox,
   dateRangePicker,
   textField,
+  inlineEdit,
   usernameField,
   passwordField,
   otpInput,
   phoneInput,
   emailInput,
   tagInput,
+  mentionInput,
   starRating,
   segmentedControl,
   amountInput,
@@ -107,6 +120,7 @@ const entries = [
   radioGroup,
   switchPattern,
   slider,
+  rangeSlider,
   timePicker,
   numberStepper,
   progressBar,
@@ -120,10 +134,14 @@ const entries = [
   pagination,
   breadcrumb,
   treeView,
+  tableOfContents,
   dataTable,
   reorderableList,
+  kanbanBoard,
   imageComparison,
   lineChart,
+  barChart,
+  activityHeatmap,
   swipeActions,
   filterChips,
 ] as const satisfies readonly PatternMeta[];

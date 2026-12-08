@@ -16,7 +16,9 @@ import { uptimeHistoryGuide } from "@/patterns/uptime-history/guide";
 import { deploymentSummaryGuide } from "@/patterns/deployment-summary/guide";
 import { modalGuide } from "@/patterns/modal-dialog/guide";
 import { drawerGuide } from "@/patterns/drawer/guide";
+import { lightboxGuide } from "@/patterns/lightbox/guide";
 import { commandPaletteGuide } from "@/patterns/command-palette/guide";
+import { contextMenuGuide } from "@/patterns/context-menu/guide";
 import { snapBottomSheetGuide } from "@/patterns/snap-bottom-sheet/guide";
 import { popoverGuide } from "@/patterns/popover/guide";
 import { selectionMenuGuide } from "@/patterns/selection-menu/guide";
@@ -28,11 +30,13 @@ import { selectGuide } from "@/patterns/select/guide";
 import { comboboxGuide } from "@/patterns/combobox/guide";
 import { dateRangePickerGuide } from "@/patterns/date-range-picker/guide";
 import { textFieldGuide } from "@/patterns/text-field/guide";
+import { inlineEditGuide } from "@/patterns/inline-edit/guide";
 import { usernameFieldGuide } from "@/patterns/username-field/guide";
 import { otpInputGuide } from "@/patterns/otp-input/guide";
 import { phoneInputGuide } from "@/patterns/phone-input/guide";
 import { emailInputGuide } from "@/patterns/email-input/guide";
 import { tagInputGuide } from "@/patterns/tag-input/guide";
+import { mentionInputGuide } from "@/patterns/mention-input/guide";
 import { starRatingGuide } from "@/patterns/star-rating/guide";
 import { segmentedControlGuide } from "@/patterns/segmented-control/guide";
 import { passwordFieldGuide } from "@/patterns/password-field/guide";
@@ -49,16 +53,21 @@ import { copyButtonGuide } from "@/patterns/copy-button/guide";
 import { paginationGuide } from "@/patterns/pagination/guide";
 import { breadcrumbGuide } from "@/patterns/breadcrumb/guide";
 import { treeViewGuide } from "@/patterns/tree-view/guide";
+import { tableOfContentsGuide } from "@/patterns/table-of-contents/guide";
 import { dataTableGuide } from "@/patterns/data-table/guide";
 import { reorderableListGuide } from "@/patterns/reorderable-list/guide";
+import { kanbanBoardGuide } from "@/patterns/kanban-board/guide";
 import { imageComparisonGuide } from "@/patterns/image-comparison/guide";
 import { lineChartGuide } from "@/patterns/line-chart/guide";
+import { barChartGuide } from "@/patterns/bar-chart/guide";
+import { activityHeatmapGuide } from "@/patterns/activity-heatmap/guide";
 import { swipeActionsGuide } from "@/patterns/swipe-actions/guide";
 import { filterChipsGuide } from "@/patterns/filter-chips/guide";
 import { checkboxGroupGuide } from "@/patterns/checkbox-group/guide";
 import { radioGroupGuide } from "@/patterns/radio-group/guide";
 import { switchPatternGuide } from "@/patterns/switch/guide";
 import { sliderGuide } from "@/patterns/slider/guide";
+import { rangeSliderGuide } from "@/patterns/range-slider/guide";
 import { timePickerGuide } from "@/patterns/time-picker/guide";
 import { numberStepperGuide } from "@/patterns/number-stepper/guide";
 import { progressBarGuide } from "@/patterns/progress-bar/guide";
@@ -82,7 +91,9 @@ export const guides = {
   "deployment-summary": deploymentSummaryGuide,
   "modal-dialog": modalGuide,
   drawer: drawerGuide,
+  lightbox: lightboxGuide,
   "command-palette": commandPaletteGuide,
+  "context-menu": contextMenuGuide,
   "snap-bottom-sheet": snapBottomSheetGuide,
   popover: popoverGuide,
   "selection-menu": selectionMenuGuide,
@@ -94,12 +105,14 @@ export const guides = {
   combobox: comboboxGuide,
   "date-range-picker": dateRangePickerGuide,
   "text-field": textFieldGuide,
+  "inline-edit": inlineEditGuide,
   "username-field": usernameFieldGuide,
   "password-field": passwordFieldGuide,
   "otp-input": otpInputGuide,
   "phone-input": phoneInputGuide,
   "email-input": emailInputGuide,
   "tag-input": tagInputGuide,
+  "mention-input": mentionInputGuide,
   "star-rating": starRatingGuide,
   "segmented-control": segmentedControlGuide,
   "amount-input": amountInputGuide,
@@ -115,16 +128,21 @@ export const guides = {
   pagination: paginationGuide,
   breadcrumb: breadcrumbGuide,
   "tree-view": treeViewGuide,
+  "table-of-contents": tableOfContentsGuide,
   "data-table": dataTableGuide,
   "reorderable-list": reorderableListGuide,
+  "kanban-board": kanbanBoardGuide,
   "image-comparison": imageComparisonGuide,
   "line-chart": lineChartGuide,
+  "bar-chart": barChartGuide,
+  "activity-heatmap": activityHeatmapGuide,
   "swipe-actions": swipeActionsGuide,
   "filter-chips": filterChipsGuide,
   "checkbox-group": checkboxGroupGuide,
   "radio-group": radioGroupGuide,
   switch: switchPatternGuide,
   slider: sliderGuide,
+  "range-slider": rangeSliderGuide,
   "time-picker": timePickerGuide,
   "number-stepper": numberStepperGuide,
   "progress-bar": progressBarGuide,

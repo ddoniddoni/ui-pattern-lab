@@ -1,0 +1,270 @@
+.toc-layout {
+  --toc-ink: light-dark(#1b2330, #eef2f7);
+  --toc-muted: light-dark(#596476, #b0bac8);
+  --toc-line: light-dark(#dde2ea, #3a414c);
+  --toc-accent: light-dark(#2e5bb8, #9dbcff);
+  --toc-accent-bg: light-dark(#eaf0fb, #26324a);
+  --toc-hover: light-dark(#f3f5f8, #2b3038);
+  --toc-focus: light-dark(#1c68d8, #82b6ff);
+  --toc-bg: light-dark(#fff, #22262d);
+  container: toc / inline-size;
+  min-width: 0;
+  color: var(--toc-ink);
+}
+.toc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.toc-nav {
+  position: relative;
+  min-width: 0;
+}
+
+/* 좁은 영역: 위쪽의 "목차" 버튼으로 목록을 펼친다. */
+.toc-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--toc-line);
+  border-radius: 12px;
+  background: var(--toc-bg);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: left;
+  color: var(--toc-ink);
+}
+.toc-toggle svg {
+  flex: none;
+}
+.toc-toggle-current {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 550;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--toc-muted);
+}
+.toc-nav[data-open] .toc-caret {
+  transform: rotate(180deg);
+}
+.toc-caption {
+  display: none;
+}
+.toc-list {
+  display: none;
+}
+.toc-nav[data-open] .toc-list {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + 6px);
+  right: 0;
+  left: 0;
+  display: block;
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid var(--toc-line);
+  border-radius: 12px;
+  background: var(--toc-bg);
+  box-shadow: 0 14px 32px #0d254826;
+}
+.toc-list,
+.toc-list ol {
+  margin: 0;
+  list-style: none;
+}
+.toc-list ol {
+  padding-left: 14px;
+}
+.toc-list a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.4;
+  word-break: keep-all;
+  text-decoration: none;
+  color: var(--toc-muted);
+}
+.toc-list ol a {
+  font-size: 13px;
+}
+.toc-list a:hover {
+  background: var(--toc-hover);
+  color: var(--toc-ink);
+}
+/* 현재 절은 색만이 아니라 굵기와 왼쪽 막대로도 구분한다. */
+.toc-list a[aria-current="location"] {
+  background: var(--toc-accent-bg);
+  box-shadow: inset 3px 0 0 var(--toc-accent);
+  font-weight: 700;
+  color: var(--toc-accent);
+}
+.toc-toggle:focus-visible {
+  outline: 2px solid var(--toc-focus);
+  outline-offset: 2px;
+}
+.toc-list a:focus-visible {
+  outline: 2px solid var(--toc-focus);
+  outline-offset: -2px;
+}
+
+/* 읽은 비율. 화면 읽기 도구에서는 숨긴다. */
+.toc-body {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.toc-progress {
+  height: 3px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--toc-line);
+}
+.toc-progress span {
+  display: block;
+  height: 100%;
+  background: var(--toc-accent);
+  transform: scaleX(var(--toc-read, 0));
+  transform-origin: left;
+}
+
+/* 넓은 영역: 목차를 문서 옆에 늘 펼쳐 둔다. */
+@container toc (width >= 600px) {
+  .toc-grid {
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+  .toc-toggle {
+    display: none;
+  }
+  .toc-caption {
+    display: block;
+    margin: 0 0 6px;
+    padding-inline: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--toc-muted);
+  }
+  .toc-list,
+  .toc-nav[data-open] .toc-list {
+    position: static;
+    display: block;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .toc-caret {
+    transition: transform 0.2s ease;
+  }
+  .toc-list a {
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
+  }
+}
+
+/* 데모 */
+.demo-surface.toc-scene {
+  background: light-dark(#eef1f8, #13161c);
+  padding: 20px 14px;
+  container-type: inline-size;
+}
+.toc-card {
+  width: min(100%, 860px);
+  padding: 22px 20px 20px;
+  border-radius: 22px;
+  color: light-dark(#1b2330, #eef2f7);
+  background: light-dark(#fff, #22262d);
+  box-shadow:
+    0 12px 38px #0d25480c,
+    0 2px 5px #122e4e05;
+  letter-spacing: -0.02em;
+}
+.toc-eyebrow {
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: light-dark(#2e5bb8, #9dbcff);
+}
+.toc-card h2 {
+  margin-bottom: 14px;
+  font-size: 22px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.toc-doc {
+  position: relative;
+  height: 420px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px 14px 16px 6px;
+  border-radius: 10px;
+}
+.toc-doc:focus-visible {
+  outline: 2px solid light-dark(#1c68d8, #82b6ff);
+  outline-offset: 2px;
+}
+.toc-chapter + .toc-chapter {
+  margin-top: 22px;
+}
+.toc-doc :is(h3, h4) {
+  border-radius: 6px;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+.toc-doc h3 {
+  font-size: 18px;
+  font-weight: 750;
+}
+.toc-doc h4 {
+  font-size: 15px;
+  font-weight: 700;
+}
+.toc-doc :is(h3, h4):focus {
+  outline: none;
+}
+.toc-doc :is(h3, h4):focus-visible {
+  outline: 2px solid light-dark(#1c68d8, #82b6ff);
+  outline-offset: 2px;
+}
+.toc-doc p {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.7;
+  word-break: keep-all;
+  color: light-dark(#3c4555, #c9d1dc);
+}
+.toc-note {
+  display: block;
+  margin-top: 24px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: light-dark(#596476, #b0bac8);
+}
+@container (width < 360px) {
+  .toc-card {
+    padding: 18px 14px 14px;
+    border-radius: 18px;
+  }
+  .toc-doc {
+    height: 380px;
+  }
+}

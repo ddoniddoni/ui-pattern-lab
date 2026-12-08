@@ -1,0 +1,295 @@
+.mention-field {
+  --field-ink: light-dark(#1b2330, #eef2f7);
+  --field-muted: light-dark(#596476, #b0bac8);
+  --field-line: light-dark(#a9b3c1, #5d6878);
+  --field-focus: light-dark(#1c68d8, #82b6ff);
+  --field-error: light-dark(#bf3527, #ff9d90);
+  --field-warning: light-dark(#8a5a00, #f3c46b);
+  --field-success: light-dark(#087557, #74e4bb);
+  --field-bg: light-dark(#fff, #191d23);
+  --field-active: light-dark(#e6effc, #2a3a52);
+  display: grid;
+  gap: 6px;
+  color: var(--field-ink);
+}
+.mention-field label {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+.mention-box {
+  position: relative;
+}
+.mention-box textarea {
+  display: block;
+  width: 100%;
+  min-height: 120px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--field-line);
+  border-radius: 10px;
+  background: var(--field-bg);
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: 0;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  resize: vertical;
+}
+.mention-box textarea::placeholder {
+  color: light-dark(#7a8494, #8b95a3);
+}
+.mention-box textarea:focus-visible {
+  outline: 2px solid var(--field-focus);
+  outline-offset: 1px;
+  border-color: var(--field-focus);
+}
+.mention-field[data-invalid] .mention-box textarea {
+  border-color: var(--field-error);
+}
+/* 커서가 있는 줄에 놓는 폭 없는 기준점. 위치는 컴포넌트가 잰다. */
+.mention-anchor {
+  position: absolute;
+  width: 0;
+}
+/* 위아래 방향과 높이는 컴포넌트가 화면 여백을 재서 정한다. */
+.mention-popup {
+  position: absolute;
+  z-index: 3;
+  top: calc(100% + 4px);
+  left: 0;
+  width: var(--mention-popup-width, 260px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+  border: 1px solid var(--field-line);
+  border-radius: 12px;
+  background: var(--field-bg);
+  box-shadow: 0 10px 28px #0d254824;
+}
+.mention-popup[data-side="top"] {
+  top: auto;
+  bottom: calc(100% + 4px);
+}
+.mention-popup li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 15px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.mention-popup li:hover {
+  background: light-dark(#f2f4f7, #252b33);
+}
+.mention-popup li[aria-selected="true"] {
+  background: var(--field-active);
+  box-shadow: inset 0 0 0 1.5px var(--field-focus);
+}
+.mention-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: light-dark(#f6e6dc, #4a3328);
+  color: light-dark(#8a3c1c, #ffc7a8);
+  font-size: 13px;
+  font-weight: 700;
+}
+.mention-popup b {
+  flex: none;
+  font-weight: 700;
+}
+.mention-popup small {
+  overflow: hidden;
+  min-width: 0;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--field-muted);
+}
+/* 목록 안내처럼 긴 문장이 와도 아래 버튼이 밀리지 않도록 두 줄 높이를 잡아 둔다. */
+.mention-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 42px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: var(--field-muted);
+}
+.mention-message svg {
+  flex: none;
+  margin-top: 2px;
+}
+.mention-message[data-tone="error"] {
+  color: var(--field-error);
+}
+.mention-message[data-tone="warning"] {
+  color: var(--field-warning);
+}
+.mention-message[data-tone="success"] {
+  color: var(--field-success);
+}
+.mention-message[data-tone="status"] {
+  color: var(--field-ink);
+}
+.mention-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mention-popup:not([hidden]) {
+    animation: mention-popup-in 120ms ease-out;
+  }
+}
+@keyframes mention-popup-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.demo-surface.mention-scene {
+  background: light-dark(#f4efe6, #14161a);
+  padding: 20px 14px;
+  container-type: inline-size;
+}
+.mention-card {
+  width: min(100%, 460px);
+  padding: 26px 22px 22px;
+  border-radius: 22px;
+  color: light-dark(#1b2330, #eef2f7);
+  background: light-dark(#fff, #22262d);
+  box-shadow:
+    0 12px 38px #3a2c120f,
+    0 2px 5px #3a2c1206;
+  letter-spacing: -0.02em;
+}
+.mention-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: light-dark(#a24a25, #ffb08a);
+}
+.mention-card h2 {
+  font-size: 22px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.mention-lead {
+  margin: 4px 0 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: light-dark(#596476, #b0bac8);
+}
+.mention-card form {
+  display: grid;
+  gap: 6px;
+}
+.mention-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 48px;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 700;
+  color: light-dark(#fff, #2a1206);
+  background: light-dark(#a24a25, #ffb08a);
+}
+.mention-submit:focus-visible {
+  outline: 2px solid light-dark(#1c68d8, #82b6ff);
+  outline-offset: 2px;
+}
+.mention-status {
+  min-height: 21px;
+  margin: 10px 0 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: light-dark(#087557, #74e4bb);
+}
+.mention-memos-title {
+  padding-top: 14px;
+  border-top: 1px solid light-dark(#e6e1d8, #343a43);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.mention-memos {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+.mention-memos li {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: light-dark(#f7f4ee, #2a2f37);
+}
+.mention-memo-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: light-dark(#596476, #b0bac8);
+}
+.mention-memo-meta b {
+  font-weight: 700;
+  color: light-dark(#1b2330, #eef2f7);
+}
+.mention-memo-text {
+  font-size: 15px;
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+/* 멘션은 색만이 아니라 굵기와 배경으로도 구분한다. */
+.mention-tag {
+  padding: 0 3px;
+  border-radius: 4px;
+  font-weight: 750;
+  color: light-dark(#1d5a86, #9fd0f7);
+  background: light-dark(#e3eef8, #203447);
+}
+.mention-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: light-dark(#596476, #b0bac8);
+}
+.mention-note svg {
+  flex: none;
+  margin-top: 3px;
+}
+@container (width < 330px) {
+  .mention-card {
+    padding: 20px 16px 16px;
+    border-radius: 18px;
+  }
+}

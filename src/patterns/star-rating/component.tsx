@@ -217,10 +217,7 @@ export function StarRating({
   }
 
   return (
-    <div
-      className="star-rating-field"
-      data-invalid={error ? true : undefined}
-    >
+    <div className="star-rating-field" data-invalid={error ? true : undefined}>
       <div className="star-rating-head">
         <span id={`${id}-label`} className="star-rating-label">
           {label}

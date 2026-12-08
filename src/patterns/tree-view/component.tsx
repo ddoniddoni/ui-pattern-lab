@@ -98,7 +98,7 @@ export function TreeView({
   const parents = parentsOf(nodes);
 
   // 포커스를 받던 항목이 접힌 폴더 안으로 숨으면 보이는 가장 가까운 상위 폴더가 이어받는다.
-  let activeId = focusedId;
+  let activeId: string | undefined = focusedId;
   while (activeId !== undefined && !shown.has(activeId)) {
     activeId = parents.get(activeId);
   }
@@ -204,6 +204,8 @@ export function TreeView({
             if (element) items.current.set(node.id, element);
             else items.current.delete(node.id);
           }}
+          // 여러 개를 고르는 트리라서 aria-selected 대신 aria-checked로 선택을 알린다.
+          // eslint-disable-next-line jsx-a11y/role-has-required-aria-props
           role="treeitem"
           className="tree-item"
           tabIndex={node.id === activeId ? 0 : -1}
@@ -257,7 +259,9 @@ export function TreeView({
               )}
             </span>
             <span className="tree-text">
-              <span id={labelId} className="tree-name">{node.label}</span>
+              <span id={labelId} className="tree-name">
+                {node.label}
+              </span>
               {node.detail && (
                 <span id={`${labelId}-detail`} className="tree-detail">
                   {node.detail}
@@ -277,7 +281,9 @@ export function TreeView({
 
   return (
     <div className="tree-view">
-      <p id={`${id}-label`} className="tree-view-label">{label}</p>
+      <p id={`${id}-label`} className="tree-view-label">
+        {label}
+      </p>
       <ul
         role="tree"
         aria-labelledby={`${id}-label`}
