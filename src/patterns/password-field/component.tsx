@@ -2,8 +2,7 @@
 
 import {
   AlertTriangle,
-  Check,
-  Circle,
+  CircleAlert,
   CircleCheck,
   CircleX,
   Eye,
@@ -69,9 +68,11 @@ export function PasswordField({
         : message.tone === "success"
           ? CircleCheck
           : null;
-  const describedBy = rules
-    ? `${id}-message ${id}-rules`
-    : `${id}-message`;
+  // 입력을 시작한 뒤 맞추지 못한 조건만 경고로 보여 준다.
+  const unmet =
+    rules && value !== "" ? rules.filter((rule) => !rule.test(value)) : [];
+  const describedBy =
+    unmet.length > 0 ? `${id}-message ${id}-rules` : `${id}-message`;
 
   function readCapsLock(event: KeyboardEvent<HTMLInputElement>) {
     setCapsLock(event.getModifierState("CapsLock"));
@@ -128,25 +129,18 @@ export function PasswordField({
         {Icon && <Icon size={16} strokeWidth={2.2} aria-hidden />}
         {message.text}
       </p>
-      {rules && (
+      {unmet.length > 0 && (
         <ul
           id={`${id}-rules`}
           className="password-rules"
-          aria-label="비밀번호 조건"
+          aria-label="맞추지 않은 비밀번호 조건"
         >
-          {rules.map((rule) => {
-            const met = rule.test(value);
-            const RuleIcon = met ? Check : Circle;
-            return (
-              <li key={rule.label} data-met={met || undefined}>
-                <RuleIcon size={14} strokeWidth={met ? 3 : 2} aria-hidden />
-                {rule.label}
-                <span className="password-hidden">
-                  {met ? " 충족" : " 미충족"}
-                </span>
-              </li>
-            );
-          })}
+          {unmet.map((rule) => (
+            <li key={rule.label}>
+              <CircleAlert size={14} strokeWidth={2.4} aria-hidden />
+              {rule.label}
+            </li>
+          ))}
         </ul>
       )}
     </div>

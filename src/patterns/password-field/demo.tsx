@@ -8,13 +8,13 @@ import { PasswordField, type PasswordRule } from "./component";
 const username = "lake_walker";
 const rules: PasswordRule[] = [
   {
-    label: "8~64자",
+    label: "8~64자로 입력해 주세요",
     test: (value) => value.length >= 8 && value.length <= 64,
   },
-  { label: "영문 포함", test: (value) => /[a-z]/i.test(value) },
-  { label: "숫자 포함", test: (value) => /\d/.test(value) },
+  { label: "영문을 넣어 주세요", test: (value) => /[a-z]/i.test(value) },
+  { label: "숫자를 넣어 주세요", test: (value) => /\d/.test(value) },
   {
-    label: "아이디와 겹치지 않음",
+    label: "아이디가 들어가지 않게 해 주세요",
     test: (value) =>
       value !== "" && !value.toLowerCase().includes(username.toLowerCase()),
   },
@@ -104,7 +104,7 @@ export default function PasswordFieldDemo() {
               onChange={setPassword}
               onBlur={() => setTouched((state) => ({ ...state, password: true }))}
               rules={rules}
-              hint="다른 사이트에서 쓰지 않는 비밀번호를 권해요."
+              hint="영문과 숫자를 섞어 8자 이상으로 만들어 주세요."
               error={passwordError}
             />
             <PasswordField
