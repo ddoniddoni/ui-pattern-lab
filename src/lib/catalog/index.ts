@@ -15,17 +15,25 @@ import { uptimeHistory } from "@/patterns/uptime-history/meta";
 import { deploymentSummary } from "@/patterns/deployment-summary/meta";
 import { modalDialog } from "@/patterns/modal-dialog/meta";
 import { drawer } from "@/patterns/drawer/meta";
+import { commandPalette } from "@/patterns/command-palette/meta";
 import { snapBottomSheet } from "@/patterns/snap-bottom-sheet/meta";
 import { popover } from "@/patterns/popover/meta";
 import { selectionMenu } from "@/patterns/selection-menu/meta";
 import { tooltip } from "@/patterns/tooltip/meta";
 import { tabs } from "@/patterns/tabs/meta";
 import { accordion } from "@/patterns/accordion/meta";
+import { carousel } from "@/patterns/carousel/meta";
 import { select } from "@/patterns/select/meta";
 import { combobox } from "@/patterns/combobox/meta";
 import { dateRangePicker } from "@/patterns/date-range-picker/meta";
 import { textField } from "@/patterns/text-field/meta";
 import { usernameField } from "@/patterns/username-field/meta";
+import { otpInput } from "@/patterns/otp-input/meta";
+import { phoneInput } from "@/patterns/phone-input/meta";
+import { emailInput } from "@/patterns/email-input/meta";
+import { tagInput } from "@/patterns/tag-input/meta";
+import { starRating } from "@/patterns/star-rating/meta";
+import { segmentedControl } from "@/patterns/segmented-control/meta";
 import { passwordField } from "@/patterns/password-field/meta";
 import { amountInput } from "@/patterns/amount-input/meta";
 import { formValidation } from "@/patterns/form-validation/meta";
@@ -46,6 +54,7 @@ import { emptyState } from "@/patterns/empty-state/meta";
 import { copyButton } from "@/patterns/copy-button/meta";
 import { pagination } from "@/patterns/pagination/meta";
 import { breadcrumb } from "@/patterns/breadcrumb/meta";
+import { treeView } from "@/patterns/tree-view/meta";
 import { dataTable } from "@/patterns/data-table/meta";
 import { reorderableList } from "@/patterns/reorderable-list/meta";
 import { imageComparison } from "@/patterns/image-comparison/meta";
@@ -71,18 +80,26 @@ const entries = [
   deploymentSummary,
   modalDialog,
   drawer,
+  commandPalette,
   snapBottomSheet,
   popover,
   selectionMenu,
   tooltip,
   tabs,
   accordion,
+  carousel,
   select,
   combobox,
   dateRangePicker,
   textField,
   usernameField,
   passwordField,
+  otpInput,
+  phoneInput,
+  emailInput,
+  tagInput,
+  starRating,
+  segmentedControl,
   amountInput,
   formValidation,
   fileUpload,
@@ -102,6 +119,7 @@ const entries = [
   copyButton,
   pagination,
   breadcrumb,
+  treeView,
   dataTable,
   reorderableList,
   imageComparison,

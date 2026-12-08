@@ -16,17 +16,25 @@ import { uptimeHistoryGuide } from "@/patterns/uptime-history/guide";
 import { deploymentSummaryGuide } from "@/patterns/deployment-summary/guide";
 import { modalGuide } from "@/patterns/modal-dialog/guide";
 import { drawerGuide } from "@/patterns/drawer/guide";
+import { commandPaletteGuide } from "@/patterns/command-palette/guide";
 import { snapBottomSheetGuide } from "@/patterns/snap-bottom-sheet/guide";
 import { popoverGuide } from "@/patterns/popover/guide";
 import { selectionMenuGuide } from "@/patterns/selection-menu/guide";
 import { tooltipGuide } from "@/patterns/tooltip/guide";
 import { tabsGuide } from "@/patterns/tabs/guide";
 import { accordionGuide } from "@/patterns/accordion/guide";
+import { carouselGuide } from "@/patterns/carousel/guide";
 import { selectGuide } from "@/patterns/select/guide";
 import { comboboxGuide } from "@/patterns/combobox/guide";
 import { dateRangePickerGuide } from "@/patterns/date-range-picker/guide";
 import { textFieldGuide } from "@/patterns/text-field/guide";
 import { usernameFieldGuide } from "@/patterns/username-field/guide";
+import { otpInputGuide } from "@/patterns/otp-input/guide";
+import { phoneInputGuide } from "@/patterns/phone-input/guide";
+import { emailInputGuide } from "@/patterns/email-input/guide";
+import { tagInputGuide } from "@/patterns/tag-input/guide";
+import { starRatingGuide } from "@/patterns/star-rating/guide";
+import { segmentedControlGuide } from "@/patterns/segmented-control/guide";
 import { passwordFieldGuide } from "@/patterns/password-field/guide";
 import { amountInputGuide } from "@/patterns/amount-input/guide";
 import { formValidationGuide } from "@/patterns/form-validation/guide";
@@ -40,6 +48,7 @@ import { emptyStateGuide } from "@/patterns/empty-state/guide";
 import { copyButtonGuide } from "@/patterns/copy-button/guide";
 import { paginationGuide } from "@/patterns/pagination/guide";
 import { breadcrumbGuide } from "@/patterns/breadcrumb/guide";
+import { treeViewGuide } from "@/patterns/tree-view/guide";
 import { dataTableGuide } from "@/patterns/data-table/guide";
 import { reorderableListGuide } from "@/patterns/reorderable-list/guide";
 import { imageComparisonGuide } from "@/patterns/image-comparison/guide";
@@ -73,18 +82,26 @@ export const guides = {
   "deployment-summary": deploymentSummaryGuide,
   "modal-dialog": modalGuide,
   drawer: drawerGuide,
+  "command-palette": commandPaletteGuide,
   "snap-bottom-sheet": snapBottomSheetGuide,
   popover: popoverGuide,
   "selection-menu": selectionMenuGuide,
   tooltip: tooltipGuide,
   tabs: tabsGuide,
   accordion: accordionGuide,
+  carousel: carouselGuide,
   select: selectGuide,
   combobox: comboboxGuide,
   "date-range-picker": dateRangePickerGuide,
   "text-field": textFieldGuide,
   "username-field": usernameFieldGuide,
   "password-field": passwordFieldGuide,
+  "otp-input": otpInputGuide,
+  "phone-input": phoneInputGuide,
+  "email-input": emailInputGuide,
+  "tag-input": tagInputGuide,
+  "star-rating": starRatingGuide,
+  "segmented-control": segmentedControlGuide,
   "amount-input": amountInputGuide,
   "form-validation": formValidationGuide,
   "file-upload": fileUploadGuide,
@@ -97,6 +114,7 @@ export const guides = {
   "copy-button": copyButtonGuide,
   pagination: paginationGuide,
   breadcrumb: breadcrumbGuide,
+  "tree-view": treeViewGuide,
   "data-table": dataTableGuide,
   "reorderable-list": reorderableListGuide,
   "image-comparison": imageComparisonGuide,

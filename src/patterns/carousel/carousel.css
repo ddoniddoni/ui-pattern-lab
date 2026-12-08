@@ -1,0 +1,362 @@
+.carousel {
+  --carousel-ink: light-dark(#1b2330, #eef2f7);
+  --carousel-muted: light-dark(#596476, #b0bac8);
+  --carousel-line: light-dark(#a9b3c1, #5d6878);
+  --carousel-focus: light-dark(#1c68d8, #82b6ff);
+  --carousel-control: light-dark(#fff, #191d23);
+  --carousel-off: light-dark(#a3adbb, #5f6a7a);
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  color: var(--carousel-ink);
+}
+.carousel-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+}
+.carousel-count {
+  font-size: 14px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  color: var(--carousel-muted);
+}
+.carousel-count b {
+  font-weight: 700;
+  color: var(--carousel-ink);
+}
+.carousel-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--carousel-line);
+  border-radius: 22px;
+  background: var(--carousel-control);
+  color: var(--carousel-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.carousel-toggle svg {
+  width: 16px;
+  height: 16px;
+}
+/* 손가락으로 밀기와 멈출 위치는 브라우저의 스크롤 스냅에 맡긴다. */
+.carousel-track {
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: 16px;
+}
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+.carousel-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.carousel-step {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--carousel-line);
+  border-radius: 50%;
+  background: var(--carousel-control);
+  color: var(--carousel-ink);
+}
+.carousel-step svg {
+  width: 20px;
+  height: 20px;
+}
+.carousel-step:disabled {
+  border-color: light-dark(#dde2e8, #353b45);
+  color: var(--carousel-off);
+  cursor: default;
+}
+.carousel-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  min-width: 0;
+}
+.carousel-dots button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+}
+.carousel-dots button::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--carousel-off);
+}
+.carousel-dots button[aria-current]::before {
+  width: 22px;
+  background: var(--carousel-ink);
+}
+.carousel-toggle:focus-visible,
+.carousel-track:focus-visible,
+.carousel-step:focus-visible {
+  outline: 2px solid var(--carousel-focus);
+  outline-offset: 2px;
+}
+.carousel-dots button:focus-visible {
+  outline: 2px solid var(--carousel-focus);
+  outline-offset: -4px;
+}
+.carousel-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .carousel-dots button::before {
+    transition:
+      width 0.2s ease,
+      background-color 0.2s ease;
+  }
+}
+@media (forced-colors: active) {
+  .carousel-dots button::before {
+    background: CanvasText;
+  }
+  .carousel-dots button[aria-current]::before {
+    background: Highlight;
+  }
+}
+
+.demo-surface.carousel-scene {
+  --wash: light-dark(#e6eeec, #131a1d);
+  --dots: light-dark(#c3d3cf, #2c3a3f);
+  padding: 20px 14px;
+  container-type: inline-size;
+}
+.carousel-card {
+  width: min(100%, 440px);
+  padding: 24px 20px 20px;
+  border-radius: 22px;
+  color: light-dark(#1b2330, #eef2f7);
+  background: light-dark(#fff, #22262d);
+  box-shadow:
+    0 12px 38px #0d25480c,
+    0 2px 5px #122e4e05;
+  letter-spacing: -0.02em;
+}
+.carousel-eyebrow {
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: light-dark(#2f6b5c, #8fd4bf);
+}
+.carousel-card h2 {
+  margin-bottom: 4px;
+  font-size: 22px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.room-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  --room-sky: light-dark(#d5e7ee, #1b2940);
+  --room-sun: light-dark(#fff4cf, #efe8cc);
+  --room-far: light-dark(#a8c3c4, #33475e);
+  --room-near: light-dark(#7ea39a, #26384a);
+  --room-mist: light-dark(#ffffffd0, #a9bcd28c);
+  --room-frame: light-dark(#6d5a4a, #8b7867);
+  --room-linen: light-dark(#fbf8f2, #cfc9bd);
+  --room-lamp: light-dark(#f2d48e, #ffcf6b);
+  --room-wall: light-dark(#f0e6d6, #2d2a30);
+  --room-floor: light-dark(#c9a27f, #4a3b31);
+  --room-wood: light-dark(#9c7458, #6d5444);
+  --room-cover: light-dark(#c9705a, #a65b48);
+  background: var(--room-wall);
+}
+.room-art[data-room="ondol"] {
+  --room-wall: light-dark(#ece5d8, #2a2c30);
+  --room-floor: light-dark(#d8b98d, #4d402e);
+  --room-cover: light-dark(#5e8b73, #4c7a62);
+}
+.room-art[data-room="twin"] {
+  --room-wall: light-dark(#e2ebe6, #262d2c);
+  --room-floor: light-dark(#bba386, #3f3831);
+  --room-cover: light-dark(#6c90b9, #5479a3);
+}
+.room-art[data-room="family"] {
+  --room-wall: light-dark(#f3eadc, #2e2a29);
+  --room-floor: light-dark(#c7a17b, #473a2f);
+  --room-cover: light-dark(#cfa346, #b28934);
+}
+.room-wall {
+  fill: var(--room-wall);
+}
+.room-floor {
+  fill: var(--room-floor);
+}
+.room-sky {
+  fill: var(--room-sky);
+}
+.room-sun {
+  fill: var(--room-sun);
+}
+.room-far {
+  fill: var(--room-far);
+}
+.room-near {
+  fill: var(--room-near);
+}
+.room-mist {
+  fill: var(--room-mist);
+}
+.room-frame {
+  fill: none;
+  stroke: var(--room-frame);
+  stroke-width: 6;
+}
+.room-wood {
+  fill: var(--room-wood);
+}
+.room-linen {
+  fill: var(--room-linen);
+}
+.room-cover {
+  fill: var(--room-cover);
+}
+.room-lamp {
+  fill: var(--room-lamp);
+}
+.room-info {
+  display: grid;
+  gap: 2px;
+  padding: 12px 2px 4px;
+}
+.room-info h3 {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.room-info dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: light-dark(#596476, #b0bac8);
+}
+.room-info dl div {
+  display: flex;
+  gap: 4px;
+}
+.room-info dd {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: light-dark(#1b2330, #eef2f7);
+}
+.carousel-options {
+  display: grid;
+  gap: 2px;
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid light-dark(#e3e7ec, #353b45);
+}
+.carousel-switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.carousel-switch input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: light-dark(#2e5bb8, #9dbcff);
+}
+.carousel-hint,
+.carousel-note {
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: light-dark(#596476, #b0bac8);
+}
+.carousel-choose {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 16px;
+  border-radius: 10px;
+  color: light-dark(#fff, #0f1d38);
+  background: light-dark(#2e5bb8, #9dbcff);
+  font: inherit;
+  font-weight: 700;
+}
+.carousel-switch input:focus-visible,
+.carousel-choose:focus-visible {
+  outline: 2px solid light-dark(#1c68d8, #82b6ff);
+  outline-offset: 2px;
+}
+.carousel-picked {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 21px;
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: light-dark(#087557, #74e4bb);
+}
+.carousel-picked svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+.carousel-note {
+  display: block;
+  margin-top: 6px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .room-mist {
+    animation: room-mist 14s ease-in-out infinite alternate;
+  }
+}
+@keyframes room-mist {
+  to {
+    transform: translateX(18px);
+  }
+}
+@container (width < 330px) {
+  .demo-surface.carousel-scene {
+    padding: 12px 8px;
+  }
+  .carousel-card {
+    padding: 20px 12px 16px;
+    border-radius: 18px;
+  }
+}

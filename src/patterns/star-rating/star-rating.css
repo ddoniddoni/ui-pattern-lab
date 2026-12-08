@@ -1,0 +1,383 @@
+.star-rating-field,
+.star-rating[data-readonly] {
+  --rating-ink: light-dark(#1b2330, #eef2f7);
+  --rating-muted: light-dark(#596476, #b0bac8);
+  --rating-line: light-dark(#a9b3c1, #5d6878);
+  --rating-empty: light-dark(#eef1f5, #262b33);
+  --rating-on: light-dark(#f2b01e, #ffc84a);
+  --rating-on-line: light-dark(#b97800, #ffd877);
+  --rating-preview: light-dark(#f9dc95, #8a6c26);
+  --rating-focus: light-dark(#1c68d8, #82b6ff);
+  --rating-error: light-dark(#bf3527, #ff9d90);
+  --star-size: 34px;
+  --star-cell: 44px;
+  color: var(--rating-ink);
+}
+.star-rating-field {
+  display: grid;
+  gap: 6px;
+}
+.star-rating-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+}
+.star-rating-label {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+/* 점수 계산이 칸 너비를 기준으로 하므로 별 묶음은 별 칸만큼만 차지한다. */
+.star-rating-stars {
+  display: flex;
+  justify-self: start;
+  width: max-content;
+  border-radius: 10px;
+}
+.star-rating-stars[role="slider"] {
+  /* 세로 스크롤은 브라우저에 맡기고 가로 움직임만 받는다. */
+  touch-action: pan-y;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.star-rating-stars[role="slider"]:focus-visible {
+  outline: 2px solid var(--rating-focus);
+  outline-offset: 2px;
+}
+.star-rating-field[data-invalid] .star-rating-stars {
+  outline: 1.5px solid var(--rating-error);
+  outline-offset: 2px;
+}
+.star-rating-field[data-invalid] .star-rating-stars:focus-visible {
+  outline-width: 2px;
+}
+.star-rating-star {
+  display: grid;
+  place-items: center;
+  width: var(--star-cell);
+  height: var(--star-cell);
+}
+.star-rating-shape {
+  position: relative;
+  width: var(--star-size);
+  height: var(--star-size);
+}
+.star-rating-shape svg {
+  display: block;
+  width: var(--star-size);
+  height: var(--star-size);
+}
+.star-rating-empty {
+  fill: var(--rating-empty);
+  color: var(--rating-line);
+}
+/* 채운 별을 빈 별 위에 겹치고 너비로 반 개나 일부만 보이게 자른다. */
+.star-rating-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--fill);
+  overflow: hidden;
+  color: var(--rating-on-line);
+}
+.star-rating-fill svg {
+  fill: var(--rating-on);
+}
+.star-rating-stars[data-preview] .star-rating-fill svg {
+  fill: var(--rating-preview);
+}
+.star-rating-score {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  min-height: 31px;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.4;
+  word-break: keep-all;
+  color: var(--rating-muted);
+}
+.star-rating-score b {
+  font-size: 22px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  color: var(--rating-ink);
+}
+.star-rating-score b + span {
+  color: var(--rating-ink);
+}
+.star-rating-score[data-preview] b,
+.star-rating-score[data-preview] b + span {
+  color: var(--rating-muted);
+}
+.star-rating[data-readonly] {
+  --star-size: 18px;
+  --star-cell: var(--star-size);
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+}
+.star-rating[data-readonly] .star-rating-stars {
+  gap: 2px;
+}
+.star-rating[data-readonly] .star-rating-score {
+  min-height: 0;
+  font-size: 13px;
+}
+.star-rating[data-readonly] .star-rating-score b {
+  font-size: 14px;
+}
+.star-rating-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 21px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: var(--rating-muted);
+}
+.star-rating-message svg {
+  flex: none;
+  margin-top: 2px;
+}
+.star-rating-message[data-tone="error"] {
+  color: var(--rating-error);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .star-rating-stars[role="slider"] .star-rating-fill {
+    transition: width 120ms ease-out;
+  }
+}
+@media (forced-colors: active) {
+  .star-rating-empty {
+    fill: Canvas;
+    color: CanvasText;
+  }
+  .star-rating-fill,
+  .star-rating-stars[data-preview] .star-rating-fill {
+    color: Highlight;
+  }
+  .star-rating-fill svg,
+  .star-rating-stars[data-preview] .star-rating-fill svg {
+    fill: Highlight;
+  }
+}
+
+.demo-surface.rating-scene {
+  background: light-dark(#f1eee7, #13161c);
+  padding: 20px 14px;
+  container-type: inline-size;
+}
+.rating-layout {
+  display: grid;
+  align-items: start;
+  gap: 16px;
+  width: min(100%, 400px);
+}
+.rating-card {
+  min-width: 0;
+  padding: 26px 22px 22px;
+  border-radius: 22px;
+  color: light-dark(#1b2330, #eef2f7);
+  background: light-dark(#fff, #22262d);
+  box-shadow:
+    0 12px 38px #3a2a0c0c,
+    0 2px 5px #2e220e05;
+  letter-spacing: -0.02em;
+}
+.rating-eyebrow {
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: light-dark(#2e5bb8, #9dbcff);
+}
+.rating-card h2 {
+  font-size: 22px;
+  font-weight: 750;
+  line-height: 1.35;
+  word-break: keep-all;
+}
+.rating-lead {
+  margin: 4px 0 18px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: light-dark(#596476, #b0bac8);
+}
+.rating-card form {
+  display: grid;
+  gap: 14px;
+}
+.rating-comment {
+  display: grid;
+  gap: 6px;
+}
+.rating-comment label {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+.rating-comment label span {
+  font-weight: 500;
+  color: light-dark(#596476, #b0bac8);
+}
+.rating-comment textarea {
+  width: 100%;
+  min-height: 88px;
+  padding: 10px 12px;
+  border: 1.5px solid light-dark(#a9b3c1, #5d6878);
+  border-radius: 10px;
+  background: light-dark(#fff, #191d23);
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  resize: vertical;
+}
+.rating-comment textarea::placeholder {
+  color: light-dark(#7a8494, #8b95a3);
+}
+.rating-comment textarea:focus-visible {
+  border-color: light-dark(#1c68d8, #82b6ff);
+  outline: 2px solid light-dark(#1c68d8, #82b6ff);
+  outline-offset: 1px;
+}
+.rating-submit,
+.rating-done button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 700;
+}
+.rating-submit {
+  width: 100%;
+  color: light-dark(#fff, #0f1d38);
+  background: light-dark(#2e5bb8, #9dbcff);
+}
+.rating-note {
+  display: block;
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: light-dark(#596476, #b0bac8);
+}
+.rating-done {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+.rating-done > svg {
+  color: light-dark(#087557, #74e4bb);
+}
+.rating-done small {
+  font-size: 13px;
+  color: light-dark(#596476, #b0bac8);
+}
+.rating-done .star-rating {
+  --star-size: 24px;
+}
+.rating-done button {
+  margin-top: 6px;
+  padding: 0 14px;
+  color: light-dark(#1b2330, #eef2f7);
+  background: light-dark(#eef2f6, #2d333c);
+}
+.rating-done:focus-visible,
+.rating-done button:focus-visible,
+.rating-submit:focus-visible {
+  outline: 2px solid light-dark(#1c68d8, #82b6ff);
+  outline-offset: 2px;
+}
+.rating-reviews h2 {
+  font-size: 18px;
+}
+.rating-average {
+  display: grid;
+  gap: 2px;
+  margin: 10px 0 6px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: light-dark(#f5f2ec, #2b3038);
+}
+.rating-average .star-rating {
+  --star-size: 22px;
+}
+.rating-average .star-rating .star-rating-score b {
+  font-size: 26px;
+}
+.rating-average small {
+  font-size: 13px;
+  line-height: 1.5;
+  color: light-dark(#596476, #b0bac8);
+}
+.rating-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rating-list li {
+  display: grid;
+  gap: 4px;
+  padding: 12px 0;
+  border-top: 1px solid light-dark(#e6e9ee, #353b45);
+}
+.rating-list li:first-child {
+  border-top: 0;
+}
+.rating-review-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.rating-review-head b {
+  font-weight: 700;
+}
+.rating-review-head small {
+  font-size: 12px;
+  color: light-dark(#596476, #b0bac8);
+}
+.rating-review-head em {
+  padding: 0 6px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 650;
+  color: light-dark(#2e5bb8, #9dbcff);
+  background: light-dark(#e9effb, #26324a);
+}
+.rating-list p {
+  font-size: 14px;
+  line-height: 1.55;
+  word-break: keep-all;
+}
+@container (width >= 760px) {
+  .rating-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(100%, 820px);
+  }
+}
+@container (width < 330px) {
+  .rating-card {
+    padding: 20px 16px 16px;
+    border-radius: 18px;
+  }
+}

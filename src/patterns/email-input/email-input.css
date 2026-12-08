@@ -1,0 +1,252 @@
+.email-field {
+  --field-ink: light-dark(#1b2330, #eef2f7);
+  --field-muted: light-dark(#596476, #b0bac8);
+  --field-line: light-dark(#a9b3c1, #5d6878);
+  --field-focus: light-dark(#1c68d8, #82b6ff);
+  --field-error: light-dark(#bf3527, #ff9d90);
+  --field-warning: light-dark(#8a5a00, #f3c46b);
+  --field-success: light-dark(#087557, #74e4bb);
+  --field-bg: light-dark(#fff, #191d23);
+  --field-active: light-dark(#e6effc, #2a3a52);
+  display: grid;
+  gap: 6px;
+  color: var(--field-ink);
+}
+.email-field label {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+.email-input {
+  position: relative;
+}
+.email-input input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1.5px solid var(--field-line);
+  border-radius: 10px;
+  background: var(--field-bg);
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  letter-spacing: 0;
+}
+.email-input input:focus-visible {
+  outline: 2px solid var(--field-focus);
+  outline-offset: 1px;
+  border-color: var(--field-focus);
+}
+.email-field[data-invalid] .email-input input {
+  border-color: var(--field-error);
+}
+/* 위치와 높이는 use-popup-placement가 화면 여백에 맞춰 정한다. */
+.email-popup {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + 6px);
+  right: 0;
+  left: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+  border: 1px solid var(--field-line);
+  border-radius: 12px;
+  background: var(--field-bg);
+  box-shadow: 0 10px 28px #0d254824;
+}
+.email-popup[data-side="top"] {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+.email-popup li {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 15px;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+.email-popup li:hover {
+  background: light-dark(#f2f4f7, #252b33);
+}
+.email-popup li[aria-selected="true"] {
+  background: var(--field-active);
+  box-shadow: inset 0 0 0 1.5px var(--field-focus);
+}
+.email-option-local {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--field-muted);
+}
+.email-popup b {
+  flex: none;
+  font-weight: 700;
+}
+.email-message {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0 6px;
+  min-height: 21px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: var(--field-muted);
+}
+.email-message > span {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.email-message svg {
+  flex: none;
+  margin-top: 2px;
+}
+.email-message[data-tone="error"] {
+  color: var(--field-error);
+}
+.email-message[data-tone="warning"] {
+  color: var(--field-warning);
+}
+.email-message[data-tone="success"] {
+  color: var(--field-success);
+}
+.email-replace {
+  flex: none;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 0 14px;
+  border: 1.5px solid var(--field-line);
+  border-radius: 10px;
+  background: var(--field-bg);
+  color: var(--field-ink);
+  font: inherit;
+  font-weight: 700;
+}
+.email-replace:focus-visible {
+  outline: 2px solid var(--field-focus);
+  outline-offset: 2px;
+}
+
+.demo-surface.email-scene {
+  background: light-dark(#e9f1f2, #121719);
+  padding: 20px 14px;
+  container-type: inline-size;
+}
+.email-card {
+  width: min(100%, 400px);
+  padding: 26px 22px 22px;
+  border-radius: 22px;
+  color: light-dark(#1b2330, #eef2f7);
+  background: light-dark(#fff, #22262d);
+  box-shadow:
+    0 12px 38px #0d25480c,
+    0 2px 5px #122e4e05;
+  letter-spacing: -0.02em;
+}
+.email-eyebrow {
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: light-dark(#17707d, #7fd6e2);
+}
+.email-card h2 {
+  font-size: 22px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.email-lead {
+  margin: 4px 0 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: light-dark(#596476, #b0bac8);
+}
+.email-stay {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2px 12px;
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: light-dark(#eef4f5, #2b3238);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.email-stay dt {
+  color: light-dark(#596476, #b0bac8);
+}
+.email-stay dd {
+  font-weight: 650;
+  word-break: keep-all;
+}
+.email-card form {
+  display: grid;
+  gap: 14px;
+}
+.email-submit,
+.email-done button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 700;
+}
+.email-submit {
+  width: 100%;
+  color: light-dark(#fff, #0d2328);
+  background: light-dark(#17707d, #7fd6e2);
+}
+.email-note {
+  display: block;
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: light-dark(#596476, #b0bac8);
+}
+.email-done {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+.email-done strong {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.email-done:focus-visible,
+.email-done button:focus-visible,
+.email-submit:focus-visible {
+  outline: 2px solid light-dark(#1c68d8, #82b6ff);
+  outline-offset: 2px;
+}
+.email-done > svg {
+  color: light-dark(#087557, #74e4bb);
+}
+.email-done small {
+  font-size: 13px;
+  color: light-dark(#596476, #b0bac8);
+}
+.email-done button {
+  margin-top: 6px;
+  padding: 0 14px;
+  color: light-dark(#1b2330, #eef2f7);
+  background: light-dark(#eef2f6, #2d333c);
+}
+@container (width < 330px) {
+  .email-card {
+    padding: 20px 16px 16px;
+    border-radius: 18px;
+  }
+}

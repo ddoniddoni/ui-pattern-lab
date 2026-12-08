@@ -37,6 +37,9 @@ const scenes = {
   ),
   "modal-dialog": dynamic(() => import("@/patterns/modal-dialog/thumbnail")),
   drawer: dynamic(() => import("@/patterns/drawer/thumbnail")),
+  "command-palette": dynamic(
+    () => import("@/patterns/command-palette/thumbnail"),
+  ),
   "snap-bottom-sheet": dynamic(
     () => import("@/patterns/snap-bottom-sheet/thumbnail"),
   ),
@@ -47,6 +50,7 @@ const scenes = {
   tooltip: dynamic(() => import("@/patterns/tooltip/thumbnail")),
   tabs: dynamic(() => import("@/patterns/tabs/thumbnail")),
   accordion: dynamic(() => import("@/patterns/accordion/thumbnail")),
+  carousel: dynamic(() => import("@/patterns/carousel/thumbnail")),
   select: dynamic(() => import("@/patterns/select/thumbnail")),
   combobox: dynamic(() => import("@/patterns/combobox/thumbnail")),
   "date-range-picker": dynamic(
@@ -58,6 +62,14 @@ const scenes = {
   ),
   "password-field": dynamic(
     () => import("@/patterns/password-field/thumbnail"),
+  ),
+  "otp-input": dynamic(() => import("@/patterns/otp-input/thumbnail")),
+  "phone-input": dynamic(() => import("@/patterns/phone-input/thumbnail")),
+  "email-input": dynamic(() => import("@/patterns/email-input/thumbnail")),
+  "tag-input": dynamic(() => import("@/patterns/tag-input/thumbnail")),
+  "star-rating": dynamic(() => import("@/patterns/star-rating/thumbnail")),
+  "segmented-control": dynamic(
+    () => import("@/patterns/segmented-control/thumbnail"),
   ),
   "amount-input": dynamic(() => import("@/patterns/amount-input/thumbnail")),
   "form-validation": dynamic(
@@ -79,6 +91,7 @@ const scenes = {
   "copy-button": dynamic(() => import("@/patterns/copy-button/thumbnail")),
   pagination: dynamic(() => import("@/patterns/pagination/thumbnail")),
   breadcrumb: dynamic(() => import("@/patterns/breadcrumb/thumbnail")),
+  "tree-view": dynamic(() => import("@/patterns/tree-view/thumbnail")),
   "data-table": dynamic(() => import("@/patterns/data-table/thumbnail")),
   "reorderable-list": dynamic(
     () => import("@/patterns/reorderable-list/thumbnail"),

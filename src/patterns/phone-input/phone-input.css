@@ -1,0 +1,232 @@
+.phone-field {
+  --field-ink: light-dark(#1b2330, #eef2f7);
+  --field-muted: light-dark(#596476, #b0bac8);
+  --field-line: light-dark(#a9b3c1, #5d6878);
+  --field-focus: light-dark(#1c68d8, #82b6ff);
+  --field-error: light-dark(#bf3527, #ff9d90);
+  --field-warning: light-dark(#8a5a00, #f3c46b);
+  --field-bg: light-dark(#fff, #191d23);
+  display: grid;
+  gap: 6px;
+  color: var(--field-ink);
+}
+.phone-field label {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+.phone-field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1.5px solid var(--field-line);
+  border-radius: 10px;
+  background: var(--field-bg);
+  color: inherit;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+.phone-field input::placeholder {
+  font-weight: 400;
+  color: light-dark(#8a94a3, #7b8594);
+  opacity: 1;
+}
+.phone-field input:focus-visible {
+  outline: 2px solid var(--field-focus);
+  outline-offset: 1px;
+  border-color: var(--field-focus);
+}
+.phone-field[data-invalid] input {
+  border-color: var(--field-error);
+}
+.phone-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 21px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: var(--field-muted);
+}
+.phone-message svg {
+  flex: none;
+  margin-top: 2px;
+}
+.phone-message[data-tone="error"] {
+  color: var(--field-error);
+}
+.phone-message[data-tone="warning"] {
+  color: var(--field-warning);
+}
+
+.demo-surface.phone-scene {
+  background: light-dark(#ebf1f2, #121719);
+  padding: 20px 14px;
+  container-type: inline-size;
+}
+.phone-card {
+  width: min(100%, 400px);
+  padding: 26px 22px 22px;
+  border-radius: 22px;
+  color: light-dark(#1b2330, #eef2f7);
+  background: light-dark(#fff, #22262d);
+  box-shadow:
+    0 12px 38px #0d25480c,
+    0 2px 5px #122e4e05;
+  letter-spacing: -0.02em;
+}
+.phone-eyebrow {
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: light-dark(#17607a, #8fd0ea);
+}
+.phone-card h2 {
+  font-size: 22px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.phone-lead {
+  margin: 4px 0 18px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: light-dark(#596476, #b0bac8);
+}
+.phone-lead b {
+  font-weight: 650;
+  color: light-dark(#1b2330, #eef2f7);
+}
+.phone-card form {
+  display: grid;
+  gap: 12px;
+}
+/* 예약자 이름은 휴대폰 번호 입력과 같은 모양을 쓴다. */
+.phone-name {
+  display: grid;
+  gap: 6px;
+}
+.phone-name label {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+.phone-name input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1.5px solid light-dark(#a9b3c1, #5d6878);
+  border-radius: 10px;
+  background: light-dark(#fff, #191d23);
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  letter-spacing: 0;
+}
+.phone-name input:focus-visible {
+  outline: 2px solid light-dark(#1c68d8, #82b6ff);
+  outline-offset: 1px;
+  border-color: light-dark(#1c68d8, #82b6ff);
+}
+.phone-name[data-invalid] input {
+  border-color: light-dark(#bf3527, #ff9d90);
+}
+.phone-name-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 21px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: light-dark(#bf3527, #ff9d90);
+}
+.phone-name-message svg {
+  flex: none;
+  margin-top: 2px;
+}
+.phone-submit,
+.phone-done button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 700;
+}
+.phone-submit {
+  width: 100%;
+  margin-top: 4px;
+  color: light-dark(#fff, #0d2430);
+  background: light-dark(#17607a, #8fd0ea);
+}
+.phone-note {
+  display: block;
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: light-dark(#596476, #b0bac8);
+}
+.phone-done {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+.phone-done:focus-visible,
+.phone-card button:focus-visible {
+  outline: 2px solid light-dark(#1c68d8, #82b6ff);
+  outline-offset: 2px;
+}
+.phone-done > svg {
+  color: light-dark(#087557, #74e4bb);
+}
+.phone-number {
+  font-size: 22px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+.phone-sms {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  margin: 4px 0 0;
+  padding: 12px 14px;
+  border-radius: 14px 14px 14px 4px;
+  background: light-dark(#eef2f6, #2d333c);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.phone-sms figcaption {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 650;
+  color: light-dark(#596476, #b0bac8);
+}
+.phone-done small {
+  font-size: 13px;
+  color: light-dark(#596476, #b0bac8);
+}
+.phone-done button {
+  margin-top: 6px;
+  padding: 0 14px;
+  color: light-dark(#1b2330, #eef2f7);
+  background: light-dark(#eef2f6, #2d333c);
+}
+@container (width < 330px) {
+  .phone-card {
+    padding: 20px 16px 16px;
+    border-radius: 18px;
+  }
+}
