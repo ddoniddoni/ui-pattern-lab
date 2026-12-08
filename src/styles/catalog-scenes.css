@@ -1257,6 +1257,9 @@
 .mini-account-ok {
   color: #087557;
 }
+.mini-password-warn {
+  color: #bf3527;
+}
 .mini-password i {
   font-style: normal;
 }
