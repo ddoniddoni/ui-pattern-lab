@@ -1,0 +1,263 @@
+.line-chart {
+  --chart-line: light-dark(#1c68d8, #82b6ff);
+  --chart-area: light-dark(#1c68d814, #82b6ff1f);
+  --chart-grid: light-dark(#e2e7ee, #363d48);
+  --chart-reference: light-dark(#7d8796, #8792a2);
+  --chart-muted: light-dark(#596476, #b0bac8);
+  --chart-paper: light-dark(#fff, #22262d);
+  --chart-tip: light-dark(#1b2433, #edf2f8);
+  --chart-tip-ink: light-dark(#fff, #151a21);
+  container-type: inline-size;
+  font-variant-numeric: tabular-nums;
+}
+.line-chart-tip {
+  position: relative;
+  height: 34px;
+}
+.line-chart-tip span {
+  position: absolute;
+  bottom: 6px;
+  left: var(--x);
+  transform: translateX(calc(var(--x) * -1));
+  padding: 4px 9px;
+  border-radius: 7px;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.4;
+  color: var(--chart-tip-ink);
+  background: var(--chart-tip);
+}
+.line-chart-plot {
+  position: relative;
+  height: clamp(150px, 46cqw, 190px);
+  border-bottom: 1px solid var(--chart-grid);
+  border-radius: 2px;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: ew-resize;
+}
+.line-chart-plot:focus-visible {
+  outline: 2px solid var(--chart-line);
+  outline-offset: 6px;
+}
+.line-chart-plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.line-chart-area {
+  fill: var(--chart-area);
+}
+.line-chart-line {
+  fill: none;
+  stroke: var(--chart-line);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.line-chart-reference {
+  stroke: var(--chart-reference);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+  vector-effect: non-scaling-stroke;
+}
+.line-chart-guide {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--x);
+  width: 0;
+  border-left: 1px solid var(--chart-tip);
+  opacity: 0.45;
+  pointer-events: none;
+}
+.line-chart-dot {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: var(--chart-line);
+  box-shadow: 0 0 0 3px var(--chart-paper);
+  pointer-events: none;
+}
+.line-chart-ticks {
+  position: relative;
+  height: 26px;
+}
+.line-chart-ticks span {
+  position: absolute;
+  top: 6px;
+  left: var(--x);
+  transform: translateX(calc(var(--x) * -1));
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--chart-muted);
+}
+.line-chart-legend {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--chart-muted);
+}
+.line-chart-legend span {
+  width: 18px;
+  border-top: 1.5px dashed var(--chart-reference);
+}
+.line-chart-hint {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--chart-muted);
+  word-break: keep-all;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .line-chart:not([data-dragging]) :is(.line-chart-dot, .line-chart-guide) {
+    transition:
+      left 140ms ease-out,
+      top 140ms ease-out;
+  }
+  .line-chart:not([data-dragging]) .line-chart-tip span {
+    transition:
+      left 140ms ease-out,
+      transform 140ms ease-out;
+  }
+}
+
+.demo-surface.spending-scene {
+  background: light-dark(#eef3f9, #13171d);
+  padding: 20px 14px;
+  container-type: inline-size;
+}
+.spending-card {
+  width: min(100%, 440px);
+  border-radius: 24px;
+  padding: 24px 22px 18px;
+  color: light-dark(#1a2230, #f2f5f9);
+  background: light-dark(#fff, #22262d);
+  box-shadow:
+    0 12px 38px #0d25480c,
+    0 2px 5px #122e4e05;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+.spending-card h2 {
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 650;
+  color: light-dark(#596476, #b0bac8);
+}
+.spending-amount {
+  display: block;
+  margin-top: 2px;
+  font-size: clamp(28px, 9cqw, 34px);
+  line-height: 1.25;
+  font-weight: 760;
+  letter-spacing: -0.04em;
+}
+.spending-compare {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 24px;
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 600;
+  word-break: keep-all;
+  color: light-dark(#596476, #b0bac8);
+}
+.spending-compare[data-trend="up"] {
+  color: light-dark(#c23a2b, #ff9d90);
+}
+.spending-compare[data-trend="down"] {
+  color: light-dark(#1c68d8, #82b6ff);
+}
+.spending-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 14px 0 6px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  background: light-dark(#f3f6fa, #2b3038);
+}
+.spending-total b {
+  font-weight: 700;
+}
+.spending-table {
+  margin-top: 6px;
+  border-top: 1px solid light-dark(#e2e7ee, #363d48);
+}
+.spending-table summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  color: light-dark(#3d4757, #d2d9e3);
+}
+.spending-table summary:focus-visible,
+.spending-table-scroll:focus-visible {
+  outline: 2px solid light-dark(#1c68d8, #82b6ff);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.spending-table-scroll {
+  max-height: 220px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.spending-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.spending-table th,
+.spending-table td {
+  padding: 7px 4px;
+  text-align: left;
+  border-bottom: 1px solid light-dark(#edf1f5, #2f353e);
+}
+.spending-table thead th {
+  position: sticky;
+  top: 0;
+  font-size: 13px;
+  font-weight: 650;
+  color: light-dark(#596476, #b0bac8);
+  background: light-dark(#fff, #22262d);
+}
+.spending-table td:last-child,
+.spending-table thead th:last-child {
+  text-align: right;
+}
+.spending-table tbody th {
+  font-weight: 500;
+}
+.spending-table tr[aria-current] {
+  background: light-dark(#ebf3ff, #1d3150);
+}
+.spending-table tr[aria-current] :is(th, td) {
+  font-weight: 700;
+}
+@container (width < 330px) {
+  .spending-card {
+    border-radius: 20px;
+    padding: 20px 14px 14px;
+  }
+}

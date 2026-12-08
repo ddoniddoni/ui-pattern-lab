@@ -1083,3 +1083,118 @@
     left: 20%;
   }
 }
+.scene-line-chart {
+  --scene-bg: #dde8f6;
+  --dot: #b8c9e0;
+}
+.mini-chart {
+  width: 64%;
+  padding: 3.4cqw 4cqw 4cqw;
+  border-radius: 4cqw;
+  border: 1.5px solid #24314a;
+  background: #fff;
+  color: #24314a;
+  box-shadow: 1cqw 1.4cqw #1f36552b;
+  font-size: 3.7cqw;
+  line-height: 1.4;
+}
+.mini-chart strong {
+  display: block;
+  margin-bottom: 2.6cqw;
+}
+.mini-chart-plot {
+  position: relative;
+  height: 22cqw;
+}
+.mini-chart-plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.mini-chart-area {
+  fill: #1c68d81a;
+}
+.mini-chart-line {
+  fill: none;
+  stroke: #1c68d8;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.mini-chart-guide,
+.mini-chart-dot {
+  position: absolute;
+  left: 50%;
+  top: 30%;
+}
+.mini-chart-guide {
+  top: -1cqw;
+  bottom: 0;
+  border-left: 1px solid #24314a66;
+}
+.mini-chart-dot {
+  width: 3cqw;
+  height: 3cqw;
+  margin: -1.5cqw 0 0 -1.5cqw;
+  border-radius: 50%;
+  background: #1c68d8;
+  box-shadow: 0 0 0 0.8cqw #fff;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mini-chart-guide {
+    animation: mini-chart-guide 5s linear infinite;
+  }
+  .mini-chart-dot {
+    animation: mini-chart-dot 5s linear infinite;
+  }
+}
+/* 선의 꼭짓점 사이를 직선으로 이동해 점이 선 위에 머문다. */
+@keyframes mini-chart-guide {
+  0%,
+  100% {
+    left: 16.667%;
+  }
+  12.5%,
+  87.5% {
+    left: 33.333%;
+  }
+  25%,
+  75% {
+    left: 50%;
+  }
+  37.5%,
+  62.5% {
+    left: 66.667%;
+  }
+  50% {
+    left: 83.333%;
+  }
+}
+@keyframes mini-chart-dot {
+  0%,
+  100% {
+    left: 16.667%;
+    top: 50%;
+  }
+  12.5%,
+  87.5% {
+    left: 33.333%;
+    top: 60%;
+  }
+  25%,
+  75% {
+    left: 50%;
+    top: 30%;
+  }
+  37.5%,
+  62.5% {
+    left: 66.667%;
+    top: 43.333%;
+  }
+  50% {
+    left: 83.333%;
+    top: 20%;
+  }
+}
