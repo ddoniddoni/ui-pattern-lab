@@ -1,0 +1,573 @@
+.msf {
+  --msf-ink: light-dark(#1b2330, #eef2f7);
+  --msf-muted: light-dark(#596476, #b0bac8);
+  --msf-line: light-dark(#a9b3c1, #5d6878);
+  --msf-track: light-dark(#d5dce5, #3b434f);
+  --msf-focus: light-dark(#1c68d8, #82b6ff);
+  --msf-error: light-dark(#bf3527, #ff9d90);
+  --msf-accent: light-dark(#17607a, #8fd0ea);
+  --msf-accent-ink: light-dark(#fff, #0d2430);
+  --msf-accent-soft: light-dark(#e2f0f4, #1d3540);
+  --msf-bg: light-dark(#fff, #191d23);
+  --msf-soft: light-dark(#eef2f6, #2d333c);
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  color: var(--msf-ink);
+}
+
+/* 단계 목록: 진행 표시이면서 지나온 단계로 가는 버튼이다. */
+.msf-steps {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.msf-step {
+  position: relative;
+  min-width: 0;
+}
+.msf-step + .msf-step::before {
+  content: "";
+  position: absolute;
+  top: 20px;
+  right: calc(50% + 21px);
+  left: calc(-50% + 21px);
+  height: 2px;
+  border-radius: 1px;
+  background: var(--msf-track);
+  pointer-events: none;
+}
+.msf-step:not([data-state="locked"])::before {
+  background: var(--msf-accent);
+}
+.msf-step button {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 6px;
+  width: 100%;
+  min-height: 64px;
+  padding: 6px 2px;
+  border-radius: 10px;
+  color: var(--msf-muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+}
+.msf-step button:enabled {
+  cursor: pointer;
+}
+.msf-step button:disabled {
+  cursor: not-allowed;
+}
+.msf-step button:enabled:hover .msf-step-name {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.msf-step-name {
+  max-width: 100%;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.msf-dot {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1.5px dashed var(--msf-line);
+  border-radius: 50%;
+  background: var(--msf-bg);
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.msf-step:not([data-state="locked"]) button {
+  color: var(--msf-ink);
+}
+.msf-step:not([data-state="locked"]) .msf-dot {
+  border-style: solid;
+  border-color: var(--msf-accent);
+  color: var(--msf-accent);
+}
+.msf-step[data-state="done"] .msf-dot {
+  background: var(--msf-accent-soft);
+}
+.msf-step[data-state="current"] button {
+  font-weight: 750;
+}
+.msf-step[data-state="current"] .msf-dot {
+  background: var(--msf-accent);
+  color: var(--msf-accent-ink);
+  box-shadow: 0 0 0 4px var(--msf-accent-soft);
+}
+
+/* 모든 단계를 한 칸에 겹친다.
+   가장 긴 단계가 높이를 정해 버튼 줄이 움직이지 않는다. */
+.msf-panels {
+  display: grid;
+}
+.msf-panel {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  min-width: 0;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.msf-panel[data-active="false"] {
+  visibility: hidden;
+}
+/* float을 주면 legend가 테두리 위가 아닌 일반 칸으로 놓인다. */
+.msf-legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+}
+.msf-heading {
+  display: grid;
+  gap: 2px;
+  font-size: 19px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.msf-heading small {
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: var(--msf-accent);
+}
+.msf-heading:focus {
+  outline: none;
+}
+.msf-heading:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--msf-focus);
+  outline-offset: 3px;
+}
+
+/* 이전 버튼이 없는 첫 단계에서도
+   다음 버튼이 같은 자리에 있게 열을 비워 둔다. */
+.msf-actions {
+  display: grid;
+  grid-template-columns: minmax(92px, 30%) minmax(0, 1fr);
+  gap: 10px;
+}
+.msf-back,
+.msf-next {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 700;
+}
+.msf-back {
+  grid-column: 1;
+  background: var(--msf-soft);
+  color: var(--msf-ink);
+}
+.msf-next {
+  grid-column: 2;
+  background: var(--msf-accent);
+  color: var(--msf-accent-ink);
+}
+.msf button:focus-visible {
+  outline: 2px solid var(--msf-focus);
+  outline-offset: 2px;
+}
+
+/* 단계 안의 입력 */
+.msf-fields {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.msf-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.msf-field > label,
+.msf-group > legend {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+.msf input:not([type="radio"], [type="checkbox"]),
+.msf select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1.5px solid var(--msf-line);
+  border-radius: 10px;
+  background: var(--msf-bg);
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  letter-spacing: 0;
+}
+.msf input::placeholder {
+  color: light-dark(#8a94a3, #7b8594);
+  opacity: 1;
+}
+.msf input:not([type="radio"], [type="checkbox"]):focus-visible,
+.msf select:focus-visible {
+  border-color: var(--msf-focus);
+  outline: 2px solid var(--msf-focus);
+  outline-offset: 1px;
+}
+.msf input[aria-invalid="true"]:not([type="radio"]),
+.msf select[aria-invalid="true"] {
+  border-color: var(--msf-error);
+}
+.msf-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 21px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: var(--msf-muted);
+}
+.msf-message svg {
+  flex: none;
+  margin-top: 2px;
+}
+.msf-message[data-tone="error"] {
+  color: var(--msf-error);
+}
+.msf-group {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.msf-group > legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+}
+.msf-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.msf-select {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.msf-select label {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--msf-muted);
+}
+.msf-rooms {
+  display: grid;
+  gap: 8px;
+}
+.msf-room {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 8px 12px;
+  border: 1.5px solid var(--msf-track);
+  border-radius: 12px;
+  background: var(--msf-bg);
+  cursor: pointer;
+}
+.msf-room:has(input:checked) {
+  border-color: var(--msf-accent);
+  background: var(--msf-accent-soft);
+}
+.msf-group[data-invalid] .msf-room {
+  border-color: var(--msf-error);
+}
+.msf-room:has(input:focus-visible) {
+  outline: 2px solid var(--msf-focus);
+  outline-offset: 1px;
+}
+.msf-room input,
+.msf-check input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--msf-accent);
+}
+.msf-room input:focus-visible {
+  outline: none;
+}
+.msf-room-text {
+  display: grid;
+  min-width: 0;
+}
+.msf-room-text b {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.msf-room-text small {
+  font-size: 13px;
+  line-height: 1.4;
+  word-break: keep-all;
+  color: var(--msf-muted);
+}
+.msf-room-price {
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.msf-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.msf-check small {
+  margin-left: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--msf-muted);
+}
+.msf-check input:focus-visible {
+  outline: 2px solid var(--msf-focus);
+  outline-offset: 2px;
+}
+
+/* 확인 단계 */
+.msf-review {
+  display: grid;
+  margin: 0;
+  border-top: 1px solid var(--msf-track);
+}
+.msf-review-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--msf-track);
+}
+.msf-review-item dt {
+  grid-column: 1;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: var(--msf-muted);
+}
+.msf-review-item dd {
+  grid-column: 1;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.msf-review-item .msf-review-edit {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+}
+.msf-review-edit button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: var(--msf-soft);
+  color: var(--msf-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.msf-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 650;
+}
+.msf-total b {
+  font-size: 20px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .msf-panels[data-direction="forward"] .msf-panel[data-active="true"] {
+    animation: msf-enter-end 220ms ease-out;
+  }
+  .msf-panels[data-direction="back"] .msf-panel[data-active="true"] {
+    animation: msf-enter-start 220ms ease-out;
+  }
+  .msf-dot {
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease,
+      box-shadow 160ms ease;
+  }
+}
+@keyframes msf-enter-end {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+}
+@keyframes msf-enter-start {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+}
+
+.demo-surface.msf-scene {
+  background: light-dark(#e9f0f1, #121719);
+  padding: 20px 14px;
+  container-type: inline-size;
+}
+.msf-card {
+  width: min(100%, 440px);
+  padding: 26px 22px 20px;
+  border-radius: 22px;
+  color: light-dark(#1b2330, #eef2f7);
+  background: light-dark(#fff, #22262d);
+  box-shadow:
+    0 12px 38px #0d25480c,
+    0 2px 5px #122e4e05;
+  letter-spacing: -0.02em;
+}
+.msf-eyebrow {
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: light-dark(#17607a, #8fd0ea);
+}
+.msf-card h2 {
+  font-size: 22px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.msf-card h2:focus {
+  outline: none;
+}
+.msf-card h2:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid light-dark(#1c68d8, #82b6ff);
+  outline-offset: 3px;
+}
+.msf-lead {
+  margin: 4px 0 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: light-dark(#596476, #b0bac8);
+}
+.msf-note {
+  display: block;
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: light-dark(#596476, #b0bac8);
+}
+.msf-done {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+.msf-done:focus-visible,
+.msf-done button:focus-visible {
+  outline: 2px solid light-dark(#1c68d8, #82b6ff);
+  outline-offset: 2px;
+}
+.msf-done > svg {
+  color: light-dark(#087557, #74e4bb);
+}
+.msf-done-list {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  margin: 4px 0 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: light-dark(#eef2f6, #2d333c);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.msf-done-list div {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 8px;
+}
+.msf-done-list dt {
+  font-weight: 650;
+  color: light-dark(#596476, #b0bac8);
+}
+.msf-done-list dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.msf-done small {
+  font-size: 13px;
+  color: light-dark(#596476, #b0bac8);
+}
+.msf-done button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  margin-top: 6px;
+  padding: 0 14px;
+  border-radius: 10px;
+  color: light-dark(#1b2330, #eef2f7);
+  background: light-dark(#eef2f6, #2d333c);
+  font: inherit;
+  font-weight: 700;
+}
+@container (width < 400px) {
+  .msf-step button {
+    font-size: 12px;
+  }
+  .msf-room {
+    padding-inline: 10px;
+  }
+}
+@container (width < 330px) {
+  .msf-card {
+    padding: 20px 16px 16px;
+    border-radius: 18px;
+  }
+  .msf-actions {
+    grid-template-columns: minmax(84px, 34%) minmax(0, 1fr);
+  }
+}

@@ -4,16 +4,21 @@ import { proportionBarGuide } from "@/patterns/proportion-bar/guide";
 import { rankedListGuide } from "@/patterns/ranked-list/guide";
 import { statusBadgeGuide } from "@/patterns/status-badge/guide";
 import { inlineNoticeGuide } from "@/patterns/inline-notice/guide";
+import { notificationCenterGuide } from "@/patterns/notification-center/guide";
 import { stepIndicatorGuide } from "@/patterns/step-indicator/guide";
 import { descriptionListGuide } from "@/patterns/description-list/guide";
 import { activityTimelineGuide } from "@/patterns/activity-timeline/guide";
+import { diffViewerGuide } from "@/patterns/diff-viewer/guide";
 import { invoiceSummaryGuide } from "@/patterns/invoice-summary/guide";
 import { meetingCardGuide } from "@/patterns/meeting-card/guide";
 import { dailyAgendaGuide } from "@/patterns/daily-agenda/guide";
+import { monthCalendarGuide } from "@/patterns/month-calendar/guide";
+import { timeSlotPickerGuide } from "@/patterns/time-slot-picker/guide";
 import { timeZoneListGuide } from "@/patterns/time-zone-list/guide";
 import { usageGaugeGuide } from "@/patterns/usage-gauge/guide";
 import { uptimeHistoryGuide } from "@/patterns/uptime-history/guide";
 import { deploymentSummaryGuide } from "@/patterns/deployment-summary/guide";
+import { logViewerGuide } from "@/patterns/log-viewer/guide";
 import { modalGuide } from "@/patterns/modal-dialog/guide";
 import { drawerGuide } from "@/patterns/drawer/guide";
 import { lightboxGuide } from "@/patterns/lightbox/guide";
@@ -42,7 +47,10 @@ import { segmentedControlGuide } from "@/patterns/segmented-control/guide";
 import { passwordFieldGuide } from "@/patterns/password-field/guide";
 import { amountInputGuide } from "@/patterns/amount-input/guide";
 import { formValidationGuide } from "@/patterns/form-validation/guide";
+import { multiStepFormGuide } from "@/patterns/multi-step-form/guide";
 import { fileUploadGuide } from "@/patterns/file-upload/guide";
+import { imageCropperGuide } from "@/patterns/image-cropper/guide";
+import { signaturePadGuide } from "@/patterns/signature-pad/guide";
 import { toastGuide } from "@/patterns/toast/guide";
 import { loadingButtonGuide } from "@/patterns/loading-button/guide";
 import { pullToRefreshGuide } from "@/patterns/pull-to-refresh/guide";
@@ -68,6 +76,7 @@ import { radioGroupGuide } from "@/patterns/radio-group/guide";
 import { switchPatternGuide } from "@/patterns/switch/guide";
 import { sliderGuide } from "@/patterns/slider/guide";
 import { rangeSliderGuide } from "@/patterns/range-slider/guide";
+import { colorPickerGuide } from "@/patterns/color-picker/guide";
 import { timePickerGuide } from "@/patterns/time-picker/guide";
 import { numberStepperGuide } from "@/patterns/number-stepper/guide";
 import { progressBarGuide } from "@/patterns/progress-bar/guide";
@@ -79,16 +88,21 @@ export const guides = {
   "ranked-list": rankedListGuide,
   "status-badge": statusBadgeGuide,
   "inline-notice": inlineNoticeGuide,
+  "notification-center": notificationCenterGuide,
   "step-indicator": stepIndicatorGuide,
   "description-list": descriptionListGuide,
   "activity-timeline": activityTimelineGuide,
+  "diff-viewer": diffViewerGuide,
   "invoice-summary": invoiceSummaryGuide,
   "meeting-card": meetingCardGuide,
   "daily-agenda": dailyAgendaGuide,
+  "month-calendar": monthCalendarGuide,
+  "time-slot-picker": timeSlotPickerGuide,
   "time-zone-list": timeZoneListGuide,
   "usage-gauge": usageGaugeGuide,
   "uptime-history": uptimeHistoryGuide,
   "deployment-summary": deploymentSummaryGuide,
+  "log-viewer": logViewerGuide,
   "modal-dialog": modalGuide,
   drawer: drawerGuide,
   lightbox: lightboxGuide,
@@ -117,7 +131,10 @@ export const guides = {
   "segmented-control": segmentedControlGuide,
   "amount-input": amountInputGuide,
   "form-validation": formValidationGuide,
+  "multi-step-form": multiStepFormGuide,
   "file-upload": fileUploadGuide,
+  "image-cropper": imageCropperGuide,
+  "signature-pad": signaturePadGuide,
   toast: toastGuide,
   "loading-button": loadingButtonGuide,
   "pull-to-refresh": pullToRefreshGuide,
@@ -143,6 +160,7 @@ export const guides = {
   switch: switchPatternGuide,
   slider: sliderGuide,
   "range-slider": rangeSliderGuide,
+  "color-picker": colorPickerGuide,
   "time-picker": timePickerGuide,
   "number-stepper": numberStepperGuide,
   "progress-bar": progressBarGuide,

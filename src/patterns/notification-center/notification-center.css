@@ -1,0 +1,550 @@
+.noti-center {
+  --noti-ink: light-dark(#23262d, #eef1f5);
+  --noti-muted: light-dark(#5b626e, #b3bac6);
+  --noti-line: light-dark(#dcd6ca, #3d434d);
+  --noti-paper: light-dark(#fffdf8, #262a31);
+  --noti-hover: light-dark(#f4f0e7, #30353d);
+  --noti-unread: light-dark(#edf4fa, #22303d);
+  --noti-unread-hover: light-dark(#e1ecf6, #2a3a4a);
+  --noti-accent: light-dark(#1d5a86, #8cc8f0);
+  --noti-accent-ink: light-dark(#fff, #0f1d2b);
+  --noti-focus: light-dark(#1c68d8, #82b6ff);
+  --noti-badge: light-dark(#c2410c, #ffa477);
+  --noti-badge-ink: light-dark(#fff, #2b1206);
+  position: relative;
+  flex: none;
+  color: var(--noti-ink);
+  letter-spacing: -0.02em;
+}
+:where(.noti-center button) {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.noti-center :focus-visible {
+  outline: 2px solid var(--noti-focus);
+  outline-offset: 2px;
+}
+/* 패널은 넘치는 부분을 자르므로 안쪽 요소의 포커스 표시를 안으로 그린다. */
+.noti-panel :focus-visible {
+  outline-offset: -2px;
+}
+.noti-bell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: light-dark(#f1ede4, #30353d);
+}
+.noti-bell:hover,
+.noti-bell[aria-expanded="true"] {
+  background: light-dark(#e6dfd1, #3b414a);
+}
+.noti-badge {
+  position: absolute;
+  top: 3px;
+  right: 1px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  box-shadow: 0 0 0 2px var(--noti-paper);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 20px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  color: var(--noti-badge-ink);
+  background: var(--noti-badge);
+}
+.noti-panel {
+  --noti-width: min(384px, 100vw - 16px);
+  position: absolute;
+  z-index: 4;
+  top: calc(100% + 8px);
+  /* 화면 왼쪽 끝을 넘으면 8px 안쪽까지 오른쪽으로 민다. */
+  right: min(0px, var(--anchor-right, 100vw) - var(--noti-width) - 8px);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: var(--noti-width);
+  overflow: hidden;
+  border: 1px solid var(--noti-line);
+  border-radius: 18px;
+  background: var(--noti-paper);
+  box-shadow:
+    0 18px 44px light-dark(#1a14082e, #0000008c),
+    0 2px 6px light-dark(#1a140814, #00000059);
+  text-align: left;
+}
+.noti-panel[data-side="top"] {
+  top: auto;
+  bottom: calc(100% + 8px);
+}
+.noti-panel[hidden] {
+  display: none;
+}
+.noti-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 8px 4px 18px;
+}
+.noti-head h2 {
+  border-radius: 6px;
+  font-size: 18px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.noti-head h2:focus:not(:focus-visible) {
+  outline: none;
+}
+.noti-read-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--noti-accent);
+}
+.noti-read-all:hover:not([aria-disabled="true"]) {
+  background: var(--noti-hover);
+}
+.noti-read-all[aria-disabled="true"] {
+  color: var(--noti-muted);
+  cursor: default;
+}
+.noti-tabs {
+  display: flex;
+  flex: none;
+  gap: 4px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--noti-line);
+}
+.noti-tabs [role="tab"] {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 10px;
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
+  color: var(--noti-muted);
+}
+.noti-tabs [role="tab"][aria-selected="true"] {
+  color: var(--noti-ink);
+}
+.noti-tabs [role="tab"][aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 8px -1px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--noti-accent);
+}
+.noti-tab-count {
+  min-width: 22px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  background: light-dark(#efeae0, #353a43);
+}
+.noti-tabs [aria-selected="true"] .noti-tab-count {
+  color: light-dark(#14507a, #a8d6f5);
+  background: light-dark(#dcecf8, #1f3448);
+}
+/* 새 알림 버튼은 목록 위에 겹쳐 띄우므로 목록 자리는 그대로다. */
+.noti-body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+.noti-scroll {
+  flex: 1;
+  min-height: 0;
+  padding: 2px 8px 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.noti-new {
+  position: absolute;
+  z-index: 1;
+  top: 8px;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: max-content;
+  min-height: 44px;
+  margin-inline: auto;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--noti-accent-ink);
+  background: var(--noti-accent);
+  box-shadow: 0 6px 18px light-dark(#14325040, #00000080);
+}
+.noti-new:focus-visible {
+  outline-offset: 2px;
+}
+.noti-group h3 {
+  padding: 10px 10px 4px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--noti-muted);
+}
+.noti-group ul {
+  display: grid;
+  gap: 2px;
+}
+.noti-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+  border-radius: 12px;
+}
+.noti-row[data-unread] {
+  background: var(--noti-unread);
+}
+.noti-open {
+  display: grid;
+  flex: 1;
+  grid-template-columns: auto minmax(0, 1fr) 8px;
+  align-items: start;
+  gap: 10px;
+  min-width: 0;
+  min-height: 56px;
+  padding: 10px 4px 10px 10px;
+  border-radius: 12px;
+  text-align: left;
+}
+.noti-open:hover {
+  background: var(--noti-hover);
+}
+.noti-row[data-unread] .noti-open:hover {
+  background: var(--noti-unread-hover);
+}
+.noti-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  color: light-dark(#a8621f, #f0b878);
+  background: light-dark(#f6efe2, #3a3229);
+}
+.noti-text {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+.noti-text strong {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.noti-row[data-unread] .noti-text strong {
+  font-weight: 750;
+}
+.noti-text span,
+.noti-text small {
+  font-size: 13px;
+  line-height: 1.45;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  color: var(--noti-muted);
+}
+.noti-text small {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.noti-dot {
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 50%;
+}
+.noti-row[data-unread] .noti-dot {
+  background: var(--noti-accent);
+}
+.noti-dismiss {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-top: 6px;
+  border-radius: 10px;
+  color: var(--noti-muted);
+}
+.noti-dismiss:hover {
+  background: var(--noti-hover);
+  color: var(--noti-ink);
+}
+.noti-undo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 56px;
+  padding: 6px 6px 6px 14px;
+  overflow: hidden;
+  border: 1px dashed light-dark(#c9c1b0, #4a515c);
+  border-radius: 12px;
+}
+.noti-undo-text {
+  display: grid;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.noti-undo-text small {
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--noti-muted);
+}
+.noti-undo button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--noti-accent);
+}
+.noti-undo button:hover {
+  background: var(--noti-hover);
+}
+.noti-empty {
+  padding: 36px 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--noti-muted);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .noti-panel {
+    transform-origin: top right;
+    animation: noti-pop 140ms ease-out;
+  }
+  .noti-panel[data-side="top"] {
+    transform-origin: bottom right;
+  }
+  .noti-new {
+    animation: noti-drop 180ms ease-out;
+  }
+  .noti-badge {
+    animation: noti-badge 280ms ease-out;
+  }
+  .noti-row,
+  .noti-open {
+    transition: background-color 160ms;
+  }
+  /* 되돌릴 수 있는 남은 시간을 아래 막대로 보여 준다. */
+  .noti-undo-time {
+    position: absolute;
+    inset: auto 0 0;
+    height: 3px;
+    background: var(--noti-accent);
+    opacity: 0.55;
+    transform-origin: left;
+    animation: noti-undo-time 5s linear forwards;
+  }
+}
+@keyframes noti-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+@keyframes noti-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@keyframes noti-badge {
+  40% {
+    transform: scale(1.25);
+  }
+}
+@keyframes noti-undo-time {
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.demo-surface.noti-scene {
+  align-content: start;
+  padding: 20px 14px;
+  background: light-dark(#ece6da, #14161a);
+  container-type: inline-size;
+}
+.noti-shop {
+  display: grid;
+  gap: 16px;
+  width: min(100%, 560px);
+  padding: 20px;
+  border-radius: 20px;
+  color: light-dark(#23262d, #eef1f5);
+  background: light-dark(#fffdf8, #22252b);
+  box-shadow:
+    0 12px 38px #2a20100f,
+    0 2px 5px #2a201008;
+  letter-spacing: -0.02em;
+}
+.noti-shop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+/* 배지 테두리를 카드 바탕색과 맞춘다. */
+.noti-shop .noti-center {
+  --noti-paper: light-dark(#fffdf8, #22252b);
+}
+.noti-shop .noti-panel {
+  background: light-dark(#fffdf8, #262a31);
+}
+.noti-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: light-dark(#1d5a86, #8cc8f0);
+}
+.noti-shop-head h2 {
+  font-size: 22px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.noti-screen {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-height: 184px;
+  padding: 16px 18px;
+  border: 1px solid light-dark(#dcd6ca, #3d434d);
+  border-radius: 16px;
+  background: light-dark(#f8f4ec, #2a2d33);
+}
+.noti-screen-label {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: light-dark(#5b626e, #b3bac6);
+}
+.noti-screen h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 750;
+  line-height: 1.4;
+}
+.noti-screen-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  color: light-dark(#a8621f, #f0b878);
+  background: light-dark(#f1e6d3, #3a3229);
+}
+.noti-screen p {
+  font-size: 14px;
+  line-height: 1.55;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.noti-message {
+  min-height: 42px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: light-dark(#f3efe4, #2a2d33);
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.noti-arrive {
+  display: grid;
+  gap: 8px;
+}
+.noti-arrive button {
+  display: inline-flex;
+  justify-self: start;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: light-dark(#fff, #0f1d2b);
+  background: light-dark(#1d5a86, #8cc8f0);
+  cursor: pointer;
+}
+.noti-arrive button[aria-disabled="true"] {
+  color: light-dark(#4f5662, #c0c6d0);
+  background: light-dark(#e7e2d8, #343941);
+  cursor: default;
+}
+.noti-arrive button:focus-visible {
+  outline: 2px solid light-dark(#1c68d8, #82b6ff);
+  outline-offset: 2px;
+}
+.noti-arrive p,
+.noti-note {
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: light-dark(#5b626e, #b3bac6);
+}
+@container (width < 400px) {
+  .noti-shop {
+    padding: 16px 14px;
+    border-radius: 16px;
+  }
+  .noti-shop-head h2 {
+    font-size: 20px;
+  }
+  .noti-screen {
+    padding: 14px;
+  }
+}

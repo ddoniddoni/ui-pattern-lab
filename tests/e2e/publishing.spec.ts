@@ -72,16 +72,32 @@ test("공개 목록의 실제 소스와 공유 주소, 독립 데모의 색인 �
       ["Component", "component.tsx"],
       ["Usage", "demo.tsx"],
     ];
-    if (["combobox", "popover", "tooltip", "selection-menu"].includes(slug)) {
+    if (
+      [
+        "combobox",
+        "popover",
+        "tooltip",
+        "selection-menu",
+        "notification-center",
+      ].includes(slug)
+    ) {
       sources.push(["Placement", "../use-popup-placement.ts"]);
     }
-    if (slug === "date-range-picker") sources.push(["Calendar", "calendar.ts"]);
+    if (["date-range-picker", "month-calendar"].includes(slug))
+      sources.push(["Calendar", "calendar.ts"]);
     const helpers: Record<string, string> = {
       "mention-input": "mention.ts",
       lightbox: "photos.tsx",
       "table-of-contents": "reading-position.ts",
       "kanban-board": "kanban-move.ts",
       "activity-heatmap": "heatmap-calendar.ts",
+      "time-slot-picker": "slot-time.ts",
+      "multi-step-form": "stay-booking.ts",
+      "color-picker": "color.ts",
+      "image-cropper": "photos.tsx",
+      "signature-pad": "signature-strokes.ts",
+      "diff-viewer": "diff.ts",
+      "log-viewer": "log-lines.ts",
     };
     if (helpers[slug]) sources.push(["Helper", helpers[slug]]);
     if (

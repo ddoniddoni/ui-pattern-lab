@@ -1,0 +1,430 @@
+.signature-field {
+  --sign-ink: light-dark(#1b2330, #eef2f7);
+  --sign-muted: light-dark(#596476, #b0bac8);
+  --sign-line: light-dark(#a9b3c1, #5d6878);
+  --sign-edge: light-dark(#cfd6df, #3d4450);
+  --sign-focus: light-dark(#1c68d8, #82b6ff);
+  --sign-error: light-dark(#bf3527, #ff9d90);
+  --sign-warning: light-dark(#8a5a00, #f3c46b);
+  --sign-success: light-dark(#087557, #74e4bb);
+  --sign-bg: light-dark(#fff, #191d23);
+  --sign-track: light-dark(#e9edf2, #2a2f37);
+  --sign-thumb: light-dark(#fff, #48505d);
+  /* 서명 종이는 두 테마에서 같은 밝은 색이다. 캔버스 잉크 색도 하나로 고정한다. */
+  --sign-paper: #fffdf7;
+  --sign-pen: #1d2b4f;
+  container-type: inline-size;
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  color: var(--sign-ink);
+}
+.signature-label,
+.signature-name label {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+.signature-modes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 3px;
+  border: 1px solid var(--sign-edge);
+  border-radius: 12px;
+  background: var(--sign-track);
+}
+.signature-mode {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1.5px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 550;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: var(--sign-muted);
+  cursor: pointer;
+}
+.signature-mode svg {
+  flex: none;
+}
+/* 선택은 색만이 아니라 굵은 글자, 흰 배경과 테두리로도 구분한다. */
+.signature-mode[aria-checked="true"] {
+  border-color: light-dark(#a9b3c1, #6f7a8a);
+  background: var(--sign-thumb);
+  box-shadow: 0 1px 3px light-dark(#0f1d3824, #0000004d);
+  font-weight: 700;
+  color: var(--sign-ink);
+}
+@media (hover: hover) {
+  .signature-mode[aria-checked="false"]:hover {
+    color: var(--sign-ink);
+  }
+  .signature-tool:not([aria-disabled="true"]):hover {
+    background: light-dark(#f2f5f8, #262b33);
+  }
+}
+.signature-mode:focus-visible,
+.signature-tool:focus-visible {
+  outline: 2px solid var(--sign-focus);
+  outline-offset: 1px;
+}
+
+.signature-draw {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+.signature-paper {
+  position: relative;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  border: 1.5px dashed light-dark(#a9b3c1, #6f7a8a);
+  border-radius: 12px;
+  background: var(--sign-paper);
+}
+.signature-field[data-invalid] .signature-paper,
+.signature-field[data-invalid] .signature-name input {
+  border-color: var(--sign-error);
+  border-style: solid;
+}
+/* 캔버스의 픽셀 크기를 바꿔도 배치가 흔들리지 않게 상자에 꽉 채운다.
+   그리기는 이 영역에서만 한 손가락 스크롤을 막고, 두 손가락 확대는 남긴다. */
+.signature-paper canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  cursor: crosshair;
+}
+.signature-baseline {
+  position: absolute;
+  right: 8%;
+  bottom: 24%;
+  left: 8%;
+  border-top: 1.5px solid #c9d1dc;
+  pointer-events: none;
+}
+.signature-baseline::before {
+  content: "×";
+  content: "×" / "";
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  font-size: 18px;
+  line-height: 1;
+  color: #8a96a8;
+}
+.signature-placeholder {
+  position: absolute;
+  top: 30%;
+  right: 0;
+  left: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: center;
+  color: #5f6b7c;
+  pointer-events: none;
+}
+.signature-tools {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+.signature-tool {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 2px;
+  min-width: 60px;
+  min-height: 56px;
+  padding: 6px;
+  border: 1px solid var(--sign-edge);
+  border-radius: 10px;
+  background: var(--sign-bg);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.2;
+  color: var(--sign-ink);
+  cursor: pointer;
+}
+.signature-tool[aria-disabled="true"] {
+  color: var(--sign-muted);
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.signature-name {
+  display: grid;
+  gap: 6px;
+}
+.signature-name input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1.5px solid var(--sign-line);
+  border-radius: 10px;
+  background: var(--sign-bg);
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  letter-spacing: 0;
+}
+.signature-name input:focus-visible {
+  outline: 2px solid var(--sign-focus);
+  outline-offset: 1px;
+  border-color: var(--sign-focus);
+}
+.signature-typed {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 1;
+  margin-top: 2px;
+  padding-inline: 16px;
+}
+/* 외부 글꼴을 받지 않고 기기에 있는 필기체 계열 글꼴과 기울임으로 서명을 표현한다. */
+.signature-script {
+  font-family: "Snell Roundhand", "Segoe Script", "Nanum Pen Script", cursive;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: var(--sign-pen, #1d2b4f);
+  rotate: -4deg;
+}
+.signature-typed .signature-script {
+  max-width: 100%;
+  overflow: hidden;
+  padding-inline-end: 0.2em;
+  font-size: clamp(26px, 10cqw, 40px);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.signature-typed[data-empty] .signature-script {
+  font-size: 15px;
+  font-family: inherit;
+  font-style: normal;
+  color: #5f6b7c;
+  rotate: none;
+}
+
+.signature-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  /* 두 줄 자리를 미리 잡아 메시지가 바뀌어도 아래 버튼이 밀리지 않게 한다. */
+  min-height: 42px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: var(--sign-muted);
+}
+.signature-message svg {
+  flex: none;
+  margin-top: 2px;
+}
+.signature-message[data-tone="error"] {
+  color: var(--sign-error);
+}
+.signature-message[data-tone="warning"] {
+  color: var(--sign-warning);
+}
+.signature-message[data-tone="success"] {
+  color: var(--sign-success);
+}
+@container (width < 340px) {
+  .signature-draw {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .signature-tools {
+    display: flex;
+    justify-content: flex-end;
+  }
+  .signature-tool {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 12px;
+    font-size: 14px;
+  }
+}
+@container (width < 290px) {
+  .signature-mode svg {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .signature-mode,
+  .signature-tool {
+    transition:
+      color 160ms ease,
+      background-color 160ms ease;
+  }
+}
+@media (forced-colors: active) {
+  .signature-mode[aria-checked="true"] {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+.demo-surface.checkin-scene {
+  background: light-dark(#e8efea, #121816);
+  padding: 20px 14px;
+  container-type: inline-size;
+}
+.checkin-card {
+  width: min(100%, 440px);
+  padding: 26px 22px 22px;
+  border-radius: 22px;
+  color: light-dark(#1b2330, #eef2f7);
+  background: light-dark(#fff, #22262d);
+  box-shadow:
+    0 12px 38px #0d30200f,
+    0 2px 5px #0d302006;
+  letter-spacing: -0.02em;
+}
+.checkin-eyebrow {
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: light-dark(#0b7560, #6ee3c6);
+}
+.checkin-card h2 {
+  font-size: 22px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.checkin-lead {
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: light-dark(#596476, #b0bac8);
+}
+.checkin-card form {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+}
+.checkin-rules {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 12px 14px 12px 32px;
+  border-radius: 14px;
+  background: light-dark(#f3f6f4, #2a2f2d);
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: keep-all;
+  list-style: decimal;
+}
+.checkin-rules li::marker {
+  font-weight: 700;
+  color: light-dark(#0b7560, #6ee3c6);
+}
+.checkin-submit,
+.checkin-done button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 700;
+}
+.checkin-submit {
+  width: 100%;
+  color: light-dark(#fff, #10251f);
+  background: light-dark(#0b7560, #6ee3c6);
+}
+.checkin-note,
+.checkin-done small {
+  font-size: 13px;
+  line-height: 1.5;
+  color: light-dark(#596476, #b0bac8);
+}
+.checkin-note {
+  margin-top: -6px;
+}
+.checkin-done {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  margin-top: 16px;
+  font-size: 15px;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+.checkin-done:focus-visible,
+.checkin-card button:focus-visible {
+  outline: 2px solid light-dark(#1c68d8, #82b6ff);
+  outline-offset: 2px;
+}
+.checkin-done > svg {
+  color: light-dark(#087557, #74e4bb);
+}
+.checkin-preview {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid light-dark(#d9dee5, #3d4450);
+  border-radius: 14px;
+  background: #fffdf7;
+  color: #3b4658;
+}
+.checkin-preview svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+}
+.checkin-preview path {
+  fill: none;
+  stroke: #1d2b4f;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.checkin-preview .signature-script {
+  display: block;
+  padding: 18px 8px;
+  font-size: clamp(30px, 10cqw, 46px);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.checkin-preview figcaption {
+  padding-top: 8px;
+  border-top: 1px solid #d9dee5;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.checkin-done button {
+  margin-top: 4px;
+  padding: 0 14px;
+  color: light-dark(#1b2330, #eef2f7);
+  background: light-dark(#eef2f6, #2d333c);
+}
+@container (width < 330px) {
+  .checkin-card {
+    padding: 20px 16px 16px;
+    border-radius: 18px;
+  }
+}

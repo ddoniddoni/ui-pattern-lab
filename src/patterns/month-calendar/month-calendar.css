@@ -1,0 +1,428 @@
+.month-calendar {
+  --calendar-ink: light-dark(#1d2633, #eef2f7);
+  --calendar-muted: light-dark(#5b6676, #b0bac8);
+  --calendar-line: light-dark(#e1e6ec, #39404b);
+  --calendar-soft: light-dark(#f3f5f8, #2a3038);
+  --calendar-focus: light-dark(#1c68d8, #82b6ff);
+  --calendar-pick: light-dark(#eaf1fd, #243550);
+  --calendar-today: light-dark(#0f6e56, #7fdcbc);
+  --calendar-alert: light-dark(#b42318, #ffa294);
+  --calendar-alert-soft: light-dark(#fdecea, #4a2420);
+  --calendar-notice: light-dark(#94560a, #f5c46b);
+  --calendar-sunday: light-dark(#c2405d, #ff9fb4);
+  --calendar-saturday: light-dark(#3767d6, #8fb2ff);
+  --calendar-row: 104px;
+  container: month-calendar / inline-size;
+  width: 100%;
+  min-width: 0;
+  color: var(--calendar-ink);
+  font-variant-numeric: tabular-nums;
+}
+.month-calendar-chip,
+.month-calendar-dots i,
+.month-calendar-list li {
+  --tone: light-dark(#6b7686, #a3adbb);
+}
+.month-calendar [data-tone="blue"] {
+  --tone: light-dark(#3767d6, #8fb2ff);
+}
+.month-calendar [data-tone="green"] {
+  --tone: light-dark(#14805e, #6fd6ae);
+}
+.month-calendar [data-tone="amber"] {
+  --tone: light-dark(#b86e00, #f2bd5c);
+}
+.month-calendar [data-tone="rose"] {
+  --tone: light-dark(#c2405d, #ff9fb4);
+}
+.month-calendar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.month-calendar-title {
+  font-size: 18px;
+  font-weight: 750;
+  line-height: 1.4;
+}
+.month-calendar-turn {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  color: var(--calendar-ink);
+  background: var(--calendar-soft);
+  cursor: pointer;
+}
+.month-calendar-turn:focus-visible {
+  outline: 2px solid var(--calendar-focus);
+  outline-offset: 2px;
+}
+.month-calendar-grid {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--calendar-line);
+  border-radius: 14px;
+}
+.month-calendar-row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.month-calendar-weekday {
+  display: grid;
+  place-items: center;
+  height: 32px;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--calendar-muted);
+  background: var(--calendar-soft);
+}
+.month-calendar-weekday[data-weekday="0"] {
+  color: var(--calendar-sunday);
+}
+.month-calendar-weekday[data-weekday="6"] {
+  color: var(--calendar-saturday);
+}
+.month-calendar-cell {
+  min-width: 0;
+  border-top: 1px solid var(--calendar-line);
+}
+.month-calendar-cell + .month-calendar-cell {
+  border-left: 1px solid var(--calendar-line);
+}
+/* 칸 높이를 고정해 일정 수와 관계없이 모든 칸이 같은 크기다. */
+.month-calendar-cell button {
+  position: relative;
+  display: grid;
+  grid-template-rows: 20px 15px minmax(0, 1fr);
+  gap: 2px;
+  width: 100%;
+  height: var(--calendar-row);
+  padding: 5px 6px 6px;
+  border: 0;
+  overflow: hidden;
+  font: inherit;
+  text-align: start;
+  color: inherit;
+  background: transparent;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+.month-calendar-cell button[data-outside] {
+  background: var(--calendar-soft);
+}
+/* 앞뒤 달의 날은 흐리게 보이되 누를 수 있다. */
+.month-calendar-cell button[data-outside] > * {
+  opacity: 0.5;
+}
+.month-calendar-cell button[aria-current="date"] {
+  box-shadow: inset 0 0 0 2px var(--calendar-today);
+}
+.month-calendar-cell[aria-selected="true"] button {
+  background: var(--calendar-pick);
+  box-shadow: inset 0 0 0 2px var(--calendar-focus);
+}
+.month-calendar-cell[aria-selected="true"] button[aria-current="date"] {
+  box-shadow:
+    inset 0 0 0 2px var(--calendar-focus),
+    inset 0 0 0 4px var(--calendar-today);
+}
+.month-calendar-cell button:focus-visible {
+  z-index: 1;
+  outline: 3px solid var(--calendar-focus);
+  outline-offset: -3px;
+}
+@media (hover: hover) {
+  .month-calendar-cell[aria-selected="false"] button:hover {
+    background: light-dark(#f6f8fb, #262b33);
+  }
+}
+.month-calendar-date {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 20px;
+}
+.month-calendar-cell button[data-weekday="0"] .month-calendar-date {
+  color: var(--calendar-sunday);
+}
+.month-calendar-cell button[data-weekday="6"] .month-calendar-date {
+  color: var(--calendar-saturday);
+}
+.month-calendar-today {
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 16px;
+  color: light-dark(#fff, #0f241d);
+  background: var(--calendar-today);
+}
+.month-calendar-summary {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 11px;
+  line-height: 15px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--calendar-muted);
+}
+/* 만실은 색과 함께 글자로 보인다. */
+.month-calendar-cell button[data-tone="alert"] .month-calendar-summary {
+  justify-self: start;
+  padding: 0 5px;
+  border-radius: 4px;
+  font-weight: 700;
+  color: var(--calendar-alert);
+  background: var(--calendar-alert-soft);
+}
+.month-calendar-cell button[data-tone="notice"] .month-calendar-summary {
+  font-weight: 650;
+  color: var(--calendar-notice);
+}
+.month-calendar-events {
+  display: grid;
+  grid-auto-rows: 16px;
+  align-content: start;
+  gap: 2px;
+  min-width: 0;
+}
+.month-calendar-chip {
+  min-width: 0;
+  overflow: hidden;
+  padding: 0 4px;
+  border-inline-start: 3px solid var(--tone);
+  border-radius: 3px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 16px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  background: color-mix(in srgb, var(--tone) 14%, transparent);
+}
+.month-calendar-more {
+  padding-inline-start: 2px;
+  overflow: hidden;
+  font-size: 11px;
+  line-height: 16px;
+  white-space: nowrap;
+  color: var(--calendar-muted);
+}
+.month-calendar-dots {
+  display: none;
+}
+.month-calendar-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tone);
+}
+.month-calendar-agenda {
+  margin-top: 14px;
+  padding: 14px 16px 16px;
+  border-radius: 14px;
+  background: var(--calendar-soft);
+}
+.month-calendar-agenda-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: var(--calendar-muted);
+}
+.month-calendar-agenda-title strong {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--calendar-ink);
+}
+.month-calendar-agenda-title[data-tone="alert"] .month-calendar-agenda-summary {
+  padding: 0 6px;
+  border-radius: 5px;
+  font-weight: 700;
+  color: var(--calendar-alert);
+  background: var(--calendar-alert-soft);
+}
+.month-calendar-list {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.month-calendar-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  padding: 8px 10px;
+  border-inline-start: 3px solid var(--tone);
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: var(--calendar-muted);
+  background: light-dark(#fff, #1f242b);
+}
+.month-calendar-list strong {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--calendar-ink);
+}
+.month-calendar-kind {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--tone);
+}
+.month-calendar-empty {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--calendar-muted);
+}
+.month-calendar-agenda > .month-calendar-empty:only-child {
+  margin-top: 0;
+}
+.month-calendar-hint {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: var(--calendar-muted);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .month-calendar-cell button {
+    transition:
+      background-color 140ms ease-out,
+      box-shadow 140ms ease-out;
+  }
+}
+/* 좁은 칸에는 날짜와 점만 남기고, 고른 날의 일정은 아래 목록에서 본다. */
+@container month-calendar (width < 480px) {
+  /* 컨테이너 자신에는 이 조건이 닿지 않으므로 격자에서 높이를 바꾼다. */
+  .month-calendar-grid {
+    --calendar-row: 60px;
+    border-radius: 10px;
+  }
+  .month-calendar-weekday {
+    height: 28px;
+    font-size: 11px;
+  }
+  .month-calendar-cell button {
+    grid-template-rows: auto minmax(0, 1fr);
+    justify-items: center;
+    padding: 5px 1px 6px;
+    text-align: center;
+  }
+  .month-calendar-date {
+    flex-direction: column;
+    gap: 1px;
+    font-size: 13px;
+    line-height: 18px;
+  }
+  .month-calendar-today {
+    padding: 0 4px;
+    font-size: 10px;
+    line-height: 13px;
+  }
+  .month-calendar-events,
+  .month-calendar-summary {
+    display: none;
+  }
+  .month-calendar-dots {
+    display: flex;
+    align-self: end;
+    gap: 3px;
+  }
+  .month-calendar-cell button[data-tone="alert"] .month-calendar-summary {
+    display: block;
+    align-self: end;
+    justify-self: center;
+    padding: 0 3px;
+    font-size: 10px;
+    line-height: 13px;
+  }
+  .month-calendar-cell button[data-tone="alert"] .month-calendar-dots {
+    display: none;
+  }
+  .month-calendar-agenda {
+    padding: 12px 12px 14px;
+  }
+}
+
+.demo-surface.month-scene {
+  background: light-dark(#eef1f6, #13161b);
+  padding: 20px 14px;
+  container-type: inline-size;
+}
+.month-card {
+  width: min(100%, 920px);
+  padding: 24px 22px 20px;
+  border-radius: 22px;
+  color: light-dark(#1d2633, #eef2f7);
+  background: light-dark(#fff, #22262d);
+  box-shadow:
+    0 12px 38px #0d25480c,
+    0 2px 5px #122e4e05;
+  letter-spacing: -0.02em;
+}
+.month-eyebrow {
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: light-dark(#0f6e56, #7fdcbc);
+}
+.month-card h2 {
+  font-size: 22px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.month-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  margin: 14px 0 18px;
+}
+.month-summary div {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: light-dark(#f3f5f8, #2a3038);
+}
+.month-summary dt {
+  font-size: 13px;
+  line-height: 1.5;
+  color: light-dark(#5b6676, #b0bac8);
+}
+.month-summary dd {
+  margin: 2px 0 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+.month-note {
+  display: block;
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: light-dark(#5b6676, #b0bac8);
+}
+@container (width < 480px) {
+  .month-card {
+    padding: 20px 8px 16px;
+    border-radius: 18px;
+  }
+  .month-card > :not(.month-calendar) {
+    padding-inline: 6px;
+  }
+}

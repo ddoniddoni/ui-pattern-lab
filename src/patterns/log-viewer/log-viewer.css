@@ -1,0 +1,385 @@
+.log-viewer {
+  --log-ink: light-dark(#1b2330, #eef2f7);
+  --log-muted: light-dark(#596476, #b0bac8);
+  --log-border: light-dark(#d9dfe7, #3a414c);
+  --log-soft: light-dark(#eef2f7, #2b3039);
+  --log-field: light-dark(#fff, #1b1f25);
+  --log-panel: light-dark(#f8f9fb, #15181d);
+  --log-focus: light-dark(#1c68d8, #82b6ff);
+  --log-accent: light-dark(#1f5fc9, #8fbaff);
+  --log-accent-tint: light-dark(#e8f0fe, #22324b);
+  --log-info: light-dark(#2e6bb3, #8ec1ff);
+  --log-warn: light-dark(#94560a, #ffc46b);
+  --log-warn-tint: light-dark(#fff6e5, #3a2d16);
+  --log-error: light-dark(#bf3129, #ff9189);
+  --log-error-tint: light-dark(#fff0ee, #3c2220);
+  --log-mark: light-dark(#ffe48a, #6e5c14);
+  --log-ok: light-dark(#0b7a58, #7fe0bd);
+  container: log-viewer / inline-size;
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  color: var(--log-ink);
+}
+.log-viewer-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.log-viewer-levels {
+  display: flex;
+  gap: 6px;
+}
+.log-viewer-chip,
+.log-viewer-follow {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding-inline: 12px;
+  border: 1px solid var(--log-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--log-muted);
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.log-viewer-chip[data-level="info"] {
+  --level: var(--log-info);
+}
+.log-viewer-chip[data-level="warn"] {
+  --level: var(--log-warn);
+}
+.log-viewer-chip[data-level="error"] {
+  --level: var(--log-error);
+}
+/* 꺼진 칩은 빈 점, 켜진 칩은 채운 점으로 색과 함께 모양도 바꾼다. */
+.log-viewer-dot {
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--level);
+  border-radius: 50%;
+}
+.log-viewer-chip[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--log-soft);
+  color: var(--log-ink);
+}
+.log-viewer-chip[aria-pressed="true"] .log-viewer-dot {
+  background: var(--level);
+}
+.log-viewer-follow {
+  margin-left: auto;
+}
+.log-viewer-follow[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--log-accent-tint);
+  color: var(--log-accent);
+}
+.log-viewer-chip:focus-visible,
+.log-viewer-follow:focus-visible,
+.log-viewer-jump:focus-visible {
+  outline: 2px solid var(--log-focus);
+  outline-offset: 2px;
+}
+.log-viewer-search {
+  display: flex;
+  flex: 1 1 200px;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 44px;
+  padding-inline: 12px;
+  border: 1px solid var(--log-border);
+  border-radius: 12px;
+  background: var(--log-field);
+  color: var(--log-muted);
+}
+.log-viewer-search:focus-within {
+  outline: 2px solid var(--log-focus);
+  outline-offset: 1px;
+}
+.log-viewer-search svg {
+  flex: none;
+}
+.log-viewer-search input {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  border: 0;
+  background: transparent;
+  color: var(--log-ink);
+  font: inherit;
+  font-size: 16px;
+  outline: none;
+}
+.log-viewer-search input::placeholder {
+  color: var(--log-muted);
+}
+/* 검색 입력은 바뀌는 문구가 위아래 배치를 밀지 않도록 한 줄 높이를 고정한다. */
+.log-viewer-summary,
+.log-viewer-status {
+  min-height: 20px;
+  margin: 0;
+  overflow: hidden;
+  color: var(--log-muted);
+  font-size: 13px;
+  line-height: 20px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+.log-viewer-frame {
+  position: relative;
+  min-width: 0;
+}
+/* 줄의 offsetTop이 이 영역을 기준으로 잡히도록 position을 둔다.
+   브라우저의 자동 위치 고정은 끄고 직접 보정한다. */
+.log-viewer-scroll {
+  position: relative;
+  height: 320px;
+  overflow: auto;
+  overflow-anchor: none;
+  border: 1px solid var(--log-border);
+  border-radius: 14px;
+  background: var(--log-panel);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+}
+.log-viewer-lines {
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+}
+.log-viewer-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 0 4px 0 10px;
+  border-left: 3px solid transparent;
+}
+.log-viewer-line[data-level="info"] {
+  --level: var(--log-info);
+}
+.log-viewer-line[data-level="warn"] {
+  --level: var(--log-warn);
+  border-left-color: var(--log-warn);
+  background: var(--log-warn-tint);
+}
+.log-viewer-line[data-level="error"] {
+  --level: var(--log-error);
+  border-left-color: var(--log-error);
+  background: var(--log-error-tint);
+}
+/* 좁으면 시각과 수준 아래로 내용이 내려간다. 가로로 넘치지 않는다. */
+.log-viewer-text {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 10px;
+  min-width: 0;
+  padding-block: 7px;
+  line-height: 18px;
+}
+.log-viewer-time {
+  color: var(--log-muted);
+  font-variant-numeric: tabular-nums;
+}
+.log-viewer-level {
+  min-width: 2.4em;
+  color: var(--level);
+  font-family: system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 750;
+}
+.log-viewer-message {
+  flex: 1 1 16em;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.log-viewer-message mark {
+  border-radius: 3px;
+  background: var(--log-mark);
+  color: inherit;
+}
+.log-viewer-copy {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 32px;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--log-muted);
+}
+.log-viewer-copy:hover {
+  background: var(--log-soft);
+  color: var(--log-ink);
+}
+.log-viewer-copy[data-copied] {
+  color: var(--log-ok);
+}
+/* 스크롤 영역이 바깥 테두리를 자르므로 안쪽에 그린다. */
+.log-viewer-copy:focus-visible {
+  outline: 2px solid var(--log-focus);
+  outline-offset: -2px;
+}
+/* 손가락으로 누르는 화면에서는 줄과 버튼을 44px로 키운다. */
+@media (pointer: coarse) {
+  .log-viewer-copy {
+    height: 44px;
+  }
+  .log-viewer-text {
+    padding-block: 13px;
+  }
+}
+.log-viewer-empty {
+  margin: 0;
+  padding: 32px 16px;
+  color: var(--log-muted);
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+  word-break: keep-all;
+}
+/* 새 줄 버튼은 로그 위에 띄워 배치를 밀지 않는다. */
+.log-viewer-jump {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100% - 24px);
+  min-height: 44px;
+  padding-inline: 16px;
+  border-radius: 999px;
+  background: light-dark(#1f5fc9, #8fbaff);
+  color: light-dark(#fff, #0f1b2d);
+  box-shadow: 0 6px 18px #0f1b2d33;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.log-viewer-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@container log-viewer (width < 560px) {
+  .log-viewer-search {
+    flex-basis: 100%;
+    order: -1;
+  }
+  .log-viewer-chip {
+    padding-inline: 10px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .log-viewer-line {
+    animation: log-viewer-arrive 260ms ease-out;
+  }
+  .log-viewer-jump {
+    animation: log-viewer-jump 200ms ease-out;
+  }
+  .log-viewer-chip,
+  .log-viewer-follow,
+  .log-viewer-copy {
+    transition:
+      background-color 140ms,
+      color 140ms;
+  }
+}
+@keyframes log-viewer-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes log-viewer-jump {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+}
+
+.demo-surface.log-scene {
+  padding: 20px 12px;
+  background: light-dark(#eef0f3, #121417);
+  container-type: inline-size;
+}
+.log-demo-card {
+  width: min(100%, 760px);
+  padding: 22px 16px 14px;
+  border-radius: 22px;
+  background: light-dark(#fff, #21252c);
+  color: light-dark(#1b2330, #eef2f7);
+  box-shadow:
+    0 12px 38px #1b23300f,
+    0 2px 5px #1b233008;
+  letter-spacing: -0.02em;
+}
+.log-demo-eyebrow {
+  margin: 0 0 2px;
+  color: light-dark(#8a4b12, #ffbf85);
+  font-size: 13px;
+  font-weight: 650;
+}
+.log-demo-card h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.log-demo-lead {
+  margin: 4px 0 14px;
+  color: light-dark(#596476, #b0bac8);
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.log-demo-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 4px;
+}
+.log-demo-burst {
+  min-height: 44px;
+  padding-inline: 14px;
+  border: 1px solid light-dark(#d9dfe7, #3a414c);
+  border-radius: 12px;
+  background: light-dark(#f4f6f9, #2b3039);
+  color: light-dark(#1b2330, #eef2f7);
+  font-size: 14px;
+  font-weight: 650;
+}
+.log-demo-burst:focus-visible {
+  outline: 2px solid light-dark(#1c68d8, #82b6ff);
+  outline-offset: 2px;
+}
+.log-demo-note {
+  flex: 1 1 220px;
+  color: light-dark(#6a7484, #9da7b5);
+  font-size: 12.5px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+@container (width < 420px) {
+  .log-demo-card {
+    padding-inline: 10px;
+    border-radius: 18px;
+  }
+}

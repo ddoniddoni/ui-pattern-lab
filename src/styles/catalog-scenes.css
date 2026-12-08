@@ -3809,3 +3809,1776 @@
     border-color: #3a78d8;
   }
 }
+.scene-signature-pad {
+  --scene-bg: #e1ece5;
+  --dot: #c2d5c9;
+}
+.mini-sign {
+  display: grid;
+  gap: 2.4cqw;
+  width: 66%;
+  padding: 3.6cqw 4cqw 4cqw;
+  border: 1.5px solid #24314a;
+  border-radius: 4cqw;
+  background: #fff;
+  color: #24314a;
+  box-shadow: 1cqw 1.4cqw #1f3a2b2b;
+  font-size: 3.7cqw;
+  line-height: 1.4;
+}
+.mini-sign > b {
+  font-weight: 700;
+}
+.mini-sign-paper {
+  position: relative;
+  display: block;
+  aspect-ratio: 5 / 2;
+  border: 1px dashed #9aaca1;
+  border-radius: 2.4cqw;
+  background: #fffdf7;
+}
+.mini-sign-line {
+  position: absolute;
+  right: 8%;
+  bottom: 22%;
+  left: 8%;
+  border-top: 1px solid #c9d1dc;
+}
+.mini-sign-paper svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.mini-sign-ink {
+  fill: none;
+  stroke: #1d2b4f;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.mini-sign-done {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 1.2cqw;
+  padding: 0.8cqw 2.4cqw 0.8cqw 1.6cqw;
+  border-radius: 99px;
+  background: #e0f3e9;
+  color: #087557;
+  font-size: 3.4cqw;
+  font-weight: 700;
+  transform-origin: left center;
+}
+.mini-sign-done svg {
+  width: 3.4cqw;
+  height: 3.4cqw;
+  stroke-width: 3;
+}
+/* 움직임을 줄이면 서명이 다 그려지고 완료 표시가 붙은 장면에 멈춘다. */
+@media (prefers-reduced-motion: no-preference) {
+  .mini-sign-ink {
+    animation: mini-sign-draw 6s ease-in-out infinite;
+  }
+  .mini-sign-done {
+    animation: mini-sign-check 6s ease-out infinite;
+  }
+}
+@keyframes mini-sign-draw {
+  0%,
+  6% {
+    stroke-dashoffset: 1;
+  }
+  52%,
+  90% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+@keyframes mini-sign-check {
+  0%,
+  56% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  64%,
+  92% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+.scene-month-calendar {
+  --scene-bg: #e3e8f4;
+  --dot: #c2cbe0;
+}
+.mini-month {
+  display: grid;
+  gap: 1.6cqw;
+  width: 56%;
+  padding: 3cqw 3.2cqw 3.4cqw;
+  border: 1.5px solid #24314a;
+  border-radius: 4cqw;
+  background: #fff;
+  color: #24314a;
+  box-shadow: 1cqw 1.4cqw #1f36552b;
+  line-height: 1.2;
+}
+.mini-month-title {
+  font-size: 3.4cqw;
+  font-weight: 750;
+}
+.mini-month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.5cqw;
+}
+.mini-month-day {
+  display: grid;
+  grid-template-rows: 2.8cqw 1.6cqw;
+  justify-items: center;
+  align-items: center;
+  height: 5cqw;
+  border-radius: 1cqw;
+  font-size: 2.3cqw;
+  font-weight: 650;
+}
+.mini-month-day:nth-child(7n + 1) {
+  color: #c2405d;
+}
+.mini-month-day:nth-child(7n) {
+  color: #3767d6;
+}
+.mini-month-day[data-outside] {
+  opacity: 0.4;
+}
+.mini-month-day i {
+  display: block;
+  width: calc(var(--n) * 1.2cqw);
+  height: 0.9cqw;
+  background: radial-gradient(circle, #3767d6 0.42cqw, transparent 0.48cqw) 0
+    0 / 1.2cqw 0.9cqw repeat-x;
+}
+.mini-month-day em {
+  padding: 0 0.5cqw;
+  border-radius: 0.5cqw;
+  font-size: 1.6cqw;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.6cqw;
+  color: #b42318;
+  background: #fdecea;
+}
+.mini-month-day[data-picked] {
+  background: #eaf1fd;
+  outline: 0.5cqw solid #1c68d8;
+  outline-offset: -0.5cqw;
+}
+.mini-month-list {
+  display: grid;
+  gap: 0.8cqw;
+  padding: 1.6cqw 2cqw;
+  border-radius: 2cqw;
+  background: #f3f5f8;
+  font-size: 2.5cqw;
+}
+.mini-month-list b {
+  font-size: 2.7cqw;
+  font-weight: 700;
+}
+.mini-month-list b em {
+  margin-left: 0.6cqw;
+  padding: 0 0.8cqw;
+  border-radius: 0.6cqw;
+  font-style: normal;
+  color: #b42318;
+  background: #fdecea;
+}
+.mini-month-list span {
+  padding: 0.5cqw 1.4cqw;
+  border-left: 0.7cqw solid #3767d6;
+  border-radius: 0.8cqw;
+  font-weight: 650;
+  background: #fff;
+}
+.mini-month-list span[data-tone="green"] {
+  border-left-color: #14805e;
+}
+.mini-month-list small {
+  margin-left: 0.6cqw;
+  font-size: 2.1cqw;
+  color: #5b6676;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mini-month-day :is(i, em) {
+    animation: mini-month-mark 6s calc(var(--c) * 0.04s) infinite backwards;
+  }
+  .mini-month-day[data-picked] {
+    animation: mini-month-pick 6s infinite;
+  }
+  .mini-month-list {
+    animation: mini-month-open 6s infinite;
+  }
+}
+/* 칸마다 차례로 예약 점이 찍힌 뒤 한 날이 선택되고 아래 목록이 펼쳐진다.
+   움직임이 없으면 점과 선택, 목록이 모두 보이는 장면으로 멈춘다. */
+@keyframes mini-month-mark {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  7%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes mini-month-pick {
+  0%,
+  36% {
+    background: transparent;
+    outline-color: transparent;
+  }
+  42%,
+  94% {
+    background: #eaf1fd;
+    outline-color: #1c68d8;
+  }
+  100% {
+    background: transparent;
+    outline-color: transparent;
+  }
+}
+@keyframes mini-month-open {
+  0%,
+  42% {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+  }
+  54%,
+  94% {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+  100% {
+    opacity: 0;
+    clip-path: inset(0);
+  }
+}
+.scene-diff-viewer {
+  --scene-bg: #e9e4f2;
+  --dot: #cbc2dc;
+}
+.mini-diff {
+  display: grid;
+  gap: 2.4cqw;
+  width: 84cqw;
+  padding: 3.4cqw;
+  border: 1.5px solid #2b3245;
+  border-radius: 4cqw;
+  background: #fff;
+  color: #253046;
+  box-shadow: 1cqw 1.4cqw #2f254a29;
+  font-size: 3.1cqw;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+.mini-diff i,
+.mini-diff ins,
+.mini-diff del {
+  font-style: normal;
+}
+.mini-diff-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+}
+.mini-diff-head b {
+  font-size: 3.6cqw;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.mini-diff-count {
+  display: flex;
+  gap: 1.2cqw;
+  font-weight: 750;
+}
+.mini-diff-count i {
+  padding: 0.4cqw 1.4cqw;
+  border-radius: 1.2cqw;
+}
+.mini-diff-count [data-kind="add"] {
+  background: #dcf3e4;
+  color: #13693c;
+}
+.mini-diff-count [data-kind="del"] {
+  background: #fbe1df;
+  color: #b0312a;
+}
+.mini-diff-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow: hidden;
+  border: 1px solid #d9dee5;
+  border-radius: 2cqw;
+}
+.mini-diff-label {
+  padding: 1cqw 2cqw;
+  border-bottom: 1px solid #d9dee5;
+  background: #f5f6f8;
+  font-size: 2.6cqw;
+  font-weight: 700;
+  color: #596476;
+}
+.mini-diff-label:nth-child(2n),
+.mini-diff-row:nth-child(2n) {
+  border-left: 1px solid #d9dee5;
+}
+.mini-diff-row {
+  --row: #fff;
+  --mark: #fff;
+  position: relative;
+  min-width: 0;
+  height: 6.6cqw;
+  padding: 0 1.6cqw 0 4.4cqw;
+  overflow: hidden;
+  background: var(--row);
+  line-height: 6.6cqw;
+  white-space: nowrap;
+}
+.mini-diff-row[data-kind]::before {
+  position: absolute;
+  left: 1.4cqw;
+  font-weight: 800;
+}
+.mini-diff-row[data-kind="add"] {
+  --row: #e6f6eb;
+  --mark: #a8e3bc;
+}
+.mini-diff-row[data-kind="add"]::before {
+  content: "+";
+  color: #13693c;
+}
+.mini-diff-row[data-kind="del"] {
+  --row: #fdeceb;
+  --mark: #f5b9b4;
+}
+.mini-diff-row[data-kind="del"]::before {
+  content: "−";
+  color: #b0312a;
+}
+.mini-diff-row[data-kind="empty"] {
+  background: repeating-linear-gradient(
+    135deg,
+    #e3e7ec 0 1px,
+    transparent 1px 1.4cqw
+  );
+}
+.mini-diff-row :is(ins, del) {
+  padding-inline: 0.3cqw;
+  border-radius: 0.6cqw;
+  background: var(--mark);
+  text-decoration-thickness: 1px;
+}
+.mini-diff-row ins {
+  text-underline-offset: 0.6cqw;
+}
+/* 정지 화면에서는 줄 색과 낱말 강조가 모두 칠해진 비교 결과로 보인다. */
+@media (prefers-reduced-motion: no-preference) {
+  .mini-diff-row[data-kind="add"],
+  .mini-diff-row[data-kind="del"] {
+    animation: mini-diff-row 5.2s ease-in-out infinite;
+  }
+  .mini-diff-row[data-kind="add"]::before,
+  .mini-diff-row[data-kind="del"]::before {
+    animation: mini-diff-sign 5.2s ease-in-out infinite;
+  }
+  .mini-diff-row :is(ins, del) {
+    animation: mini-diff-mark 5.2s ease-in-out infinite;
+  }
+  .mini-diff-row[data-kind="add"] {
+    animation-delay: 0.12s;
+  }
+}
+@keyframes mini-diff-row {
+  0%,
+  12% {
+    background-color: #fff;
+  }
+  26%,
+  90% {
+    background-color: var(--row);
+  }
+  100% {
+    background-color: #fff;
+  }
+}
+@keyframes mini-diff-sign {
+  0%,
+  12% {
+    opacity: 0;
+  }
+  26%,
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes mini-diff-mark {
+  0%,
+  30% {
+    background-color: transparent;
+    text-decoration-color: transparent;
+  }
+  44%,
+  90% {
+    background-color: var(--mark);
+    text-decoration-color: currentColor;
+  }
+  100% {
+    background-color: transparent;
+    text-decoration-color: transparent;
+  }
+}
+.scene-time-slot-picker {
+  --scene-bg: #e2e8f1;
+  --dot: #c5cfdd;
+}
+.mini-slot {
+  display: grid;
+  gap: 2.4cqw;
+  width: 72%;
+  padding: 3.6cqw;
+  border: 1.5px solid #2b2f3a;
+  border-radius: 4cqw;
+  background: #fff;
+  color: #1b2330;
+  box-shadow: 1cqw 1.4cqw #1f2b4a2b;
+  font-size: 3.4cqw;
+  line-height: 1.4;
+}
+.mini-slot > b {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+}
+.mini-slot > b small {
+  padding: 0.3cqw 1.6cqw;
+  border-radius: 99px;
+  background: #e3edfb;
+  font-size: 2.6cqw;
+  font-weight: 700;
+  color: #1e5bb8;
+}
+.mini-slot-days {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.2cqw;
+}
+.mini-slot-days i {
+  display: grid;
+  justify-items: center;
+  padding: 0.6cqw 0;
+  border: 1px solid #cfd6df;
+  border-radius: 1.6cqw;
+  font-size: 2.4cqw;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #5a6577;
+}
+.mini-slot-days em {
+  font-size: 3.4cqw;
+  font-style: normal;
+  font-weight: 750;
+  color: #1b2330;
+}
+.mini-slot-days i[data-selected] {
+  border-color: #1e5bb8;
+  background: #1e5bb8;
+  color: #fff;
+}
+.mini-slot-days i[data-selected] em {
+  color: #fff;
+}
+.mini-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.2cqw;
+}
+.mini-slot-grid i {
+  display: grid;
+  place-items: center;
+  height: 7cqw;
+  border: 1px solid #cfd6df;
+  border-radius: 1.6cqw;
+  outline: 0.6cqw solid transparent;
+  outline-offset: 0.4cqw;
+  background-color: #fff;
+  font-size: 2.8cqw;
+  font-style: normal;
+  font-weight: 650;
+  color: #1b2330;
+}
+.mini-slot-grid i[data-closed] {
+  border-color: transparent;
+  background: repeating-linear-gradient(
+    -45deg,
+    #eef1f4 0 1.2cqw,
+    #dde2e8 1.2cqw 1.6cqw
+  );
+  font-size: 2.4cqw;
+  color: #7a8495;
+}
+/* 움직임이 없을 때는 1시간이 이어서 칠해진 마지막 장면을 보여 준다. */
+.mini-slot-grid i[data-step="start"] {
+  border-color: #1e5bb8;
+  background-color: #1e5bb8;
+  color: #fff;
+}
+.mini-slot-grid i[data-step="next"] {
+  border-color: #1e5bb8;
+  background-color: #e3edfb;
+  color: #1e5bb8;
+}
+.mini-slot-sum {
+  display: grid;
+  font-size: 2.8cqw;
+  font-weight: 700;
+}
+.mini-slot-sum i {
+  grid-area: 1 / 1;
+  font-style: normal;
+}
+.mini-slot-sum i:first-child {
+  color: #5a6577;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mini-slot-grid i[data-step="a"] {
+    animation: mini-slot-ring-a 6s ease-in-out infinite;
+  }
+  .mini-slot-grid i[data-step="b"] {
+    animation: mini-slot-ring-b 6s ease-in-out infinite;
+  }
+  .mini-slot-grid i[data-step="start"] {
+    animation: mini-slot-start 6s ease-in-out infinite;
+  }
+  .mini-slot-grid i[data-step="next"] {
+    animation: mini-slot-next 6s ease-in-out infinite;
+  }
+  .mini-slot-sum i:first-child {
+    animation: mini-slot-hint 6s steps(1) infinite;
+  }
+  .mini-slot-sum i:last-child {
+    animation: mini-slot-done 6s steps(1) infinite;
+  }
+}
+@keyframes mini-slot-ring-a {
+  0%,
+  6% {
+    outline-color: transparent;
+  }
+  9%,
+  28% {
+    outline-color: #1c68d8;
+  }
+  31%,
+  100% {
+    outline-color: transparent;
+  }
+}
+@keyframes mini-slot-ring-b {
+  0%,
+  31% {
+    outline-color: transparent;
+  }
+  34%,
+  50% {
+    outline-color: #1c68d8;
+  }
+  53%,
+  100% {
+    outline-color: transparent;
+  }
+}
+@keyframes mini-slot-start {
+  0%,
+  53% {
+    border-color: #cfd6df;
+    background-color: #fff;
+    color: #1b2330;
+  }
+  57%,
+  100% {
+    border-color: #1e5bb8;
+    background-color: #1e5bb8;
+    color: #fff;
+  }
+}
+@keyframes mini-slot-next {
+  0%,
+  61% {
+    border-color: #cfd6df;
+    background-color: #fff;
+    color: #1b2330;
+  }
+  65%,
+  100% {
+    border-color: #1e5bb8;
+    background-color: #e3edfb;
+    color: #1e5bb8;
+  }
+}
+@keyframes mini-slot-hint {
+  0% {
+    opacity: 1;
+  }
+  63%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes mini-slot-done {
+  0% {
+    opacity: 0;
+  }
+  63%,
+  100% {
+    opacity: 1;
+  }
+}
+.scene-image-cropper {
+  --scene-bg: #ece4d8;
+  --dot: #d3c7b5;
+}
+.mini-crop {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 3.6cqw;
+}
+.mini-crop-stage {
+  position: relative;
+  display: block;
+  width: 62cqw;
+  height: 40cqw;
+  overflow: hidden;
+  border-radius: 2.6cqw;
+  background: #262a31;
+  box-shadow: 0 1.6cqw 4cqw #3a2c1a33;
+}
+/* 4:3 사진이 1:1 틀의 높이를 꼭 채우는 크기(배율 1)에서 시작한다. */
+.mini-crop-photo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40cqw;
+  height: 30cqw;
+  background: linear-gradient(#f3e7d3, #e2cfb2);
+  transform: translate(-62%, -48%) scale(1.35);
+}
+.mini-crop-photo i {
+  position: absolute;
+  display: block;
+}
+.mini-crop-shelf {
+  top: 22%;
+  left: 4%;
+  width: 30%;
+  height: 40%;
+  background:
+    linear-gradient(#9a7552, #9a7552) 0 100% / 100% 10% no-repeat,
+    linear-gradient(90deg, #fbf7ee 0 30%, #e8b4a0 30% 55%, #b9d3e0 55%) 0 0 /
+      100% 90% no-repeat;
+}
+.mini-crop-body {
+  bottom: 0;
+  left: 42%;
+  width: 43%;
+  height: 32%;
+  border-radius: 50% 50% 0 0 / 70% 70% 0 0;
+  background: #3f6d8c;
+}
+.mini-crop-head {
+  top: 30%;
+  left: 52.5%;
+  width: 8.8cqw;
+  height: 8.8cqw;
+  border-radius: 50%;
+  background: #f0c6a0;
+  box-shadow: inset 0 1.8cqw #3b2c26;
+}
+.mini-crop-frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 30cqw;
+  height: 30cqw;
+  border: 0.5cqw solid #fff;
+  box-shadow: 0 0 0 40cqw #10131894;
+  background-image:
+    linear-gradient(#ffffff80, #ffffff80),
+    linear-gradient(#ffffff80, #ffffff80),
+    linear-gradient(#ffffff80, #ffffff80), linear-gradient(#ffffff80, #ffffff80);
+  background-position:
+    33.333% 0,
+    66.667% 0,
+    0 33.333%,
+    0 66.667%;
+  background-size:
+    0.25cqw 100%,
+    0.25cqw 100%,
+    100% 0.25cqw,
+    100% 0.25cqw;
+  background-repeat: no-repeat;
+  transform: translate(-50%, -50%);
+}
+.mini-crop-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 0.3cqw dashed #ffffffd9;
+  border-radius: 50%;
+}
+/* 정지 화면에서는 사진을 왼쪽으로 끌어 놓은 자리에 손이 남아 있다. */
+.mini-crop-hand {
+  position: absolute;
+  top: 50%;
+  left: 55%;
+  width: 7cqw;
+  height: 7cqw;
+  color: #26231f;
+  fill: #fffdf8;
+  stroke-width: 1.6;
+  filter: drop-shadow(0 0.4cqw 0.6cqw #0006);
+  transform: translateX(-4.8cqw);
+}
+.mini-crop-bar {
+  display: flex;
+  align-items: center;
+  gap: 2.4cqw;
+  width: 62cqw;
+  padding: 1.6cqw 2.8cqw;
+  border-radius: 4cqw;
+  background: #fffdf8;
+  box-shadow: 0 0.8cqw 2cqw #3a2c1a24;
+}
+.mini-crop-bar svg {
+  flex: none;
+  width: 4.4cqw;
+  height: 4.4cqw;
+  color: #5d574f;
+}
+.mini-crop-rail {
+  position: relative;
+  flex: 1;
+  height: 1cqw;
+  border-radius: 1cqw;
+  background: #e2d6c6;
+}
+.mini-crop-rail i {
+  position: absolute;
+  top: 50%;
+  left: 35%;
+  width: 3.6cqw;
+  height: 3.6cqw;
+  border: 0.8cqw solid #a84a2c;
+  border-radius: 50%;
+  background: #fff;
+  transform: translate(-50%, -50%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mini-crop-photo {
+    animation: mini-crop-photo 6s ease-in-out infinite;
+  }
+  .mini-crop-hand {
+    animation: mini-crop-hand 6s ease-in-out infinite;
+  }
+  .mini-crop-rail i {
+    animation: mini-crop-thumb 6s ease-in-out infinite;
+  }
+}
+/* 배율 1에서는 세로로 남는 곳이 없어 가로로만 끈 뒤 확대한다. */
+@keyframes mini-crop-photo {
+  0%,
+  12% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  34%,
+  46% {
+    transform: translate(-62%, -50%) scale(1);
+  }
+  66%,
+  88% {
+    transform: translate(-62%, -48%) scale(1.35);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+@keyframes mini-crop-hand {
+  0%,
+  6% {
+    opacity: 0;
+    transform: none;
+  }
+  12% {
+    opacity: 1;
+    transform: none;
+  }
+  34% {
+    opacity: 1;
+    transform: translateX(-4.8cqw);
+  }
+  42%,
+  100% {
+    opacity: 0;
+    transform: translateX(-4.8cqw);
+  }
+}
+@keyframes mini-crop-thumb {
+  0%,
+  46% {
+    left: 0%;
+  }
+  66%,
+  88% {
+    left: 35%;
+  }
+  100% {
+    left: 0%;
+  }
+}
+.scene-color-picker {
+  --scene-bg: #efe6da;
+  --dot: #d9c9b3;
+}
+.mini-color {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "picker sticker"
+    "picker hex";
+  align-items: center;
+  gap: 2cqw 4cqw;
+  width: 74%;
+  padding: 4cqw;
+  border: 1.5px solid #24314a;
+  border-radius: 4cqw;
+  background: #fff;
+  color: #24314a;
+  box-shadow: 1cqw 1.4cqw #4a321929;
+  line-height: 1.3;
+}
+.mini-color-picker {
+  display: grid;
+  grid-area: picker;
+  gap: 2.6cqw;
+}
+/* 색상 215도의 채도와 밝기 영역 */
+.mini-color-area {
+  position: relative;
+  height: 26cqw;
+  border-radius: 2cqw;
+  background:
+    linear-gradient(to top, #000, transparent),
+    linear-gradient(to right, #fff, hsl(215 100% 50%));
+}
+.mini-color-thumb {
+  position: absolute;
+  top: 28%;
+  left: 75%;
+  box-sizing: border-box;
+  width: 4.6cqw;
+  height: 4.6cqw;
+  margin: -2.3cqw 0 0 -2.3cqw;
+  border: 0.8cqw solid #fff;
+  border-radius: 50%;
+  background: #2e67b8;
+  box-shadow: 0 0 0 0.3cqw #000000b3;
+}
+.mini-color-hue {
+  position: relative;
+  height: 3cqw;
+  border-radius: 1.5cqw;
+  background: linear-gradient(
+    to right,
+    hsl(0 100% 50%),
+    hsl(60 100% 50%),
+    hsl(120 100% 50%),
+    hsl(180 100% 50%),
+    hsl(240 100% 50%),
+    hsl(300 100% 50%),
+    hsl(360 100% 50%)
+  );
+}
+.mini-color-hue i {
+  position: absolute;
+  top: 50%;
+  left: 59.9%;
+  box-sizing: border-box;
+  width: 4.2cqw;
+  height: 4.2cqw;
+  margin: -2.1cqw 0 0 -2.1cqw;
+  border: 0.8cqw solid #fff;
+  border-radius: 50%;
+  background: hsl(215 100% 50%);
+  box-shadow: 0 0 0 0.3cqw #000000b3;
+}
+/* 칼선을 점선으로 그린 원형 스티커 */
+.mini-color-sticker {
+  position: relative;
+  display: grid;
+  grid-area: sticker;
+  place-content: center;
+  width: 24cqw;
+  height: 24cqw;
+  border-radius: 50%;
+  background: #2e67b8;
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 1cqw 2.4cqw #0000002e;
+}
+.mini-color-sticker::after {
+  content: "";
+  position: absolute;
+  inset: 1.4cqw;
+  border: 0.4cqw dashed currentColor;
+  border-radius: 50%;
+  opacity: 0.5;
+}
+.mini-color-sticker b {
+  font-size: 5cqw;
+  font-weight: 800;
+}
+.mini-color-sticker small {
+  font-size: 3cqw;
+  font-weight: 600;
+}
+.mini-color-hex {
+  display: grid;
+  grid-area: hex;
+  justify-items: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 3.2cqw;
+  font-weight: 700;
+}
+.mini-color-hex i {
+  grid-area: 1 / 1;
+  font-style: normal;
+}
+.mini-color-light,
+.mini-color-deep {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mini-color-thumb {
+    animation: mini-color-thumb 6s ease-in-out infinite;
+  }
+  .mini-color-sticker {
+    animation: mini-color-sticker 6s ease-in-out infinite;
+  }
+  .mini-color-light {
+    animation: mini-color-light 6s steps(1) infinite;
+  }
+  .mini-color-mid {
+    animation: mini-color-mid 6s steps(1) infinite;
+  }
+  .mini-color-deep {
+    animation: mini-color-deep 6s steps(1) infinite;
+  }
+}
+/* 연한 파랑에서 시작해 가운데 파랑, 짙은 남색으로 옮겨 간 뒤 처음으로 돌아온다. */
+@keyframes mini-color-thumb {
+  0%,
+  22%,
+  100% {
+    top: 5%;
+    left: 30%;
+    background: #aac8f2;
+  }
+  33%,
+  55% {
+    top: 28%;
+    left: 75%;
+    background: #2e67b8;
+  }
+  66%,
+  88% {
+    top: 58%;
+    left: 85%;
+    background: #10366b;
+  }
+}
+@keyframes mini-color-sticker {
+  0%,
+  22%,
+  100% {
+    background: #aac8f2;
+    color: #1b2330;
+  }
+  33%,
+  55% {
+    background: #2e67b8;
+    color: #fff;
+  }
+  66%,
+  88% {
+    background: #10366b;
+    color: #fff;
+  }
+}
+@keyframes mini-color-light {
+  0% {
+    opacity: 1;
+  }
+  28% {
+    opacity: 0;
+  }
+  94% {
+    opacity: 1;
+  }
+}
+@keyframes mini-color-mid {
+  0% {
+    opacity: 0;
+  }
+  28% {
+    opacity: 1;
+  }
+  61% {
+    opacity: 0;
+  }
+}
+@keyframes mini-color-deep {
+  0% {
+    opacity: 0;
+  }
+  61% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+}
+.scene-multi-step-form {
+  --scene-bg: #dfecef;
+  --dot: #b8d0d6;
+}
+.mini-msf {
+  display: grid;
+  gap: 3cqw;
+  width: 64%;
+  padding: 4cqw;
+  border: 1.5px solid #24314a;
+  border-radius: 4cqw;
+  background: #fff;
+  color: #24314a;
+  box-shadow: 1cqw 1.4cqw #1f36552b;
+  font-size: 3.4cqw;
+  line-height: 1.3;
+}
+.mini-msf i,
+.mini-msf em {
+  font-style: normal;
+}
+.mini-msf-steps {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 2cqw;
+}
+/* 선은 첫 점과 마지막 점의 가운데를 잇는다. */
+.mini-msf-track {
+  position: absolute;
+  top: 50%;
+  right: 4.5cqw;
+  left: 4.5cqw;
+  height: 0.6cqw;
+  margin-top: -0.3cqw;
+  border-radius: 0.3cqw;
+  background: #d5dce5;
+}
+.mini-msf-fill {
+  display: block;
+  width: 33.333%;
+  height: 100%;
+  border-radius: inherit;
+  background: #17607a;
+}
+/* 점의 기본은 아직 가지 않은 단계다. */
+.mini-msf-dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 5cqw;
+  height: 5cqw;
+  border: 0.4cqw solid #a9b3c1;
+  border-radius: 50%;
+  background: #fff;
+  color: #596476;
+  font-size: 2.8cqw;
+  font-weight: 700;
+}
+/* 지나온 단계 */
+.mini-msf-dot-1 {
+  border-color: #17607a;
+  background: #e2f0f4;
+  color: #17607a;
+}
+/* 지금 단계 */
+.mini-msf-dot-2 {
+  border-color: #17607a;
+  background: #17607a;
+  color: #fff;
+  box-shadow: 0 0 0 0.9cqw #cfe6ed;
+}
+.mini-msf-stage {
+  display: grid;
+  overflow: hidden;
+}
+.mini-msf-card {
+  grid-area: 1 / 1;
+  display: grid;
+  gap: 1.6cqw;
+  min-width: 0;
+  opacity: 0;
+}
+.mini-msf-card-2 {
+  opacity: 1;
+}
+.mini-msf-card b {
+  font-size: 3.6cqw;
+}
+.mini-msf-card em {
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+  min-width: 0;
+  height: 7cqw;
+  padding-inline: 2.4cqw;
+  border: 1.5px solid #c3ccd8;
+  border-radius: 1.8cqw;
+  color: #3f4a5c;
+  font-size: 3.2cqw;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.mini-msf-pick::before,
+.mini-msf-option::before {
+  content: "";
+  flex: none;
+  width: 2.6cqw;
+  height: 2.6cqw;
+  border: 0.5cqw solid #a9b3c1;
+  border-radius: 50%;
+  background: #fff;
+}
+.mini-msf .mini-msf-pick {
+  border-color: #17607a;
+  background: #e2f0f4;
+  color: #17607a;
+}
+.mini-msf-pick::before {
+  border: 0.9cqw solid #17607a;
+}
+.mini-msf .mini-msf-check {
+  border-color: transparent;
+  background: #f1f4f7;
+}
+.mini-msf-check svg {
+  flex: none;
+  width: 3.4cqw;
+  height: 3.4cqw;
+  color: #087557;
+}
+.mini-msf-actions {
+  display: grid;
+  grid-template-columns: 30% minmax(0, 1fr);
+  gap: 2cqw;
+}
+.mini-msf-actions i {
+  display: grid;
+  place-items: center;
+  height: 7.4cqw;
+  border-radius: 1.8cqw;
+  background: #eef2f6;
+  font-weight: 700;
+}
+.mini-msf-actions .mini-msf-next {
+  background: #17607a;
+  color: #fff;
+}
+/* 8초 동안 네 단계를 2초씩 보여 준다.
+   카드는 오른쪽에서 들어와 왼쪽으로 넘어간다. */
+@media (prefers-reduced-motion: no-preference) {
+  .mini-msf-card {
+    animation: mini-msf-card 8s ease infinite both;
+  }
+  .mini-msf-card-2 {
+    animation-delay: 2s;
+  }
+  .mini-msf-card-3 {
+    animation-delay: 4s;
+  }
+  .mini-msf-card-4 {
+    animation-delay: 6s;
+  }
+  .mini-msf-fill {
+    animation: mini-msf-fill 8s ease infinite;
+  }
+  .mini-msf-dot-1 {
+    animation: mini-msf-dot-1 8s steps(1) infinite;
+  }
+  .mini-msf-dot-2 {
+    animation: mini-msf-dot-2 8s steps(1) infinite;
+  }
+  .mini-msf-dot-3 {
+    animation: mini-msf-dot-3 8s steps(1) infinite;
+  }
+  .mini-msf-dot-4 {
+    animation: mini-msf-dot-4 8s steps(1) infinite;
+  }
+  .mini-msf-next {
+    animation: mini-msf-press 2s ease infinite;
+  }
+}
+@keyframes mini-msf-card {
+  0% {
+    opacity: 0;
+    transform: translateX(45%);
+  }
+  5%,
+  22% {
+    opacity: 1;
+    transform: none;
+  }
+  27%,
+  100% {
+    opacity: 0;
+    transform: translateX(-45%);
+  }
+}
+@keyframes mini-msf-fill {
+  0%,
+  22% {
+    width: 0;
+  }
+  27%,
+  47% {
+    width: 33.333%;
+  }
+  52%,
+  72% {
+    width: 66.667%;
+  }
+  77%,
+  100% {
+    width: 100%;
+  }
+}
+@keyframes mini-msf-dot-1 {
+  0% {
+    border-color: #17607a;
+    background: #17607a;
+    color: #fff;
+    box-shadow: 0 0 0 0.9cqw #cfe6ed;
+  }
+  25% {
+    border-color: #17607a;
+    background: #e2f0f4;
+    color: #17607a;
+    box-shadow: none;
+  }
+}
+@keyframes mini-msf-dot-2 {
+  0% {
+    border-color: #a9b3c1;
+    background: #fff;
+    color: #596476;
+    box-shadow: none;
+  }
+  25% {
+    border-color: #17607a;
+    background: #17607a;
+    color: #fff;
+    box-shadow: 0 0 0 0.9cqw #cfe6ed;
+  }
+  50% {
+    border-color: #17607a;
+    background: #e2f0f4;
+    color: #17607a;
+    box-shadow: none;
+  }
+}
+@keyframes mini-msf-dot-3 {
+  0% {
+    border-color: #a9b3c1;
+    background: #fff;
+    color: #596476;
+    box-shadow: none;
+  }
+  50% {
+    border-color: #17607a;
+    background: #17607a;
+    color: #fff;
+    box-shadow: 0 0 0 0.9cqw #cfe6ed;
+  }
+  75% {
+    border-color: #17607a;
+    background: #e2f0f4;
+    color: #17607a;
+    box-shadow: none;
+  }
+}
+@keyframes mini-msf-dot-4 {
+  0% {
+    border-color: #a9b3c1;
+    background: #fff;
+    color: #596476;
+    box-shadow: none;
+  }
+  75% {
+    border-color: #17607a;
+    background: #17607a;
+    color: #fff;
+    box-shadow: 0 0 0 0.9cqw #cfe6ed;
+  }
+}
+@keyframes mini-msf-press {
+  0%,
+  80%,
+  100% {
+    transform: none;
+    background: #17607a;
+  }
+  88% {
+    transform: scale(0.94);
+    background: #0f4a5f;
+  }
+}
+.scene-notification-center {
+  --scene-bg: #e4ebf1;
+  --dot: #c3d0db;
+}
+.mini-noti {
+  display: grid;
+  width: 66%;
+  color: #23262d;
+  font-size: 3cqw;
+  line-height: 1.3;
+}
+.mini-noti-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 10.4cqw;
+  padding: 0 2cqw 0 3cqw;
+  border: 1.5px solid #2b2f38;
+  border-radius: 3cqw;
+  background: #fffdf8;
+  box-shadow: 1cqw 1.4cqw #3a2c1230;
+}
+.mini-noti-bar b {
+  font-size: 3.4cqw;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.mini-noti-bell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 7.2cqw;
+  height: 7.2cqw;
+  border-radius: 2cqw;
+  background: #ece4d6;
+}
+.mini-noti-bell svg {
+  width: 4.2cqw;
+  height: 4.2cqw;
+  color: #23262d;
+}
+.mini-noti-badge {
+  position: absolute;
+  top: -1.4cqw;
+  right: -1.6cqw;
+  width: 4.4cqw;
+  height: 4.4cqw;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #c2410c;
+  box-shadow: 0 0 0 0.5cqw #fffdf8;
+  color: #fff;
+  font-size: 2.6cqw;
+  font-weight: 800;
+  line-height: 4.4cqw;
+  text-align: center;
+}
+/* 숫자 띠를 올려 1, 2, 3, 2 차례로 보여 준다. 정지 화면은 마지막 2다. */
+.mini-noti-count {
+  display: grid;
+  transform: translateY(-13.2cqw);
+}
+.mini-noti-count i {
+  height: 4.4cqw;
+  font-style: normal;
+}
+.mini-noti-panel {
+  display: grid;
+  justify-self: end;
+  gap: 0.8cqw;
+  width: 82%;
+  margin-top: 2.2cqw;
+  padding: 1.8cqw;
+  border: 1.5px solid #2b2f38;
+  border-radius: 3cqw;
+  background: #fff;
+  box-shadow: 0 2cqw 4cqw #1a14082e;
+  transform-origin: top right;
+}
+.mini-noti-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.4cqw 1cqw 0;
+}
+.mini-noti-head b {
+  font-size: 3.2cqw;
+  font-weight: 750;
+}
+.mini-noti-head em {
+  font-size: 2.5cqw;
+  font-style: normal;
+  font-weight: 700;
+  color: #1d5a86;
+}
+.mini-noti-tabs {
+  display: flex;
+  gap: 2.4cqw;
+  padding: 0 1cqw 1cqw;
+  border-bottom: 1px solid #e3ddd1;
+  font-size: 2.5cqw;
+  color: #5b626e;
+}
+.mini-noti-tabs i {
+  font-style: normal;
+  font-weight: 650;
+}
+.mini-noti-tabs .mini-noti-tab-on {
+  color: #23262d;
+  box-shadow: 0 1cqw 0 -0.3cqw #1d5a86;
+}
+.mini-noti-row {
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+  height: 6.8cqw;
+  padding: 0 1.6cqw;
+  border-radius: 1.8cqw;
+}
+.mini-noti-row svg {
+  flex: none;
+  width: 3.4cqw;
+  height: 3.4cqw;
+  color: #a8621f;
+}
+.mini-noti-row b {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 2.8cqw;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.mini-noti-dot {
+  flex: none;
+  width: 1.6cqw;
+  height: 1.6cqw;
+  border-radius: 50%;
+  background: #1d5a86;
+}
+.mini-noti-unread {
+  background: #edf4fa;
+}
+.mini-noti-unread b {
+  font-weight: 750;
+}
+/* 정지 화면은 첫 알림을 열어 읽음으로 바뀐 장면이다. */
+.mini-noti-target .mini-noti-dot {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mini-noti-count {
+    animation: mini-noti-count 7s steps(1) infinite;
+  }
+  .mini-noti-badge {
+    animation: mini-noti-badge 7s ease-out infinite;
+  }
+  .mini-noti-panel {
+    animation: mini-noti-panel 7s ease-out infinite;
+  }
+  .mini-noti-target {
+    animation: mini-noti-target 7s ease-out infinite;
+  }
+  .mini-noti-target b {
+    animation: mini-noti-target-text 7s steps(1) infinite;
+  }
+  .mini-noti-target .mini-noti-dot {
+    animation: mini-noti-dot 7s ease-out infinite;
+  }
+}
+@keyframes mini-noti-count {
+  0% {
+    transform: none;
+  }
+  12% {
+    transform: translateY(-4.4cqw);
+  }
+  24% {
+    transform: translateY(-8.8cqw);
+  }
+  56%,
+  100% {
+    transform: translateY(-13.2cqw);
+  }
+}
+@keyframes mini-noti-badge {
+  0%,
+  9%,
+  15%,
+  21%,
+  27%,
+  53%,
+  59%,
+  100% {
+    transform: none;
+  }
+  12%,
+  24%,
+  56% {
+    transform: scale(1.3);
+  }
+}
+@keyframes mini-noti-panel {
+  0%,
+  32% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  38%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+@keyframes mini-noti-target {
+  0%,
+  44% {
+    background: #edf4fa;
+  }
+  50% {
+    background: #dbe8f4;
+  }
+  56%,
+  100% {
+    background: transparent;
+  }
+}
+@keyframes mini-noti-target-text {
+  0% {
+    font-weight: 750;
+  }
+  56%,
+  100% {
+    font-weight: 600;
+  }
+}
+@keyframes mini-noti-dot {
+  0%,
+  52% {
+    opacity: 1;
+    transform: none;
+  }
+  58%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+.scene-log-viewer {
+  --scene-bg: #e3e8ef;
+  --dot: #c2cad6;
+}
+.mini-log {
+  display: grid;
+  gap: 2.4cqw;
+  width: 74cqw;
+  padding: 3cqw;
+  border: 1.5px solid #2b3245;
+  border-radius: 4cqw;
+  background: #fff;
+  color: #253046;
+  box-shadow: 1cqw 1.4cqw #1f2a3d29;
+  font-size: 2.8cqw;
+  line-height: 1.2;
+}
+.mini-log i,
+.mini-log b {
+  font-style: normal;
+}
+.mini-log [data-level="info"] {
+  --c: #2e6bb3;
+  --bar: #b7c6da;
+}
+.mini-log [data-level="warn"] {
+  --c: #b06a12;
+  --bar: #e2b673;
+}
+.mini-log [data-level="error"] {
+  --c: #bf3129;
+  --bar: #e79a94;
+}
+.mini-log-chips {
+  display: flex;
+  gap: 1.4cqw;
+}
+.mini-log-chips i {
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+  padding: 0.9cqw 2.2cqw;
+  border-radius: 9cqw;
+  background: #eef2f7;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.mini-log-chips i::before {
+  content: "";
+  width: 1.6cqw;
+  height: 1.6cqw;
+  border-radius: 50%;
+  background: var(--c);
+}
+.mini-log-box {
+  position: relative;
+  display: block;
+  height: 31cqw;
+  overflow: hidden;
+  border: 1px solid #d9dfe7;
+  border-radius: 2.4cqw;
+  background: #f8f9fb;
+}
+/* 움직임이 없을 때는 위로 올려 멈춘 로그와 새 줄 버튼이 보인다. */
+.mini-log-track {
+  display: grid;
+  padding-block: 0.5cqw;
+  transform: translateY(-20cqw);
+}
+.mini-log-line {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  height: 5cqw;
+  padding-inline: 2cqw 2.4cqw;
+  border-left: 0.6cqw solid transparent;
+}
+.mini-log-line[data-level="warn"] {
+  border-left-color: var(--c);
+  background: #fff6e5;
+}
+.mini-log-line[data-level="error"] {
+  border-left-color: var(--c);
+  background: #fff0ee;
+}
+.mini-log-line i,
+.mini-log-line b {
+  flex: none;
+  height: 1.3cqw;
+  border-radius: 1cqw;
+}
+.mini-log-line i {
+  width: 9cqw;
+  background: #c9d0db;
+}
+.mini-log-line b {
+  width: var(--w);
+  max-width: 70%;
+  background: var(--bar);
+}
+.mini-log-new {
+  position: absolute;
+  bottom: 2cqw;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+  padding: 1.2cqw 2.8cqw;
+  border-radius: 9cqw;
+  background: #1f5fc9;
+  color: #fff;
+  box-shadow: 0 1cqw 2.4cqw #0f1b2d33;
+  font-weight: 700;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.mini-log .mini-log-new svg {
+  width: 3cqw;
+  height: 3cqw;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mini-log-track {
+    animation: mini-log-flow 6s infinite;
+  }
+  .mini-log-new {
+    animation: mini-log-new 6s ease infinite;
+  }
+}
+@keyframes mini-log-flow {
+  0% {
+    transform: translateY(0);
+    animation-timing-function: linear;
+  }
+  45%,
+  100% {
+    transform: translateY(-20cqw);
+  }
+}
+@keyframes mini-log-new {
+  0%,
+  50% {
+    opacity: 0;
+    transform: translate(-50%, 2cqw);
+  }
+  58%,
+  92% {
+    opacity: 1;
+    transform: translateX(-50%);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%);
+  }
+}
