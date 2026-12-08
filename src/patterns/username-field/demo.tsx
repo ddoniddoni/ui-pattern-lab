@@ -12,12 +12,12 @@ import {
 const taken = new Set(["admin", "lodge", "mistlake", "guest01"]);
 const rules: UsernameRule[] = [
   {
-    label: "4~16자",
+    label: "4~16자로 입력해 주세요",
     test: (value) => value.length >= 4 && value.length <= 16,
   },
-  { label: "영문 소문자로 시작", test: (value) => /^[a-z]/.test(value) },
+  { label: "영문 소문자로 시작해 주세요", test: (value) => /^[a-z]/.test(value) },
   {
-    label: "영문 소문자, 숫자, 밑줄(_)만 사용",
+    label: "영문 소문자, 숫자, 밑줄(_)만 써 주세요",
     test: (value) => /^[a-z0-9_]+$/.test(value),
   },
 ];
@@ -119,7 +119,7 @@ export default function UsernameFieldDemo() {
               }}
               onBlur={() => setTouched(true)}
               rules={rules}
-              hint="로그인할 때 쓰는 이름이에요. 가입 후에는 바꿀 수 없어요."
+              hint="영문 소문자로 시작하는 4~16자로 만들어 주세요. 가입 후에는 바꿀 수 없어요."
               status={status}
               error={submitError ?? ruleError}
             />

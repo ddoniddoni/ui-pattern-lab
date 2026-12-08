@@ -50,29 +50,30 @@ export function PasswordField({
   const [capsLock, setCapsLock] = useState(false);
   const [composing, setComposing] = useState(false);
   const korean = composing || hangul.test(value);
-  // 입력 중에 바로 고칠 수 있는 안내를 오류보다 먼저 보여 준다.
-  const message = capsLock
-    ? { tone: "warning", text: "Caps Lock이 켜져 있어요." }
-    : korean
-      ? { tone: "warning", text: "한글이 입력됐어요. 한/영 키를 확인해 주세요." }
-      : error
-        ? { tone: "error", text: error }
-        : success
-          ? { tone: "success", text: success }
-          : { tone: "hint", text: hint ?? "" };
-  const Icon =
-    message.tone === "error"
-      ? CircleX
-      : message.tone === "warning"
-        ? AlertTriangle
-        : message.tone === "success"
-          ? CircleCheck
-          : null;
-  // 입력을 시작한 뒤 맞추지 못한 조건만 경고로 보여 준다.
+  // 입력을 시작한 뒤 맞추지 못한 조건 중 첫 번째만 고른다.
   const unmet =
-    rules && value !== "" ? rules.filter((rule) => !rule.test(value)) : [];
-  const describedBy =
-    unmet.length > 0 ? `${id}-message ${id}-rules` : `${id}-message`;
+    value === "" ? undefined : rules?.find((rule) => !rule.test(value));
+  // 메시지는 한 줄만 보여 준다. 바로 고칠 수 있는 안내가 앞선다.
+  const message = capsLock
+    ? {
+        tone: "warning",
+        text: "Caps Lock이 켜져 있어요.",
+        Icon: AlertTriangle,
+      }
+    : korean
+      ? {
+          tone: "warning",
+          text: "한글이 입력됐어요. 한/영 키를 확인해 주세요.",
+          Icon: AlertTriangle,
+        }
+      : unmet
+        ? { tone: "error", text: unmet.label, Icon: CircleAlert }
+        : error
+          ? { tone: "error", text: error, Icon: CircleX }
+          : success
+            ? { tone: "success", text: success, Icon: CircleCheck }
+            : { tone: "hint", text: hint ?? "", Icon: null };
+  const Icon = message.Icon;
 
   function readCapsLock(event: KeyboardEvent<HTMLInputElement>) {
     setCapsLock(event.getModifierState("CapsLock"));
@@ -93,7 +94,7 @@ export function PasswordField({
           autoCorrect="off"
           spellCheck={false}
           aria-invalid={error ? true : undefined}
-          aria-describedby={describedBy}
+          aria-describedby={`${id}-message`}
           onChange={(event) => onChange(event.target.value)}
           onKeyDown={readCapsLock}
           onKeyUp={readCapsLock}
@@ -129,20 +130,6 @@ export function PasswordField({
         {Icon && <Icon size={16} strokeWidth={2.2} aria-hidden />}
         {message.text}
       </p>
-      {unmet.length > 0 && (
-        <ul
-          id={`${id}-rules`}
-          className="password-rules"
-          aria-label="맞추지 않은 비밀번호 조건"
-        >
-          {unmet.map((rule) => (
-            <li key={rule.label}>
-              <CircleAlert size={14} strokeWidth={2.4} aria-hidden />
-              {rule.label}
-            </li>
-          ))}
-        </ul>
-      )}
     </div>
   );
 }
