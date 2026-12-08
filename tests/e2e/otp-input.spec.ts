@@ -1,22 +1,18 @@
 import { expect, test, type Locator } from "@playwright/test";
 
+// 실제 클립보드에 넣고 붙여넣기 키를 눌러 브라우저 기본 동작으로 붙여넣는다.
 async function paste(input: Locator, text: string) {
-  await input.evaluate((element, value) => {
-    const data = new DataTransfer();
-    data.setData("text/plain", value);
-    element.dispatchEvent(
-      new ClipboardEvent("paste", {
-        clipboardData: data,
-        bubbles: true,
-        cancelable: true,
-      }),
-    );
+  await input.page().evaluate((value) => {
+    return navigator.clipboard.writeText(value);
   }, text);
+  await input.press("ControlOrMeta+V");
 }
 
 test("하이픈이 섞인 인증번호를 붙여넣으면 숫자만 남기고 바로 확인한다", async ({
   page,
+  context,
 }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/demos/otp-input");
   const input = page.getByLabel("인증번호 6자리", { exact: true });
   await expect(input).toHaveAttribute("autocomplete", "one-time-code");

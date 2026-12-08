@@ -1,0 +1,310 @@
+.lightbox-gallery {
+  --lightbox-focus: light-dark(#1c68d8, #82b6ff);
+  container-type: inline-size;
+}
+.lightbox-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.lightbox-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: light-dark(#dfe5ea, #2d333c);
+  cursor: zoom-in;
+}
+.lightbox-thumb-photo,
+.lightbox-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.lightbox-thumb-photo > svg,
+.lightbox-photo > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.lightbox-thumb:focus-visible {
+  outline: 3px solid var(--lightbox-focus);
+  outline-offset: 2px;
+}
+
+/* 사진을 보는 동안은 두 테마 모두 어두운 바탕에 둔다. */
+.lightbox-dialog {
+  --lightbox-ink: #f3f5f8;
+  --lightbox-muted: #c3cad4;
+  --lightbox-focus: #9cc4ff;
+  --lightbox-control: #ffffff1f;
+  --lightbox-control-hover: #ffffff33;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  color: var(--lightbox-ink);
+  background: transparent;
+  letter-spacing: -0.02em;
+}
+.lightbox-dialog[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.lightbox-dialog:focus {
+  outline: none;
+}
+.lightbox-dialog::backdrop {
+  background: transparent;
+}
+/* 아래로 끄는 만큼 바탕이 옅어져 뒤 화면이 비친다. */
+.lightbox-dialog::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: light-dark(#0f141bf2, #090c11f5);
+  opacity: calc(1 - var(--drag-fade, 0) * 0.7);
+}
+.lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 60px;
+  padding: 8px 8px 0 16px;
+}
+.lightbox-title {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.5;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--lightbox-muted);
+}
+.lightbox-close,
+.lightbox-step {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  color: var(--lightbox-ink);
+  background: var(--lightbox-control);
+}
+.lightbox-close svg,
+.lightbox-step svg {
+  width: 22px;
+  height: 22px;
+}
+.lightbox-close:hover,
+.lightbox-step:not(:disabled):hover {
+  background: var(--lightbox-control-hover);
+}
+.lightbox-step:disabled {
+  color: #ffffff59;
+  background: #ffffff0d;
+  cursor: default;
+}
+/* 두 손가락 확대만 브라우저에 맡기고 한 손가락 밀기는 넘기기와 닫기에 쓴다. */
+.lightbox-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 8px 12px;
+  container-type: size;
+  touch-action: pinch-zoom;
+}
+/* 확대한 동안에는 밀기를 쓰지 않고 화면 옮기기를 브라우저에 돌려준다. */
+.lightbox-stage[data-zoomed] {
+  touch-action: auto;
+}
+.lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  cursor: zoom-out;
+}
+.lightbox-frame {
+  position: relative;
+  width: min(100cqw, 100cqh * 4 / 3, 960px);
+  aspect-ratio: 4 / 3;
+  transform: translate3d(var(--drag-x, 0px), var(--drag-y, 0px), 0);
+}
+.lightbox-photo {
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 18px 50px #00000059;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.lightbox-foot {
+  display: grid;
+  gap: 4px;
+  justify-self: center;
+  width: min(100%, 640px);
+  padding: 4px 12px max(12px, env(safe-area-inset-bottom));
+}
+/* 설명 길이가 달라도 사진 크기가 흔들리지 않게 두 줄 자리를 잡아 둔다. */
+.lightbox-caption {
+  min-height: 3em;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.lightbox-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.lightbox-position {
+  font-size: 14px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  color: var(--lightbox-muted);
+}
+.lightbox-close:focus-visible,
+.lightbox-step:focus-visible {
+  outline: 2px solid var(--lightbox-focus);
+  outline-offset: 2px;
+}
+.lightbox-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@container (width >= 480px) {
+  .lightbox-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox-thumb svg {
+    transition: transform 0.25s ease;
+  }
+  .lightbox-thumb:hover svg {
+    transform: scale(1.04);
+  }
+  .lightbox-dialog[open]::before,
+  .lightbox-bar,
+  .lightbox-foot {
+    animation: lightbox-fade 0.2s ease-out;
+  }
+  .lightbox-dialog:not([data-dragging]) .lightbox-frame {
+    transition: transform 0.2s ease-out;
+  }
+  .lightbox-dialog:not([data-dragging])::before {
+    transition: opacity 0.2s ease-out;
+  }
+  .lightbox-frame[data-enter="next"] {
+    animation: lightbox-from-next 0.22s ease-out;
+  }
+  .lightbox-frame[data-enter="prev"] {
+    animation: lightbox-from-prev 0.22s ease-out;
+  }
+  .lightbox-stage .cabin-photo-mist {
+    animation: lightbox-mist 12s ease-in-out infinite alternate;
+  }
+}
+@keyframes lightbox-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes lightbox-from-next {
+  from {
+    opacity: 0;
+    translate: 40px 0;
+  }
+}
+@keyframes lightbox-from-prev {
+  from {
+    opacity: 0;
+    translate: -40px 0;
+  }
+}
+@keyframes lightbox-mist {
+  to {
+    transform: translateX(18px);
+  }
+}
+@media (forced-colors: active) {
+  .lightbox-dialog::before {
+    background: Canvas;
+  }
+  .lightbox-step:disabled {
+    color: GrayText;
+  }
+}
+
+.demo-surface.lightbox-scene {
+  --wash: light-dark(#e3eaee, #12171c);
+  --dots: light-dark(#c3d0d7, #2b363e);
+  padding: 20px 14px;
+  container-type: inline-size;
+}
+.lightbox-card {
+  width: min(100%, 680px);
+  padding: 24px 20px 20px;
+  border-radius: 22px;
+  color: light-dark(#1b2330, #eef2f7);
+  background: light-dark(#fff, #22262d);
+  box-shadow:
+    0 12px 38px #0d25480c,
+    0 2px 5px #122e4e05;
+  letter-spacing: -0.02em;
+}
+.lightbox-eyebrow {
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: light-dark(#2f6b5c, #8fd4bf);
+}
+.lightbox-card h2 {
+  font-size: 22px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.lightbox-lead,
+.lightbox-note {
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: light-dark(#596476, #b0bac8);
+}
+.lightbox-lead {
+  margin: 4px 0 16px;
+}
+.lightbox-note {
+  display: block;
+  margin-top: 14px;
+  font-size: 13px;
+}
+@container (width < 330px) {
+  .demo-surface.lightbox-scene {
+    padding: 12px 8px;
+  }
+  .lightbox-card {
+    padding: 20px 12px 16px;
+    border-radius: 18px;
+  }
+}

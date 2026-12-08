@@ -87,10 +87,21 @@ const sources = {
   ],
   "modal-dialog": ["modal-dialog/component.tsx", "modal-dialog/demo.tsx"],
   drawer: ["drawer/component.tsx", "drawer/demo.tsx"],
+  lightbox: [
+    "lightbox/component.tsx",
+    "lightbox/demo.tsx",
+    "lightbox/lightbox.css",
+    "lightbox/photos.tsx",
+  ],
   "command-palette": [
     "command-palette/component.tsx",
     "command-palette/demo.tsx",
     "command-palette/command-palette.css",
+  ],
+  "context-menu": [
+    "context-menu/component.tsx",
+    "context-menu/demo.tsx",
+    "context-menu/context-menu.css",
   ],
   "snap-bottom-sheet": [
     "snap-bottom-sheet/component.tsx",
@@ -132,6 +143,11 @@ const sources = {
     "use-popup-placement.ts",
   ],
   "text-field": ["text-field/component.tsx", "text-field/demo.tsx"],
+  "inline-edit": [
+    "inline-edit/component.tsx",
+    "inline-edit/demo.tsx",
+    "inline-edit/inline-edit.css",
+  ],
   "username-field": [
     "username-field/component.tsx",
     "username-field/demo.tsx",
@@ -162,6 +178,12 @@ const sources = {
     "tag-input/component.tsx",
     "tag-input/demo.tsx",
     "tag-input/tag-input.css",
+  ],
+  "mention-input": [
+    "mention-input/component.tsx",
+    "mention-input/demo.tsx",
+    "mention-input/mention-input.css",
+    "mention-input/mention.ts",
   ],
   "star-rating": [
     "star-rating/component.tsx",
@@ -205,11 +227,23 @@ const sources = {
     "tree-view/demo.tsx",
     "tree-view/tree-view.css",
   ],
+  "table-of-contents": [
+    "table-of-contents/component.tsx",
+    "table-of-contents/demo.tsx",
+    "table-of-contents/table-of-contents.css",
+    "table-of-contents/reading-position.ts",
+  ],
   "data-table": ["data-table/component.tsx", "data-table/demo.tsx"],
   "reorderable-list": [
     "reorderable-list/component.tsx",
     "reorderable-list/demo.tsx",
     "reorderable-list/reorderable-list.css",
+  ],
+  "kanban-board": [
+    "kanban-board/component.tsx",
+    "kanban-board/demo.tsx",
+    "kanban-board/kanban-board.css",
+    "kanban-board/kanban-move.ts",
   ],
   "image-comparison": [
     "image-comparison/component.tsx",
@@ -219,6 +253,17 @@ const sources = {
     "line-chart/component.tsx",
     "line-chart/demo.tsx",
     "line-chart/line-chart.css",
+  ],
+  "bar-chart": [
+    "bar-chart/component.tsx",
+    "bar-chart/demo.tsx",
+    "bar-chart/bar-chart.css",
+  ],
+  "activity-heatmap": [
+    "activity-heatmap/component.tsx",
+    "activity-heatmap/demo.tsx",
+    "activity-heatmap/activity-heatmap.css",
+    "activity-heatmap/heatmap-calendar.ts",
   ],
   "swipe-actions": [
     "swipe-actions/component.tsx",
@@ -230,6 +275,11 @@ const sources = {
   "radio-group": ["radio-group/component.tsx", "radio-group/demo.tsx"],
   switch: ["switch/component.tsx", "switch/demo.tsx"],
   slider: ["slider/component.tsx", "slider/demo.tsx"],
+  "range-slider": [
+    "range-slider/component.tsx",
+    "range-slider/demo.tsx",
+    "range-slider/range-slider.css",
+  ],
   "time-picker": ["time-picker/component.tsx", "time-picker/demo.tsx"],
   "number-stepper": ["number-stepper/component.tsx", "number-stepper/demo.tsx"],
   "progress-bar": ["progress-bar/component.tsx", "progress-bar/demo.tsx"],

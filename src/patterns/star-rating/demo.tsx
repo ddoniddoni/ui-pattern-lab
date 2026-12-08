@@ -112,12 +112,7 @@ export default function StarRatingDemo() {
           <h2>숲속 별채에서 보낸 하룻밤은 어떠셨나요?</h2>
           <p className="rating-lead">12월 6일부터 1박, 어른 2명</p>
           {mine ? (
-            <div
-              className="rating-done"
-              ref={done}
-              tabIndex={-1}
-              role="status"
-            >
+            <div className="rating-done" ref={done} tabIndex={-1} role="status">
               <CircleCheck size={28} strokeWidth={2} aria-hidden />
               <p>후기를 남겼어요. 소중한 이야기 고마워요.</p>
               <StarRating

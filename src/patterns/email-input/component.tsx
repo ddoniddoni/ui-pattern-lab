@@ -105,14 +105,17 @@ export function EmailInput({
     if (!open || !panel) return;
     const option = panel.querySelector<HTMLElement>(`[data-index="${active}"]`);
     if (!option) {
-      panel.scrollTop = 0;
+      panel.scrollTo({ top: 0 });
       return;
     }
     // scrollIntoView는 페이지까지 움직이므로 목록 안에서만 스크롤한다.
     const box = option.getBoundingClientRect();
     const view = panel.getBoundingClientRect();
-    if (box.bottom > view.bottom) panel.scrollTop += box.bottom - view.bottom;
-    else if (box.top < view.top) panel.scrollTop += box.top - view.top;
+    if (box.bottom > view.bottom) {
+      panel.scrollBy({ top: box.bottom - view.bottom });
+    } else if (box.top < view.top) {
+      panel.scrollBy({ top: box.top - view.top });
+    }
   }, [open, active, popup]);
 
   function reset() {
@@ -247,6 +250,8 @@ export function EmailInput({
                 data-index={index}
                 role="option"
                 aria-selected={active === index}
+                // 두 부분이 flex 항목이라 이름 사이에 공백이 생기지 않도록 전체 주소를 이름으로 준다.
+                aria-label={`${parts?.local}@${domain}`}
                 onClick={() => choose(domain)}
               >
                 <span className="email-option-local">{parts?.local}@</span>
@@ -268,9 +273,10 @@ export function EmailInput({
           <button
             type="button"
             className="email-replace"
+            aria-label={`${typo}으로 바꾸기`}
             onClick={() => replace(typo)}
           >
-            {typo}으로 바꾸기
+            바꾸기
           </button>
         )}
       </p>

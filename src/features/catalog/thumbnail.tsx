@@ -37,9 +37,11 @@ const scenes = {
   ),
   "modal-dialog": dynamic(() => import("@/patterns/modal-dialog/thumbnail")),
   drawer: dynamic(() => import("@/patterns/drawer/thumbnail")),
+  lightbox: dynamic(() => import("@/patterns/lightbox/thumbnail")),
   "command-palette": dynamic(
     () => import("@/patterns/command-palette/thumbnail"),
   ),
+  "context-menu": dynamic(() => import("@/patterns/context-menu/thumbnail")),
   "snap-bottom-sheet": dynamic(
     () => import("@/patterns/snap-bottom-sheet/thumbnail"),
   ),
@@ -57,6 +59,7 @@ const scenes = {
     () => import("@/patterns/date-range-picker/thumbnail"),
   ),
   "text-field": dynamic(() => import("@/patterns/text-field/thumbnail")),
+  "inline-edit": dynamic(() => import("@/patterns/inline-edit/thumbnail")),
   "username-field": dynamic(
     () => import("@/patterns/username-field/thumbnail"),
   ),
@@ -67,6 +70,7 @@ const scenes = {
   "phone-input": dynamic(() => import("@/patterns/phone-input/thumbnail")),
   "email-input": dynamic(() => import("@/patterns/email-input/thumbnail")),
   "tag-input": dynamic(() => import("@/patterns/tag-input/thumbnail")),
+  "mention-input": dynamic(() => import("@/patterns/mention-input/thumbnail")),
   "star-rating": dynamic(() => import("@/patterns/star-rating/thumbnail")),
   "segmented-control": dynamic(
     () => import("@/patterns/segmented-control/thumbnail"),
@@ -92,14 +96,22 @@ const scenes = {
   pagination: dynamic(() => import("@/patterns/pagination/thumbnail")),
   breadcrumb: dynamic(() => import("@/patterns/breadcrumb/thumbnail")),
   "tree-view": dynamic(() => import("@/patterns/tree-view/thumbnail")),
+  "table-of-contents": dynamic(
+    () => import("@/patterns/table-of-contents/thumbnail"),
+  ),
   "data-table": dynamic(() => import("@/patterns/data-table/thumbnail")),
   "reorderable-list": dynamic(
     () => import("@/patterns/reorderable-list/thumbnail"),
   ),
+  "kanban-board": dynamic(() => import("@/patterns/kanban-board/thumbnail")),
   "image-comparison": dynamic(
     () => import("@/patterns/image-comparison/thumbnail"),
   ),
   "line-chart": dynamic(() => import("@/patterns/line-chart/thumbnail")),
+  "bar-chart": dynamic(() => import("@/patterns/bar-chart/thumbnail")),
+  "activity-heatmap": dynamic(
+    () => import("@/patterns/activity-heatmap/thumbnail"),
+  ),
   "swipe-actions": dynamic(() => import("@/patterns/swipe-actions/thumbnail")),
   "filter-chips": dynamic(() => import("@/patterns/filter-chips/thumbnail")),
   "checkbox-group": dynamic(
@@ -108,6 +120,7 @@ const scenes = {
   "radio-group": dynamic(() => import("@/patterns/radio-group/thumbnail")),
   switch: dynamic(() => import("@/patterns/switch/thumbnail")),
   slider: dynamic(() => import("@/patterns/slider/thumbnail")),
+  "range-slider": dynamic(() => import("@/patterns/range-slider/thumbnail")),
   "time-picker": dynamic(() => import("@/patterns/time-picker/thumbnail")),
   "number-stepper": dynamic(
     () => import("@/patterns/number-stepper/thumbnail"),

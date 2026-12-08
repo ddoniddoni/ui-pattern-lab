@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 
 function parts(page: Page) {
   return {
@@ -10,9 +10,25 @@ function parts(page: Page) {
     next: page.getByRole("button", { name: "다음 사진" }),
     dot: (n: number) =>
       page.getByRole("button", { name: `${n}번째 사진 보기` }),
-    slide: (n: number) =>
-      page.getByRole("group", { name: `4장 중 ${n}번째` }),
+    slide: (n: number) => page.getByRole("group", { name: `4장 중 ${n}번째` }),
   };
+}
+
+// 가짜 시계는 부드러운 스크롤보다 먼저 스크롤 끝 타이머를 부를 수 있다.
+// 실제 시간으로 스크롤이 멈출 때까지 기다린 뒤 시계를 다시 돌린다.
+async function settle(track: Locator) {
+  let last = -1;
+  await expect
+    .poll(
+      async () => {
+        const left = await track.evaluate((element) => element.scrollLeft);
+        const still = left === last;
+        last = left;
+        return still;
+      },
+      { intervals: [100] },
+    )
+    .toBe(true);
 }
 
 test("이전과 다음 버튼, 점으로 장을 옮기고 처음과 끝에서는 버튼을 막는다", async ({
@@ -103,7 +119,9 @@ test("손으로 밀어 스크롤이 멈추면 점과 번호가 그 위치를 따
     .toBe(0);
 });
 
-test("자동으로 넘기다가 정지 버튼, 마우스, 포커스로 멈춘다", async ({ page }) => {
+test("자동으로 넘기다가 정지 버튼, 마우스, 포커스로 멈춘다", async ({
+  page,
+}) => {
   await page.clock.install();
   await page.goto("/demos/carousel");
   const { track, count, live, next } = parts(page);
@@ -115,6 +133,7 @@ test("자동으로 넘기다가 정지 버튼, 마우스, 포커스로 멈춘다
   await expect(live).toHaveAttribute("aria-live", "off");
   await page.clock.runFor(5_000);
   await expect(count).toHaveText("2 / 4");
+  await settle(track);
 
   // 사진 위에 마우스를 올리면 쉬고 치우면 다시 넘어간다.
   await track.hover();
@@ -124,6 +143,7 @@ test("자동으로 넘기다가 정지 버튼, 마우스, 포커스로 멈춘다
   await page.mouse.move(0, 0);
   await page.clock.runFor(5_000);
   await expect(count).toHaveText("3 / 4");
+  await settle(track);
 
   await pause.click();
   const play = page.getByRole("button", { name: "자동 넘김 재생" });
@@ -137,8 +157,10 @@ test("자동으로 넘기다가 정지 버튼, 마우스, 포커스로 멈춘다
   await expect(live).toHaveAttribute("aria-live", "off");
   await page.clock.runFor(5_000);
   await expect(count).toHaveText("4 / 4");
+  await settle(track);
   await page.clock.runFor(5_000);
   await expect(count).toHaveText("1 / 4");
+  await settle(track);
 
   await next.focus();
   await expect(live).toHaveAttribute("aria-live", "polite");

@@ -8,7 +8,9 @@ function sourceLabel(path: string) {
   if (path.endsWith("/calendar.ts")) return "Calendar";
   if (path.endsWith("/use-popup-placement.ts")) return "Placement";
   if (path.endsWith("/demo.tsx")) return "Usage";
-  return "Component";
+  if (path.endsWith("/component.tsx")) return "Component";
+  // 패턴마다 하나까지 두는 도우미 파일이다. 같은 이름의 탭이 생기지 않게 한다.
+  return "Helper";
 }
 
 export async function SourceView({

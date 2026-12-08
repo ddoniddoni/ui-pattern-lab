@@ -1,0 +1,362 @@
+.kanban {
+  --kanban-ink: light-dark(#1b2330, #eef2f7);
+  --kanban-muted: light-dark(#596476, #b0bac8);
+  --kanban-accent: light-dark(#1f5fc9, #8fbaff);
+  --kanban-tint: light-dark(#eaf2ff, #213049);
+  --kanban-column: light-dark(#f2f4f7, #1a1e24);
+  --kanban-card: light-dark(#fff, #272c34);
+  --kanban-border: light-dark(#dde2ea, #3a414c);
+  --kanban-danger: light-dark(#c2342c, #ff9189);
+  --kanban-danger-tint: light-dark(#fff2f0, #3a2321);
+  min-width: 0;
+  color: var(--kanban-ink);
+}
+.kanban-help {
+  margin: 0 0 12px;
+  color: var(--kanban-muted);
+  font-size: 13px;
+  line-height: 1.55;
+  word-break: keep-all;
+}
+/* 열이 넓이를 넘으면 페이지가 아니라 보드 안에서만 가로로 넘긴다. */
+.kanban-board {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(196px, 1fr);
+  align-items: start;
+  gap: 10px;
+  margin-inline: -4px;
+  padding: 4px 4px 10px;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 4px;
+}
+.kanban-board[data-dragging="true"] {
+  scroll-snap-type: none;
+}
+.kanban-column {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px 8px 8px;
+  border: 1.5px solid transparent;
+  border-radius: 16px;
+  background: var(--kanban-column);
+  scroll-snap-align: start;
+}
+.kanban-column[data-source="true"] {
+  z-index: 2;
+}
+.kanban-column[data-blocked="true"] {
+  border-color: var(--kanban-danger);
+  border-style: dashed;
+  background: var(--kanban-danger-tint);
+}
+.kanban-column-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 28px;
+  padding-inline: 6px;
+}
+.kanban-column-head h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.kanban-count {
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: light-dark(#e4e8ee, #2b3139);
+  color: var(--kanban-muted);
+  font-size: 13px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+.kanban-count[data-full="true"] {
+  background: light-dark(#fff0dc, #3f301d);
+  color: light-dark(#9a4a00, #ffc27a);
+}
+.kanban-limit {
+  margin: -6px 6px 0;
+  color: var(--kanban-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.kanban-limit[data-full="true"] {
+  color: light-dark(#9a4a00, #ffc27a);
+  font-weight: 600;
+}
+.kanban-column ol {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-height: 72px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kanban-column ol:empty::before {
+  content: "비어 있어요";
+  display: grid;
+  place-items: center;
+  min-height: 72px;
+  border: 1.5px dashed var(--kanban-border);
+  border-radius: 12px;
+  color: var(--kanban-muted);
+  font-size: 13px;
+}
+.kanban-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  align-items: start;
+  gap: 0 4px;
+  min-width: 0;
+  padding: 10px 4px 4px 12px;
+  border: 1px solid var(--kanban-border);
+  border-radius: 12px;
+  background: var(--kanban-card);
+  box-shadow: 0 1px 2px #0f1d330a;
+}
+.kanban-card-body {
+  min-width: 0;
+  padding-top: 2px;
+}
+.kanban-card[data-held="true"] {
+  border-color: var(--kanban-accent);
+  box-shadow:
+    0 0 0 1.5px var(--kanban-accent),
+    0 8px 20px #142f5424;
+}
+.kanban-card[data-lifted="true"] {
+  z-index: 3;
+  box-shadow:
+    0 0 0 1.5px var(--kanban-accent),
+    0 16px 34px #10244a33;
+}
+.kanban-card[data-blocked="true"] {
+  border-color: var(--kanban-danger);
+  box-shadow:
+    0 0 0 1.5px var(--kanban-danger),
+    0 8px 20px #54141424;
+}
+.kanban .kanban-handle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-top: -6px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: light-dark(#768296, #9ba7b9);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.kanban-handle:is(:hover, [aria-pressed="true"]) {
+  background: var(--kanban-tint);
+  color: var(--kanban-accent);
+}
+.kanban-card[data-lifted="true"] .kanban-handle {
+  cursor: grabbing;
+}
+.kanban-menu-wrap {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin-left: -8px;
+}
+.kanban-menu-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 44px;
+  padding: 0 8px;
+  border-radius: 10px;
+  color: var(--kanban-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.kanban-menu-button:is(:hover, [aria-expanded="true"]) {
+  background: var(--kanban-tint);
+  color: var(--kanban-accent);
+}
+.kanban-menu-button[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.kanban-menu {
+  display: grid;
+  gap: 2px;
+  margin: 2px 4px 6px 4px;
+  padding: 4px;
+  border-radius: 10px;
+  background: light-dark(#f3f5f8, #1f242b);
+  list-style: none;
+}
+.kanban-menu[hidden] {
+  display: none;
+}
+.kanban-menu button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+}
+.kanban-menu button:not(:disabled):hover {
+  background: var(--kanban-tint);
+  color: var(--kanban-accent);
+}
+.kanban-menu button:disabled {
+  color: light-dark(#7d8796, #8b95a4);
+}
+.kanban-menu small {
+  font-size: 12px;
+  font-weight: 500;
+}
+.kanban button:focus-visible {
+  outline: 2px solid var(--kanban-accent);
+  outline-offset: -2px;
+}
+.kanban-handle:focus-visible {
+  background: var(--kanban-tint);
+  color: var(--kanban-accent);
+}
+.kanban-slot {
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  border: 2px dashed var(--kanban-accent);
+  border-radius: 12px;
+  background: light-dark(#f4f8ff, #1c2638);
+  color: var(--kanban-danger);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: center;
+  word-break: keep-all;
+}
+.kanban-slot[data-blocked="true"] {
+  border-color: var(--kanban-danger);
+  background: var(--kanban-danger-tint);
+}
+/* 안내가 바뀌어도 보드 아래에만 높이를 두어 카드가 밀리지 않게 한다. */
+.kanban-status {
+  min-height: 3.1em;
+  margin: 6px 2px 0;
+  color: var(--kanban-muted);
+  font-size: 13px;
+  line-height: 1.55;
+  word-break: keep-all;
+}
+.kanban-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kanban-card {
+    transition:
+      border-color 140ms,
+      box-shadow 140ms;
+  }
+  .kanban-menu-button svg {
+    transition: transform 160ms;
+  }
+}
+
+.demo-surface.kanban-scene {
+  padding: 20px 12px;
+  background: light-dark(#eef1ec, #121417);
+  container-type: inline-size;
+}
+.press-board {
+  width: min(100%, 1040px);
+  padding: 22px 16px 14px;
+  border-radius: 22px;
+  background: light-dark(#fff, #21252c);
+  color: light-dark(#1b2330, #eef2f7);
+  box-shadow:
+    0 12px 38px #1f300d0f,
+    0 2px 5px #26321205;
+  letter-spacing: -0.02em;
+}
+.press-eyebrow {
+  margin: 0 0 2px;
+  color: light-dark(#2f6b3f, #8fd6a2);
+  font-size: 13px;
+  font-weight: 650;
+}
+.press-board h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.press-lead {
+  margin: 4px 0 14px;
+  color: light-dark(#596476, #b0bac8);
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.press-job {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  line-height: 1.4;
+}
+.press-title {
+  font-size: 15px;
+  font-weight: 680;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.press-detail {
+  color: light-dark(#596476, #b0bac8);
+  font-size: 13px;
+}
+.press-due {
+  margin-top: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: light-dark(#eef1f5, #2d333c);
+  color: light-dark(#4f5a6b, #c0c9d6);
+  font-size: 12px;
+  font-weight: 650;
+}
+.press-due[data-urgent="true"] {
+  background: light-dark(#fff0e6, #42291c);
+  color: light-dark(#a8400e, #ffb48a);
+}
+.press-note {
+  margin: 2px 2px 0;
+  color: light-dark(#6a7484, #9da7b5);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+@container (width < 420px) {
+  .press-board {
+    padding-inline: 10px;
+    border-radius: 18px;
+  }
+}

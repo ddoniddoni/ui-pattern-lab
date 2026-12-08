@@ -15,7 +15,10 @@ const rules: UsernameRule[] = [
     label: "4~16자로 입력해 주세요",
     test: (value) => value.length >= 4 && value.length <= 16,
   },
-  { label: "영문 소문자로 시작해 주세요", test: (value) => /^[a-z]/.test(value) },
+  {
+    label: "영문 소문자로 시작해 주세요",
+    test: (value) => /^[a-z]/.test(value),
+  },
   {
     label: "영문 소문자, 숫자, 밑줄(_)만 써 주세요",
     test: (value) => /^[a-z0-9_]+$/.test(value),

@@ -50,11 +50,10 @@ export function OtpInput({
     if (digits.length === length) onComplete?.(digits);
   }
 
-  // 붙여넣거나 자동으로 채우면 앞의 값에 이어 붙이지 않고 새 번호로 바꾼다.
+  // 붙여넣기는 막지 않는다. 직전에 전체를 선택해 두어 앞의 값에 이어 붙지 않고
+  // 새 번호로 바뀌게 하고, 숫자만 남기는 일은 onChange가 맡는다.
   function paste(event: ClipboardEvent<HTMLInputElement>) {
-    event.preventDefault();
-    if (readOnly) return;
-    update(event.clipboardData.getData("text"));
+    event.currentTarget.select();
   }
 
   // 칸 모양과 실제 커서가 어긋나지 않도록 커서를 늘 마지막 입력 위치에 둔다.

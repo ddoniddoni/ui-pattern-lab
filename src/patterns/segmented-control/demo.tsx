@@ -74,7 +74,9 @@ function Preview({ method }: { method: Method }) {
         <TextLines x={110} />
         <rect className="staple" x={108} y={24} width={4} height={12} rx={1} />
         <rect className="staple" x={108} y={64} width={4} height={12} rx={1} />
-        <text x={110} y={112}>펼친 모습</text>
+        <text x={110} y={112}>
+          펼친 모습
+        </text>
       </svg>
     );
   }
@@ -92,8 +94,12 @@ function Preview({ method }: { method: Method }) {
         rx={3}
       />
       {!single && <TextLines x={120} />}
-      <text x={70} y={112}>앞면</text>
-      <text x={150} y={112}>{single ? "뒷면 비움" : "뒷면"}</text>
+      <text x={70} y={112}>
+        앞면
+      </text>
+      <text x={150} y={112}>
+        {single ? "뒷면 비움" : "뒷면"}
+      </text>
     </svg>
   );
 }

@@ -1,0 +1,266 @@
+.inline-edit {
+  --edit-ink: light-dark(#1b2330, #eef2f7);
+  --edit-muted: light-dark(#596476, #b0bac8);
+  --edit-line: light-dark(#a9b3c1, #5d6878);
+  --edit-focus: light-dark(#1c68d8, #82b6ff);
+  --edit-error: light-dark(#bf3527, #ff9d90);
+  --edit-success: light-dark(#087557, #74e4bb);
+  --edit-accent: light-dark(#9a4a12, #f2b283);
+  --edit-accent-ink: light-dark(#fff, #2a1608);
+  --edit-chip: light-dark(#f8ece0, #3a2a1f);
+  --edit-hover: light-dark(#f6f7f9, #282d35);
+  --edit-bg: light-dark(#fff, #191d23);
+  --edit-soft: light-dark(#eef2f6, #2d333c);
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  color: var(--edit-ink);
+}
+/* 보기와 편집 상태가 같은 높이와 너비를 차지해 주변 배치가 흔들리지 않는다. */
+.inline-edit-row {
+  position: relative;
+  display: flex;
+  gap: 4px;
+  height: 48px;
+}
+.inline-edit-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.inline-edit-view {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  height: 48px;
+  padding: 0 5px 0 12px;
+  border: 1.5px solid transparent;
+  border-radius: 10px;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: text;
+}
+.inline-edit-view:hover {
+  border-color: var(--edit-line);
+  background: var(--edit-hover);
+}
+.inline-edit-value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  letter-spacing: -0.01em;
+}
+.inline-edit-value[data-empty] {
+  font-weight: 500;
+  color: var(--edit-muted);
+}
+.inline-edit-chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: var(--edit-chip);
+  color: var(--edit-accent);
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.inline-edit-input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 0 12px;
+  border: 1.5px solid var(--edit-focus);
+  border-radius: 10px;
+  background: var(--edit-bg);
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.inline-edit-input::placeholder {
+  font-weight: 500;
+  color: var(--edit-muted);
+}
+.inline-edit-input[aria-invalid] {
+  border-color: var(--edit-error);
+}
+.inline-edit-input[readonly] {
+  border-style: dashed;
+  color: var(--edit-muted);
+}
+.inline-edit-action {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 48px;
+  border-radius: 10px;
+  background: var(--edit-soft);
+  color: var(--edit-ink);
+}
+.inline-edit-action[data-kind="save"] {
+  background: var(--edit-accent);
+  color: var(--edit-accent-ink);
+}
+.inline-edit-action[aria-disabled] {
+  cursor: progress;
+  opacity: 0.75;
+}
+.inline-edit-view:focus-visible,
+.inline-edit-input:focus-visible,
+.inline-edit-action:focus-visible {
+  outline: 2px solid var(--edit-focus);
+  outline-offset: 1px;
+}
+.inline-edit-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 21px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: var(--edit-muted);
+}
+.inline-edit-message svg {
+  flex: none;
+  margin-top: 2px;
+}
+.inline-edit-message[data-tone="error"] {
+  color: var(--edit-error);
+}
+.inline-edit-message[data-tone="saved"] {
+  color: var(--edit-success);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .inline-edit-view {
+    transition:
+      border-color 120ms ease,
+      background-color 120ms ease;
+  }
+  .inline-edit-spinner {
+    animation: inline-edit-spin 900ms linear infinite;
+  }
+}
+@keyframes inline-edit-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+/* 좁은 자리에서는 연필 아이콘만 남겨 이름이 들어갈 너비를 지킨다. */
+@container (width < 400px) {
+  .inline-edit-chip {
+    padding: 0;
+  }
+  .inline-edit-chip-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+.demo-surface.inline-edit-scene {
+  background: light-dark(#f3efe8, #15161a);
+  padding: 20px 14px;
+  container-type: inline-size;
+}
+.inline-edit-card {
+  width: min(100%, 460px);
+  padding: 26px 22px 18px;
+  border-radius: 22px;
+  color: light-dark(#1b2330, #eef2f7);
+  background: light-dark(#fff, #22262d);
+  box-shadow:
+    0 12px 38px #2a1a0a0c,
+    0 2px 5px #2a1a0a05;
+  letter-spacing: -0.02em;
+}
+.inline-edit-eyebrow {
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: light-dark(#9a4a12, #f2b283);
+}
+.inline-edit-card h2 {
+  font-size: 22px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.inline-edit-lead {
+  margin: 4px 0 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: light-dark(#596476, #b0bac8);
+}
+.inline-edit-orders {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.inline-edit-orders li {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  padding: 10px 0 4px;
+  border-top: 1px solid light-dark(#e6e9ee, #333943);
+}
+.inline-edit-orders li:last-child {
+  border-bottom: 1px solid light-dark(#e6e9ee, #333943);
+}
+.inline-edit-order {
+  padding-inline: 13.5px;
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: light-dark(#596476, #b0bac8);
+}
+.inline-edit-order b {
+  margin-right: 2px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: light-dark(#1b2330, #eef2f7);
+}
+.inline-edit-orders .inline-edit-message {
+  padding-inline: 13.5px;
+}
+.inline-edit-note {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: light-dark(#596476, #b0bac8);
+}
+.inline-edit-note b {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: light-dark(#1b2330, #eef2f7);
+}
+@container (width < 330px) {
+  .inline-edit-card {
+    padding: 20px 16px 14px;
+    border-radius: 18px;
+  }
+}

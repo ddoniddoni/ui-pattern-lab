@@ -140,9 +140,7 @@ export default function OtpInputDemo() {
                 }}
                 onComplete={verify}
                 readOnly={blocked}
-                hint={
-                  notice ?? "문자 앱의 자동 채우기나 붙여넣기를 써도 돼요."
-                }
+                hint={notice ?? "문자 앱의 자동 채우기나 붙여넣기를 써도 돼요."}
                 error={blockError ?? error}
               />
               <div className="otp-meta">

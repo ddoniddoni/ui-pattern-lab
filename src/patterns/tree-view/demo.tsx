@@ -89,10 +89,7 @@ function toNode(item: Item): TreeNode {
   };
 }
 
-function collectSizes(
-  items: readonly Item[],
-  map = new Map<string, number>(),
-) {
+function collectSizes(items: readonly Item[], map = new Map<string, number>()) {
   for (const item of items) {
     if (item.children) collectSizes(item.children, map);
     else map.set(item.id, item.kb ?? 0);
@@ -150,7 +147,9 @@ export default function TreeViewDemo() {
             <b>{size}</b>
           </p>
         </div>
-        <p className="tree-status" aria-live="polite">{status}</p>
+        <p className="tree-status" aria-live="polite">
+          {status}
+        </p>
         <button
           type="button"
           className="tree-print"

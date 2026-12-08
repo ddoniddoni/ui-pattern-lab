@@ -102,7 +102,9 @@ export default function PasswordFieldDemo() {
               autoComplete="new-password"
               value={password}
               onChange={setPassword}
-              onBlur={() => setTouched((state) => ({ ...state, password: true }))}
+              onBlur={() =>
+                setTouched((state) => ({ ...state, password: true }))
+              }
               rules={rules}
               hint="영문과 숫자를 섞어 8자 이상으로 만들어 주세요."
               error={passwordError}
@@ -114,7 +116,9 @@ export default function PasswordFieldDemo() {
               autoComplete="new-password"
               value={confirm}
               onChange={setConfirm}
-              onBlur={() => setTouched((state) => ({ ...state, confirm: true }))}
+              onBlur={() =>
+                setTouched((state) => ({ ...state, confirm: true }))
+              }
               hint="확인을 위해 한 번 더 입력해 주세요."
               error={confirmError}
               success={matches ? "비밀번호가 일치해요." : undefined}
