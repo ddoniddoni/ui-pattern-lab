@@ -25,6 +25,8 @@ import { select } from "@/patterns/select/meta";
 import { combobox } from "@/patterns/combobox/meta";
 import { dateRangePicker } from "@/patterns/date-range-picker/meta";
 import { textField } from "@/patterns/text-field/meta";
+import { usernameField } from "@/patterns/username-field/meta";
+import { passwordField } from "@/patterns/password-field/meta";
 import { amountInput } from "@/patterns/amount-input/meta";
 import { formValidation } from "@/patterns/form-validation/meta";
 import { fileUpload } from "@/patterns/file-upload/meta";
@@ -79,6 +81,8 @@ const entries = [
   combobox,
   dateRangePicker,
   textField,
+  usernameField,
+  passwordField,
   amountInput,
   formValidation,
   fileUpload,

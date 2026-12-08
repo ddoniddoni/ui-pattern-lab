@@ -1,0 +1,187 @@
+.username-field {
+  --field-ink: light-dark(#1b2330, #eef2f7);
+  --field-muted: light-dark(#596476, #b0bac8);
+  --field-line: light-dark(#a9b3c1, #5d6878);
+  --field-focus: light-dark(#1c68d8, #82b6ff);
+  --field-error: light-dark(#bf3527, #ff9d90);
+  --field-warning: light-dark(#8a5a00, #f3c46b);
+  --field-success: light-dark(#087557, #74e4bb);
+  --field-bg: light-dark(#fff, #191d23);
+  display: grid;
+  gap: 6px;
+  color: var(--field-ink);
+}
+.username-field label {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+.username-input {
+  position: relative;
+}
+.username-input input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 44px 0 14px;
+  border: 1.5px solid var(--field-line);
+  border-radius: 10px;
+  background: var(--field-bg);
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  letter-spacing: 0;
+}
+.username-input input:focus-visible {
+  outline: 2px solid var(--field-focus);
+  outline-offset: 1px;
+  border-color: var(--field-focus);
+}
+.username-field[data-invalid] .username-input input {
+  border-color: var(--field-error);
+}
+.username-spinner {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  margin-top: -9px;
+  color: var(--field-muted);
+}
+.username-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 21px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: keep-all;
+  color: var(--field-muted);
+}
+.username-message svg {
+  flex: none;
+  margin-top: 2px;
+}
+.username-message[data-tone="error"] {
+  color: var(--field-error);
+}
+.username-message[data-tone="warning"] {
+  color: var(--field-warning);
+}
+.username-message[data-tone="available"] {
+  color: var(--field-success);
+}
+.username-rules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--field-muted);
+}
+.username-rules li {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.username-rules li[data-met] {
+  color: var(--field-success);
+}
+.username-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .username-spinner {
+    animation: username-spin 900ms linear infinite;
+  }
+}
+@keyframes username-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.demo-surface.id-scene {
+  background: light-dark(#edf3f1, #12171a);
+  padding: 20px 14px;
+  container-type: inline-size;
+}
+.id-card {
+  width: min(100%, 400px);
+  padding: 26px 22px 22px;
+  border-radius: 22px;
+  color: light-dark(#1b2330, #eef2f7);
+  background: light-dark(#fff, #22262d);
+  box-shadow:
+    0 12px 38px #0d25480c,
+    0 2px 5px #122e4e05;
+  letter-spacing: -0.02em;
+}
+.id-eyebrow {
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: light-dark(#0b7560, #6ee3c6);
+}
+.id-card h2 {
+  margin-bottom: 20px;
+  font-size: 22px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.id-submit,
+.id-done button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 700;
+}
+.id-submit {
+  width: 100%;
+  margin-top: 18px;
+  color: light-dark(#fff, #10251f);
+  background: light-dark(#0b7560, #6ee3c6);
+}
+.id-done {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+.id-done:focus-visible,
+.id-card button:focus-visible {
+  outline: 2px solid light-dark(#1c68d8, #82b6ff);
+  outline-offset: 2px;
+}
+.id-done > svg {
+  color: light-dark(#087557, #74e4bb);
+}
+.id-done small {
+  font-size: 13px;
+  color: light-dark(#596476, #b0bac8);
+}
+.id-done button {
+  margin-top: 6px;
+  padding: 0 14px;
+  color: light-dark(#1b2330, #eef2f7);
+  background: light-dark(#eef2f6, #2d333c);
+}
+@container (width < 330px) {
+  .id-card {
+    padding: 20px 16px 16px;
+    border-radius: 18px;
+  }
+}

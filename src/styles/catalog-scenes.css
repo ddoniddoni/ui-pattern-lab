@@ -1198,3 +1198,140 @@
     top: 20%;
   }
 }
+.scene-username-field {
+  --scene-bg: #dcefe8;
+  --dot: #b5d4c8;
+}
+.scene-password-field {
+  --scene-bg: #e1e7f6;
+  --dot: #bcc7e2;
+}
+.mini-account {
+  display: grid;
+  grid-template-areas:
+    "label"
+    "input"
+    "status";
+  gap: 2cqw;
+  width: 62%;
+  padding: 4cqw;
+  border-radius: 4cqw;
+  border: 1.5px solid #24314a;
+  background: #fff;
+  color: #24314a;
+  box-shadow: 1cqw 1.4cqw #1f36552b;
+  font-size: 3.6cqw;
+  line-height: 1.4;
+}
+.mini-account b {
+  grid-area: label;
+}
+.mini-account-input {
+  grid-area: input;
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 10cqw;
+  padding-inline: 3cqw;
+  border: 1.5px solid #8d99ab;
+  border-radius: 2.4cqw;
+  font-size: 4cqw;
+}
+.mini-account small {
+  grid-area: status;
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+  font-size: 3.3cqw;
+  font-weight: 600;
+}
+.mini-account svg {
+  width: 4cqw;
+  height: 4cqw;
+  flex: none;
+}
+.mini-account-checking {
+  color: #5d6878;
+  opacity: 0;
+}
+.mini-account-ok {
+  color: #087557;
+}
+.mini-password i {
+  font-style: normal;
+}
+.mini-password-hidden {
+  letter-spacing: 0.4cqw;
+  font-size: 2.8cqw;
+}
+.mini-password-shown,
+.mini-password-eye-off {
+  display: none;
+}
+.mini-password-shown {
+  position: absolute;
+  left: 3cqw;
+}
+.mini-password-eye,
+.mini-password-eye-off {
+  position: absolute;
+  right: 2.6cqw;
+  color: #4f5b6d;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mini-account-checking {
+    animation: mini-account-checking 4s steps(1) infinite;
+  }
+  .mini-account-checking svg {
+    animation: mini-account-spin 900ms linear infinite;
+  }
+  .scene-username-field .mini-account-ok {
+    animation: mini-account-ok 4s steps(1) infinite;
+  }
+  .mini-password-hidden,
+  .mini-password-eye {
+    animation: mini-password-hide 4s steps(1) infinite;
+  }
+  .mini-password-shown,
+  .mini-password-eye-off {
+    display: block;
+    animation: mini-password-show 4s steps(1) infinite;
+  }
+}
+@keyframes mini-account-checking {
+  0% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 0;
+  }
+}
+@keyframes mini-account-ok {
+  0% {
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+}
+@keyframes mini-account-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes mini-password-hide {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes mini-password-show {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
